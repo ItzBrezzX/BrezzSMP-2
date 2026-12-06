@@ -531,13 +531,14 @@ async function handleInteraction(request, env) {
 async function apiRequest(request, env) {
   const url = new URL(request.url);
   const origin = request.headers.get("Origin");
+  const allowedOrigin = env.WEBSITE_ORIGIN || "https://itzbrezzx.github.io";
 
-  if (origin && origin !== env.WEBSITE_ORIGIN) {
+  if (origin && origin !== allowedOrigin) {
     return json({ ok: false, error: "Origin tidak diizinkan." }, 403);
   }
 
   const cors = {
-    "Access-Control-Allow-Origin": env.WEBSITE_ORIGIN,
+    "Access-Control-Allow-Origin": allowedOrigin,
     "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
     "Access-Control-Allow-Headers": "Content-Type",
     "Cache-Control": "no-store"
