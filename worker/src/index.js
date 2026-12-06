@@ -54,7 +54,7 @@ async function discord(env, path, method = "GET", body) {
   if (!response.ok) {
     const detail = await response.text();
     console.error("Discord API:", response.status, detail.slice(0, 500));
-    throw new Error("Discord API gagal (" + response.status + ").");
+    throw new Error("Discord API gagal (" + response.status + "): " + detail.slice(0, 700));
   }
 
   if (response.status === 204) return null;
