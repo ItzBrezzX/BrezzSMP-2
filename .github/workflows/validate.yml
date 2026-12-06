@@ -1,0 +1,28 @@
+name: Validate BrezzSMP
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install bot dependencies
+        working-directory: bot
+        run: npm install
+      - name: Check JavaScript syntax
+        working-directory: bot
+        run: npm run check
+      - name: Run validation tests
+        working-directory: bot
+        run: npm test
+      - name: Validate website JavaScript
+        run: node scripts/check-website.mjs

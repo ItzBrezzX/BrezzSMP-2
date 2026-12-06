@@ -1,0 +1,22 @@
+{
+  "name": "brezzsmp-discord-bot",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "BrezzSMP Season 6 Discord moderation bot and website API",
+  "engines": {
+    "node": ">=20.11.0"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "check": "node --check src/index.js && node --check src/config.js && node --check src/bot.js && node --check src/api.js && node --check src/reportManager.js && node --check src/orderManager.js && node --check src/ticketManager.js && node --check src/scheduler.js && node --check src/storage.js && node --check src/permissions.js && node --check src/validation.js && node --check src/interactionHandlers.js && node --check src/events/ready.js && node --check test/validation.test.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "discord.js": "^14.25.1",
+    "dotenv": "^16.6.1",
+    "express": "^5.1.0",
+    "helmet": "^8.1.0"
+  }
+}

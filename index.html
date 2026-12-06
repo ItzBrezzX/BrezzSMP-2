@@ -1,0 +1,2293 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" id="pxr-vp" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>BrezzSMP — Season 6</title>
+<meta name="description" content="BrezzSMP — Survival Economy SMP. Season 6 dalam pengembangan. Java + Bedrock.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="https://i.imgur.com/TWlO27Y.png">
+<style>
+:root{
+  --void:#070A08;--deep:#0C110D;--panel:#141A13;--panel2:#1B231A;--panel3:#232D21;
+  --line:#2C3729;--line2:#3D4C39;--line3:#51634C;
+  --txt:#F2F7F0;--dim:#A9BCA4;--dim2:#7A8C76;--faint:#54624F;
+  --grass:#5DBB3E;--grass-l:#7FD957;--grass-d:#3B7A26;
+  --gold:#FFAA00;--gold-l:#FFD24A;--gold-d:#8A5C00;
+  --red:#FF5555;--red-d:#8E2626;--aqua:#55FFFF;--aqua-d:#2AA7A7;
+  --emerald:#17C964;--violet:#B48CFF;--blue:#5599FF;
+  --nav:64px;--bottom:0px;
+  --pixel:"Press Start 2P",ui-monospace,monospace;
+  --body:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --bgimg:url("https://i.imgur.com/XtbaM9M.jpeg");
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--void);color:var(--txt);font:15px/1.6 var(--body);overflow-x:hidden;-webkit-font-smoothing:antialiased;min-height:100vh;padding-bottom:var(--bottom)}
+img{image-rendering:pixelated;display:block;max-width:100%}
+canvas{display:block}
+a{color:var(--grass-l);text-decoration:none}
+button{font-family:inherit}
+input,select,textarea,button{font-size:inherit}
+::selection{background:var(--grass);color:#06120A}
+*{scrollbar-width:thin;scrollbar-color:var(--line2) var(--deep)}
+::-webkit-scrollbar{width:12px;height:12px}
+::-webkit-scrollbar-track{background:var(--deep)}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#4A5A46,#2C3729);border:2px solid var(--deep)}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,var(--grass),var(--grass-d))}
+.muted{color:var(--dim2)}
+.nowrap{white-space:nowrap}
+.break{overflow-wrap:anywhere;word-break:break-word}
+
+.bg{position:fixed;inset:0;z-index:-5;pointer-events:none}
+.bg-photo{background-image:var(--bgimg);background-size:cover;background-position:center 30%;filter:saturate(.86) brightness(.38) contrast(1.08);transform:scale(1.05)}
+.bg-tint{background:
+  radial-gradient(1100px 700px at 12% -8%,rgba(93,187,62,.22),transparent 62%),
+  radial-gradient(900px 620px at 92% 4%,rgba(85,255,255,.10),transparent 60%),
+  radial-gradient(1000px 800px at 70% 100%,rgba(255,170,0,.13),transparent 64%),
+  linear-gradient(180deg,rgba(7,10,8,.85),rgba(7,10,8,.93) 45%,rgba(7,10,8,.97))}
+.bg-grain{opacity:.2;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='.45'/%3E%3C/svg%3E")}
+.bg-scan{opacity:.08;background:repeating-linear-gradient(0deg,rgba(0,0,0,.7) 0 2px,transparent 2px 4px)}
+.motes{position:fixed;inset:0;z-index:-4;pointer-events:none;overflow:hidden}
+.mote{position:absolute;width:10px;height:10px;background-size:contain;background-repeat:no-repeat;opacity:0;animation:rise linear infinite}
+@keyframes rise{0%{opacity:0;transform:translateY(20px) scale(.6)}12%{opacity:.8}88%{opacity:.55}100%{opacity:0;transform:translateY(-108vh) scale(1.15)}}
+
+.panel{background:linear-gradient(180deg,var(--panel2),var(--panel));border:3px solid #050806;
+  box-shadow:inset 2px 2px 0 rgba(255,255,255,.07),inset -2px -2px 0 rgba(0,0,0,.55),0 8px 0 -2px rgba(0,0,0,.5),0 22px 46px -22px #000;position:relative;min-width:0}
+.panel.glow{box-shadow:inset 2px 2px 0 rgba(255,255,255,.07),inset -2px -2px 0 rgba(0,0,0,.55),0 8px 0 -2px rgba(0,0,0,.5),0 0 0 1px rgba(127,217,87,.14),0 0 34px -8px rgba(93,187,62,.25),0 22px 46px -22px #000}
+.panel-h{display:flex;align-items:center;gap:11px;padding:13px 15px;border-bottom:3px solid #050806;background:linear-gradient(180deg,#2A3427,#1B231A);min-height:54px;flex-wrap:wrap;min-width:0}
+.panel-h img{width:22px;height:22px;flex-shrink:0}
+.panel-h h3{font:11px/1.4 var(--pixel);letter-spacing:.5px;color:var(--txt);text-shadow:2px 2px 0 #000;flex:1;min-width:80px;overflow-wrap:anywhere}
+.panel-b{padding:17px;min-width:0}
+.btn{font:10px/1.2 var(--pixel);letter-spacing:.4px;color:#fff;cursor:pointer;padding:13px 17px;background:#7A7A7A;border:3px solid #000;text-shadow:2px 2px 0 #3F3F3F;box-shadow:inset 2px 2px 0 #A8A8A8,inset -2px -2px 0 #4A4A4A,0 4px 0 -1px rgba(0,0,0,.6);display:inline-flex;align-items:center;justify-content:center;gap:9px;transition:filter .12s,transform .06s,box-shadow .06s;white-space:nowrap;min-width:0}
+.btn img,.btn svg{width:18px;height:18px;flex-shrink:0}
+.btn:hover{filter:brightness(1.18)}
+.btn:active{transform:translateY(3px);box-shadow:inset -2px -2px 0 #A8A8A8,inset 2px 2px 0 #4A4A4A}
+.btn:disabled{opacity:.4;cursor:not-allowed;filter:grayscale(.6);transform:none}
+.btn.green{background:#3F8F2A;box-shadow:inset 2px 2px 0 #6FCB4C,inset -2px -2px 0 #235418,0 4px 0 -1px rgba(0,0,0,.6)}
+.btn.gold{background:#B37A12;box-shadow:inset 2px 2px 0 #F0BE4E,inset -2px -2px 0 #6E4A08,0 4px 0 -1px rgba(0,0,0,.6)}
+.btn.red{background:#A33131;box-shadow:inset 2px 2px 0 #E06A6A,inset -2px -2px 0 #5E1A1A,0 4px 0 -1px rgba(0,0,0,.6)}
+.btn.dark{background:#3A4438;box-shadow:inset 2px 2px 0 #5C6A58,inset -2px -2px 0 #212820,0 4px 0 -1px rgba(0,0,0,.6)}
+.btn.blue{background:#2D5FA8;box-shadow:inset 2px 2px 0 #6FA7E8,inset -2px -2px 0 #17345F,0 4px 0 -1px rgba(0,0,0,.6)}
+.btn.sm{padding:9px 12px;font-size:9px}
+.btn.sm img,.btn.sm svg{width:15px;height:15px}
+.btn.ico{padding:9px}
+.btn.wide{width:100%}
+.ic{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.tag{font:8px/1 var(--pixel);padding:7px 9px;border:2px solid #000;letter-spacing:.4px;display:inline-flex;align-items:center;gap:7px;background:#20281E;white-space:nowrap;min-width:0}
+.tag img{width:13px;height:13px;flex-shrink:0}
+.tag.g{color:var(--grass-l);background:#1B2C16;border-color:#0A1508}
+.tag.y{color:var(--gold-l);background:#2E2410;border-color:#150F04}
+.tag.r{color:#FF8A8A;background:#2E1516;border-color:#160707}
+.tag.a{color:var(--aqua);background:#12292B;border-color:#051213}
+.tag.v{color:var(--violet);background:#221A33;border-color:#120B1E}
+.tag.b{color:var(--blue);background:#10243A;border-color:#051423}
+.tag.n{color:var(--dim);background:#1C231B}
+
+#boot,#loader{position:fixed;inset:0;z-index:900;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:22px;background:#1B1B1B;transition:opacity .45s,visibility .45s}
+#boot.done,#loader.done{opacity:0;visibility:hidden;pointer-events:none}
+.dirtbg{position:absolute;inset:0;background-size:64px 64px;background-repeat:repeat;filter:brightness(.34) saturate(.9);animation:dirtscroll 22s linear infinite}
+@keyframes dirtscroll{to{background-position:64px 128px}}
+.dirtbg::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 42%,rgba(93,187,62,.15),transparent 62%)}
+.loadin{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:18px;width:min(560px,92vw)}
+.loadlogo{width:78px;height:78px;border:3px solid #000;box-shadow:0 0 0 3px #2A2A2A,0 14px 32px -10px #000;animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-9px) rotate(2deg)}}
+.loadtxt{font:14px/1.5 var(--pixel);color:#fff;text-shadow:3px 3px 0 #3F3F3F;text-align:center;overflow-wrap:anywhere}
+.loadsub{font:9px/1.6 var(--pixel);color:#B7C7B2;text-shadow:2px 2px 0 #222;text-align:center;min-height:30px;overflow-wrap:anywhere}
+.bar{width:100%;height:22px;background:#0B0B0B;border:3px solid #000;box-shadow:inset 2px 2px 0 #3A3A3A,inset -2px -2px 0 #1A1A1A;position:relative;overflow:hidden}
+.bar i{position:absolute;inset:0;width:0;background:linear-gradient(180deg,#7FD957,#3F8F2A);transition:width .28s ease}
+.bar i::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.18) 0 4px,transparent 4px 10px)}
+.bar.gold i{background:linear-gradient(180deg,#FFD24A,#B37A12)}
+.loadpct{font:10px/1 var(--pixel);color:var(--gold-l);text-shadow:2px 2px 0 #3F3F3F}
+
+.topnav{position:fixed;inset:0 0 auto;height:var(--nav);z-index:200;display:flex;align-items:center;gap:10px;padding:0 12px;background:linear-gradient(180deg,rgba(9,13,9,.97),rgba(9,13,9,.9));backdrop-filter:blur(12px);border-bottom:3px solid #000;box-shadow:0 3px 0 rgba(93,187,62,.22),0 18px 36px -26px #000}
+.topnav::after{content:'';position:absolute;left:0;right:0;bottom:-3px;height:3px;background:linear-gradient(90deg,var(--grass-l),var(--gold),var(--aqua),var(--violet),var(--grass-l));background-size:320% 100%;animation:navflow 9s linear infinite;opacity:.65}
+@keyframes navflow{to{background-position:320% 0}}
+.brand{display:flex;align-items:center;gap:11px;flex-shrink:0;min-width:0}
+.brand img{width:38px;height:38px;border:2px solid #000;box-shadow:0 0 0 2px #2F3A2C;animation:bob 3.2s ease-in-out infinite;flex-shrink:0}
+.brand .bt{display:flex;flex-direction:column;line-height:1;gap:5px;min-width:0}
+.brand .bt b{font:14px/1 var(--pixel);color:#fff;text-shadow:2px 2px 0 #2E5A1C;letter-spacing:.5px;white-space:nowrap}
+.brand .bt span{font:7px/1 var(--pixel);color:var(--gold);letter-spacing:1.6px;white-space:nowrap}
+.navlinks{display:flex;gap:5px;margin-left:10px;overflow-x:auto;scrollbar-width:none;max-width:100%;min-width:0}
+.navlinks::-webkit-scrollbar{display:none}
+.navlinks a{display:flex;align-items:center;gap:8px;font:9px/1 var(--pixel);letter-spacing:.4px;color:var(--dim);padding:11px 13px;border:2px solid transparent;transition:.14s;white-space:nowrap;position:relative;min-width:0}
+.navlinks a img{width:17px;height:17px;opacity:.7;transition:.14s;flex-shrink:0}
+.navlinks a:hover{color:#fff;background:#1B231A;border-color:#000}
+.navlinks a:hover img{opacity:1;transform:translateY(-1px)}
+.navlinks a.on{color:#fff;background:linear-gradient(180deg,#2E4426,#1D2C18);border-color:#000;box-shadow:inset 2px 2px 0 rgba(127,217,87,.3),inset -2px -2px 0 rgba(0,0,0,.5)}
+.navlinks a.on img{opacity:1}
+.navlinks a.on::after{content:'';position:absolute;left:8px;right:8px;bottom:-2px;height:2px;background:var(--grass-l);box-shadow:0 0 8px var(--grass-l)}
+.sp{flex:1}
+.navright{display:flex;align-items:center;gap:7px;flex-shrink:0}
+.statuspill{display:flex;align-items:center;gap:9px;font:8px/1.2 var(--pixel);color:var(--gold-l);padding:9px 12px;background:#221B0C;border:2px solid #000;box-shadow:inset 2px 2px 0 rgba(255,210,74,.14);white-space:nowrap}
+.dot{width:9px;height:9px;background:var(--gold);box-shadow:0 0 0 2px #000,0 0 11px currentColor;animation:blip 1.7s ease-in-out infinite;flex-shrink:0}
+.dot.on{background:var(--grass-l)}.dot.off{background:var(--red)}
+@keyframes blip{0%,100%{opacity:1}50%{opacity:.3}}
+#soundBtn.pulse{animation:btnPulse 1.8s ease-in-out infinite}
+@keyframes btnPulse{0%,100%{box-shadow:inset 2px 2px 0 #5C6A58,inset -2px -2px 0 #212820,0 4px 0 -1px rgba(0,0,0,.6),0 0 0 0 rgba(127,217,87,.55)}50%{box-shadow:inset 2px 2px 0 #5C6A58,inset -2px -2px 0 #212820,0 4px 0 -1px rgba(0,0,0,.6),0 0 0 8px rgba(127,217,87,0)}}
+
+.bottomnav{display:none;position:fixed;left:0;right:0;bottom:0;height:70px;z-index:220;background:linear-gradient(180deg,rgba(12,17,12,.97),rgba(7,10,8,.99));border-top:3px solid #000;box-shadow:0 -12px 28px -18px #000;padding:7px 8px env(safe-area-inset-bottom)}
+.bottomnav a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:var(--dim2);font:7.5px/1 var(--pixel);letter-spacing:.4px;border:2px solid transparent;position:relative;min-width:0}
+.bottomnav a img{width:22px;height:22px;opacity:.72}
+.bottomnav a.on{color:#fff;background:linear-gradient(180deg,#2E4426,#1D2C18);border-color:#000;box-shadow:inset 2px 2px 0 rgba(127,217,87,.22)}
+.bottomnav a.on img{opacity:1}
+.bottomnav a.on::after{content:'';position:absolute;top:-2px;left:20%;right:20%;height:2px;background:var(--grass-l);box-shadow:0 0 8px var(--grass-l)}
+
+main{padding-top:var(--nav)}
+.page{display:none;animation:pagein .4s cubic-bezier(.2,.8,.3,1)}
+.page.on{display:block}
+@keyframes pagein{from{opacity:0;transform:translateY(16px)}}
+.wrap{max-width:1260px;margin:0 auto;padding:22px 14px 44px;min-width:0}
+.sechead{display:flex;align-items:center;gap:12px;margin:28px 0 15px;padding-bottom:11px;border-bottom:3px solid #000;position:relative;flex-wrap:wrap;min-width:0}
+.sechead::after{content:'';position:absolute;left:0;bottom:-3px;width:120px;height:3px;background:linear-gradient(90deg,var(--grass-l),var(--gold))}
+.sechead img{width:26px;height:26px;flex-shrink:0}
+.sechead h2{font:14px/1.4 var(--pixel);color:#fff;text-shadow:3px 3px 0 #222;letter-spacing:.5px;overflow-wrap:anywhere}
+.sechead p{font-size:13px;color:var(--dim);width:100%;overflow-wrap:anywhere}
+.grid{display:grid;gap:15px;min-width:0}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr))}
+.grid>*{min-width:0}
+
+.hero{position:relative;border:3px solid #000;box-shadow:0 10px 0 -3px rgba(0,0,0,.6),0 28px 52px -26px #000;overflow:hidden;background:#101610}
+.hero .banner{width:100%;height:clamp(170px,27vw,300px);object-fit:cover;image-rendering:auto;filter:saturate(1.06)}
+.hero .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,10,8,.12),rgba(7,10,8,.8) 70%,rgba(7,10,8,.96))}
+.hero .content{position:absolute;left:0;right:0;bottom:0;padding:19px}
+.hero h1{font:clamp(22px,4.6vw,40px)/1.15 var(--pixel);letter-spacing:1px;background:linear-gradient(92deg,#fff 10%,var(--grass-l) 45%,var(--gold-l) 70%,#fff 95%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 6s linear infinite;filter:drop-shadow(4px 4px 0 #2A5A18)}
+@keyframes shimmer{to{background-position:220% 0}}
+.hero .sub{margin-top:11px;font:9px/1.8 var(--pixel);color:var(--gold-l);text-shadow:2px 2px 0 #3F3F3F;overflow-wrap:anywhere}
+.hero .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
+.seasonstrip{display:flex;align-items:center;gap:11px;padding:12px 15px;background:linear-gradient(90deg,#3A2A08,#1B231A 62%);border:3px solid #000;border-top:none;flex-wrap:wrap;min-width:0}
+.seasonstrip img{width:21px;height:21px;flex-shrink:0}
+.seasonstrip b{font:10px/1 var(--pixel);color:var(--gold-l);text-shadow:2px 2px 0 #3F3F3F}
+.seasonstrip span{font-size:12.5px;color:var(--dim);min-width:0;overflow-wrap:anywhere}
+
+.srvlist{background:#0B0F0B;border:3px solid #000;box-shadow:inset 2px 2px 0 #2A3327,inset -2px -2px 0 #050705,0 12px 0 -3px rgba(0,0,0,.5)}
+.srvlist .lh{display:flex;align-items:center;gap:10px;padding:11px 14px;background:#171E16;border-bottom:3px solid #000;min-width:0}
+.srvlist .lh img{width:19px;height:19px;flex-shrink:0}
+.srvlist .lh b{font:9px/1 var(--pixel);color:var(--dim);letter-spacing:.9px;overflow-wrap:anywhere}
+.srvrow{display:flex;gap:14px;padding:14px;border-bottom:2px solid #141A13;transition:.15s;position:relative;align-items:flex-start;min-width:0}
+.srvrow:last-child{border-bottom:none}
+.srvrow:hover{background:#151D14;transform:translateX(3px)}
+.srvrow.featured{background:linear-gradient(90deg,rgba(93,187,62,.13),transparent 72%)}
+.srvrow.featured::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--grass-l);box-shadow:0 0 10px var(--grass-l)}
+.srvrow .icon{width:64px;height:64px;border:2px solid #000;background:#1B231A;flex-shrink:0;box-shadow:0 0 0 2px #2C3729,0 6px 14px -6px #000}
+.srvrow .info{flex:1;min-width:0}
+.srvrow .nm{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.srvrow .nm b{font:11px/1.3 var(--pixel);color:#fff;text-shadow:2px 2px 0 #3F3F3F;overflow-wrap:anywhere}
+.motd{margin-top:9px;font:9px/1.9 var(--pixel);color:#B9C9B4;text-shadow:2px 2px 0 #1A1A1A;word-break:break-word;overflow-wrap:anywhere}
+.motd .g{color:var(--grass-l)}.motd .y{color:var(--gold-l)}.motd .a{color:var(--aqua)}.motd .r{color:#FF8A8A}.motd .w{color:#fff}
+.srvrow .right{display:flex;flex-direction:column;align-items:flex-end;gap:9px;flex-shrink:0}
+.ping{display:flex;align-items:flex-end;gap:2px;height:16px}
+.ping i{width:3px;background:var(--grass-l);box-shadow:0 0 0 1px #000}
+.ping i:nth-child(1){height:4px}.ping i:nth-child(2){height:7px}.ping i:nth-child(3){height:10px}.ping i:nth-child(4){height:13px}.ping i:nth-child(5){height:16px}
+.ping.na i{background:#4C5A48}
+.pcount{font:9px/1 var(--pixel);color:var(--dim);text-shadow:2px 2px 0 #1A1A1A}
+.pcount b{color:var(--grass-l)}
+
+.cdwrap{position:relative;overflow:hidden}
+.cdwrap .cdbanner{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.2;filter:saturate(1.1)}
+.cdwrap .cdveil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,14,10,.86),rgba(10,14,10,.95))}
+.cdinner{position:relative;padding:20px}
+.cdtop{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:17px;min-width:0}
+.cdtop img{width:27px;height:27px;flex-shrink:0}
+.cdtop h3{font:13px/1.3 var(--pixel);color:var(--gold-l);text-shadow:3px 3px 0 #4A3208;flex:1;min-width:150px;overflow-wrap:anywhere}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:11px}
+.tile{background:linear-gradient(180deg,#232C21,#131A12);border:3px solid #000;padding:16px 6px 12px;text-align:center;box-shadow:inset 2px 2px 0 rgba(255,255,255,.09),inset -2px -2px 0 rgba(0,0,0,.6),0 5px 0 -1px rgba(0,0,0,.55);position:relative;overflow:hidden;min-width:0}
+.tile::after{content:'';position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,rgba(127,217,87,.55),transparent)}
+.tile .num{font:clamp(18px,5vw,36px)/1 var(--pixel);color:#fff;text-shadow:4px 4px 0 #2A3A26;letter-spacing:-1px;display:block;transition:transform .18s,color .18s}
+.tile.tick .num{transform:scale(1.12);color:var(--grass-l);text-shadow:4px 4px 0 #1E3A14,0 0 16px rgba(127,217,87,.5)}
+.tile .lbl{margin-top:12px;font:7.5px/1 var(--pixel);color:var(--dim2);letter-spacing:1.3px}
+.tile.sec .num{color:var(--gold-l);text-shadow:4px 4px 0 #4A3208}
+.cdmeta{margin-top:16px;display:flex;flex-direction:column;gap:10px}
+.cdmeta .line{display:flex;align-items:center;gap:9px;font:9px/1.5 var(--pixel);color:var(--dim);flex-wrap:wrap;min-width:0}
+.cdmeta .line img{width:15px;height:15px;flex-shrink:0}
+.cdmeta .line b{color:var(--gold-l);overflow-wrap:anywhere}
+.progline{display:flex;align-items:center;gap:11px}
+.progline .bar{flex:1;height:16px}
+.progline span{font:8px/1 var(--pixel);color:var(--grass-l);min-width:46px;text-align:right}
+
+.support{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(268px,100%),1fr));gap:15px}
+.supcard{position:relative;overflow:hidden}
+.supcard .top{display:flex;align-items:center;gap:13px;padding:15px;border-bottom:3px solid #000;background:linear-gradient(180deg,#26301F,#1A2219);min-width:0}
+.supcard .top img{width:46px;height:46px;border:2px solid #000;background:#101610;padding:4px;box-shadow:0 0 0 2px #33402F;flex-shrink:0}
+.supcard .top div{min-width:0}
+.supcard .top b{display:block;font:11px/1.3 var(--pixel);color:#fff;text-shadow:2px 2px 0 #3F3F3F;overflow-wrap:anywhere}
+.supcard .top span{font:8px/1 var(--pixel);color:var(--grass-l);letter-spacing:.8px;display:block;margin-top:8px;overflow-wrap:anywhere}
+.supcard.bed .top span{color:var(--aqua)}
+.addr{display:flex;align-items:center;gap:9px;padding:12px 14px;background:#0A0F0A;border-bottom:2px solid #141A13;min-width:0}
+.addr code{flex:1;font:11px/1.4 ui-monospace,Menlo,monospace;color:var(--gold-l);word-break:break-all;min-width:0}
+.addr .na{color:var(--dim2);font-style:italic;font-family:var(--body);font-size:12.5px}
+.supcard .body{padding:14px}
+.supcard .body p{font-size:13px;color:var(--dim);margin-bottom:12px;overflow-wrap:anywhere}
+.specrow{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:2px solid #141A13;font-size:12.5px;color:var(--dim);min-width:0}
+.specrow img{width:16px;height:16px;flex-shrink:0}
+.specrow b{margin-left:auto;font:9px/1 var(--pixel);color:var(--txt);text-align:right;overflow-wrap:anywhere}
+
+.infobanner{position:relative;border:3px solid #000;overflow:hidden;box-shadow:0 10px 0 -3px rgba(0,0,0,.5);background:#0D120E}
+.infobanner .bi{width:100%;height:auto;display:block;object-fit:cover;image-rendering:auto}
+.infobanner .ov{position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,10,8,.94),rgba(7,10,8,.62) 58%,rgba(7,10,8,.18))}
+.infobanner .c{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:18px 20px;max-width:680px;min-width:0}
+.infobanner .c b{font:12px/1.4 var(--pixel);color:#fff;text-shadow:3px 3px 0 #2A5A18;overflow-wrap:anywhere}
+.infobanner .c p{font-size:13px;color:#CBDCC6;overflow-wrap:anywhere}
+@media(max-width:760px){
+  .infobanner{display:block}
+  .infobanner .ov{display:none}
+  .infobanner .c{position:static;max-width:none;padding:16px;border-top:3px solid #000;background:linear-gradient(180deg,#151D14,#0D120E)}
+}
+
+.joinhero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:0;border:3px solid #000;overflow:hidden;background:#0D120E;box-shadow:0 10px 0 -3px rgba(0,0,0,.5)}
+.joinhero img{width:100%;height:100%;min-height:220px;object-fit:cover;image-rendering:auto}
+.joinhero .jc{padding:20px;display:flex;flex-direction:column;gap:12px;justify-content:center;border-left:3px solid #000;background:linear-gradient(135deg,rgba(93,187,62,.12),rgba(12,17,12,.95))}
+.joinhero .jc b{font:13px/1.4 var(--pixel);color:#fff;text-shadow:3px 3px 0 #2A5A18;overflow-wrap:anywhere}
+.joinhero .jc p{font-size:13.5px;color:var(--dim);overflow-wrap:anywhere}
+@media(max-width:900px){.joinhero{grid-template-columns:1fr}.joinhero img{min-height:200px;max-height:300px}.joinhero .jc{border-left:none;border-top:3px solid #000}}
+
+.fcard{display:flex;flex-direction:column;transition:transform .16s,box-shadow .16s}
+.fcard:hover{transform:translateY(-4px)}
+.fcard .fh{display:flex;gap:14px;padding:16px;border-bottom:3px solid #000;background:linear-gradient(180deg,#242E20,#1A2219);align-items:flex-start;min-width:0}
+.fcard .fh img{width:54px;height:54px;border:2px solid #000;background:#101610;padding:4px;flex-shrink:0;box-shadow:0 0 0 2px #33402F}
+.fcard .fh div{min-width:0}
+.fcard .fh b{display:block;font:11px/1.45 var(--pixel);color:#fff;text-shadow:2px 2px 0 #3F3F3F;margin-bottom:9px;overflow-wrap:anywhere}
+.fcard .fb{padding:16px;flex:1}
+.fcard .fb p{font-size:13.5px;color:var(--dim);line-height:1.65;overflow-wrap:anywhere}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.chip{display:inline-flex;align-items:center;gap:6px;font:8px/1 var(--pixel);color:var(--dim);background:#131A12;border:2px solid #000;padding:7px 9px;min-width:0}
+.chip img{width:13px;height:13px;flex-shrink:0}
+.chip span{overflow-wrap:anywhere}
+
+.levels{display:flex;flex-direction:column;gap:10px}
+.lvl{display:flex;align-items:center;gap:14px;padding:13px 14px;background:linear-gradient(90deg,#1D251C,#141A13);border:3px solid #000;box-shadow:inset 2px 2px 0 rgba(255,255,255,.05);transition:.16s;min-width:0}
+.lvl:hover{transform:translateX(5px);background:linear-gradient(90deg,#26311F,#171F16);box-shadow:inset 2px 2px 0 rgba(255,255,255,.05),-4px 0 0 var(--grass-l)}
+.lvl img{width:38px;height:38px;flex-shrink:0;border:2px solid #000;background:#0E130D;padding:3px}
+.lvl .n{width:36px;font:12px/1 var(--pixel);color:var(--gold-l);text-shadow:2px 2px 0 #3F3F3F;flex-shrink:0}
+.lvl .t{flex:1;min-width:0}
+.lvl .t b{display:block;font:10px/1.3 var(--pixel);color:#fff;text-shadow:2px 2px 0 #3F3F3F;overflow-wrap:anywhere}
+.lvl .t span{display:block;font-size:12.5px;color:var(--dim);margin-top:7px;overflow-wrap:anywhere}
+.lvl .req{font:8px/1.5 var(--pixel);color:var(--grass-l);text-align:right;flex-shrink:0}
+
+.formsec{margin-bottom:20px}
+.formsec .stitle{display:flex;align-items:center;gap:10px;margin-bottom:13px;min-width:0}
+.formsec .stitle img{width:20px;height:20px;flex-shrink:0}
+.formsec .stitle b{font:10px/1 var(--pixel);color:var(--grass-l);text-shadow:2px 2px 0 #1E3A14;letter-spacing:.5px;overflow-wrap:anywhere}
+.formsec .stitle .ln{flex:1;height:2px;background:linear-gradient(90deg,var(--line2),transparent)}
+.field{display:flex;flex-direction:column;gap:8px;min-width:0}
+.field label{font:9px/1.4 var(--pixel);color:var(--dim);letter-spacing:.5px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
+.field label img{width:15px;height:15px;flex-shrink:0}
+.field label .req{color:var(--red)}
+input.tf,select.tf,textarea.tf{width:100%;background:#080C08;border:3px solid #000;color:var(--txt);box-shadow:inset 2px 2px 0 #222B20,inset -2px -2px 0 #050705;padding:13px;font:13px/1.5 var(--body);outline:none;transition:.14s;min-width:0}
+input.tf:focus,select.tf:focus,textarea.tf:focus{box-shadow:inset 2px 2px 0 #2E4426,inset -2px -2px 0 #050705,0 0 0 3px rgba(93,187,62,.35)}
+input.tf::placeholder,textarea.tf::placeholder{color:#5C6C58}
+select.tf{font:10px/1.4 var(--pixel);cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%237FD957' stroke-width='2'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-color:#080C08;padding-right:34px}
+textarea.tf{min-height:120px;resize:vertical;font-family:var(--body)}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;min-width:0}
+@media(max-width:640px){.formgrid{grid-template-columns:1fr}}
+.headrow{display:flex;gap:13px;align-items:center;padding:12px;background:#0C110C;border:3px solid #000;box-shadow:inset 2px 2px 0 #1D251C;min-width:0}
+.headrow img.head{width:56px;height:56px;border:2px solid #000;background:#161C15;box-shadow:0 0 0 2px #2C3729;flex-shrink:0}
+.headrow .hi{min-width:0;flex:1}
+.headrow .hi b{display:block;font:10px/1.3 var(--pixel);color:#fff;text-shadow:2px 2px 0 #3F3F3F;word-break:break-all}
+.headrow .hi span{display:flex;align-items:center;gap:7px;font:8px/1.5 var(--pixel);color:var(--dim2);margin-top:9px;overflow-wrap:anywhere}
+.headrow .hi span i{width:7px;height:7px;background:var(--dim2);box-shadow:0 0 0 2px #000;font-style:normal;flex-shrink:0}
+.headrow .hi span.online{color:var(--grass-l)}.headrow .hi span.online i{background:var(--grass-l);animation:blip 1.4s infinite}
+.headrow .hi span.offline{color:var(--dim)}.headrow .hi span.offline i{background:#6B7A66}
+.catgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(150px,100%),1fr));gap:9px}
+.catbtn{display:flex;align-items:center;gap:10px;padding:11px;background:#141B13;border:3px solid #000;cursor:pointer;transition:.13s;box-shadow:inset 2px 2px 0 rgba(255,255,255,.05);text-align:left;min-width:0}
+.catbtn img{width:24px;height:24px;flex-shrink:0}
+.catbtn span{font:8px/1.4 var(--pixel);color:var(--dim);letter-spacing:.3px;overflow-wrap:anywhere}
+.catbtn:hover{background:#1D271B;transform:translateY(-2px)}
+.catbtn.on{background:linear-gradient(180deg,#3A2018,#241410);box-shadow:inset 2px 2px 0 rgba(255,138,138,.25),inset -2px -2px 0 rgba(0,0,0,.5),0 0 0 1px rgba(255,85,85,.35)}
+.catbtn.on span{color:#FFB3B3}
+.sevgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(120px,100%),1fr));gap:9px}
+.sevbtn{padding:12px 8px;text-align:center;background:#141B13;border:3px solid #000;cursor:pointer;transition:.13s;box-shadow:inset 2px 2px 0 rgba(255,255,255,.04);min-width:0}
+.sevbtn .sd{width:11px;height:11px;margin:0 auto 9px;border:2px solid #000}
+.sevbtn span{font:8px/1 var(--pixel);color:var(--dim);letter-spacing:.3px}
+.sevbtn:hover{transform:translateY(-2px)}
+.sevbtn.on{box-shadow:inset 2px 2px 0 rgba(255,255,255,.1),0 0 0 1px currentColor}
+.sevbtn.on span{color:#fff}
+.evgrid{display:flex;gap:8px;flex-wrap:wrap}
+.evchip{display:inline-flex;align-items:center;gap:7px;font:8px/1 var(--pixel);color:var(--dim);background:#131A12;border:2px solid #000;padding:9px 11px;cursor:pointer;transition:.13s;user-select:none;min-width:0}
+.evchip img{width:14px;height:14px;flex-shrink:0}
+.evchip:hover{color:var(--txt);transform:translateY(-1px)}
+.evchip.on{color:var(--aqua);background:#10282A;border-color:#051213;box-shadow:0 0 0 1px rgba(85,255,255,.3)}
+.err{font:8px/1.6 var(--pixel);color:var(--red);display:none;overflow-wrap:anywhere}
+.err.show{display:block}
+
+.antibot{background:linear-gradient(180deg,#1A1410,#14100C);border:3px solid #000;box-shadow:inset 2px 2px 0 rgba(255,210,74,.08),inset -2px -2px 0 rgba(0,0,0,.6);padding:16px;min-width:0}
+.antibot .abhead{display:flex;align-items:center;gap:10px;margin-bottom:13px;min-width:0}
+.antibot .abhead img{width:22px;height:22px;flex-shrink:0}
+.antibot .abhead b{font:9px/1 var(--pixel);color:var(--gold-l);text-shadow:2px 2px 0 #3F2A00;overflow-wrap:anywhere}
+.vtrack{position:relative;height:56px;background:#0A0F0A;border:3px solid #000;box-shadow:inset 2px 2px 0 #1D251C;overflow:hidden;user-select:none;touch-action:none}
+.vfill{position:absolute;inset:0;width:0;background:linear-gradient(90deg,#3F8F2A,#7FD957);transition:width .05s linear}
+.vfill.ok{background:linear-gradient(90deg,#B37A12,#FFD24A)}
+.vlabel{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:8px/1 var(--pixel);color:var(--dim);letter-spacing:.6px;pointer-events:none;text-shadow:2px 2px 0 #000;padding:0 64px;text-align:center;overflow-wrap:anywhere}
+.vhandle{position:absolute;top:4px;left:4px;width:48px;height:48px;background:linear-gradient(180deg,#5C6A58,#3A4438);border:3px solid #000;box-shadow:inset 2px 2px 0 #7A8C76,inset -2px -2px 0 #212820;cursor:grab;display:flex;align-items:center;justify-content:center;z-index:2}
+.vhandle img{width:28px;height:28px;pointer-events:none}
+.vhandle:active{cursor:grabbing}
+.vtarget{position:absolute;right:8px;top:8px;width:40px;height:40px;display:grid;place-items:center;opacity:.55;pointer-events:none}
+.vtarget img{width:32px;height:32px}
+.vtrack.done .vhandle{background:linear-gradient(180deg,#F0BE4E,#B37A12);box-shadow:inset 2px 2px 0 #FFE08A,inset -2px -2px 0 #6E4A08}
+.vtrack.done{box-shadow:inset 2px 2px 0 #1D251C,0 0 0 1px rgba(255,210,74,.5),0 0 18px -4px rgba(255,170,0,.5)}
+.vtrack.done .vtarget{opacity:1;filter:drop-shadow(0 0 8px rgba(255,210,74,.65))}
+.hp{position:absolute;left:-9999px;top:auto;width:1px;height:1px;opacity:0;pointer-events:none}
+
+.preview{position:sticky;top:calc(var(--nav) + 14px)}
+.pvcard{background:#0C110C;border:3px solid #000;box-shadow:inset 2px 2px 0 #1D251C;padding:15px;min-width:0}
+.pvcard .pvtop{display:flex;gap:13px;align-items:center;margin-bottom:13px;min-width:0}
+.pvcard .pvtop img{width:52px;height:52px;border:2px solid #000;background:#161C15;flex-shrink:0}
+.pvcard .pvtop b{font:10px/1.4 var(--pixel);color:#fff;word-break:break-all}
+.pvcard .pvtop span{font:8px/1 var(--pixel);color:var(--dim2);display:block;margin-top:7px;overflow-wrap:anywhere}
+.pvrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-top:2px solid #141A13;font-size:12px;color:var(--dim);min-width:0}
+.pvrow b{font:8px/1 var(--pixel);color:var(--txt);text-align:right;max-width:60%;overflow-wrap:anywhere}
+.qinfo{display:flex;flex-direction:column;gap:10px}
+.qrow{display:flex;align-items:center;gap:11px;padding:11px;background:#131A12;border:3px solid #000;min-width:0}
+.qrow img{width:22px;height:22px;flex-shrink:0}
+.qrow .qt{flex:1;min-width:0}
+.qrow .qt b{display:block;font:8px/1.4 var(--pixel);color:var(--dim);letter-spacing:.4px;overflow-wrap:anywhere}
+.qrow .qt span{font-size:12px;color:var(--txt);overflow-wrap:anywhere}
+.pulse{width:9px;height:9px;background:var(--grass-l);box-shadow:0 0 0 2px #000,0 0 10px var(--grass-l);animation:blip 1.3s infinite;flex-shrink:0}
+.reportlist{display:flex;flex-direction:column;gap:9px;max-height:420px;overflow-y:auto}
+.ritem{display:flex;gap:11px;padding:11px;background:#131A12;border:3px solid #000;align-items:flex-start;min-width:0}
+.ritem img{width:36px;height:36px;border:2px solid #000;flex-shrink:0;background:#161C15}
+.ritem .ri{flex:1;min-width:0}
+.ritem .ri b{display:block;font:9px/1.4 var(--pixel);color:#fff;word-break:break-all}
+.ritem .ri span{display:block;font-size:12px;color:var(--dim);margin-top:6px;overflow-wrap:anywhere}
+.ritem .ri .id{font:8px/1 var(--pixel);color:var(--gold-l);margin-top:7px}
+.success{display:none;text-align:center;padding:26px 18px}
+.success.show{display:block;animation:pagein .4s}
+.success img.big{width:80px;height:80px;margin:0 auto 17px;border:3px solid #000;box-shadow:0 0 0 3px #2C3729,0 0 30px -6px rgba(23,201,100,.6);animation:bob 2.4s ease-in-out infinite}
+.success h3{font:14px/1.5 var(--pixel);color:var(--grass-l);text-shadow:3px 3px 0 #1E3A14;margin-bottom:13px;overflow-wrap:anywhere}
+.success p{font-size:13.5px;color:var(--dim);max-width:480px;margin:0 auto 17px;overflow-wrap:anywhere}
+.ticket{display:inline-flex;align-items:center;gap:11px;padding:13px 17px;background:#0A0F0A;border:3px solid #000;box-shadow:inset 2px 2px 0 #222B20;font:12px/1 var(--pixel);color:var(--gold-l);margin-bottom:17px;overflow-wrap:anywhere}
+.ticket img{width:18px;height:18px;flex-shrink:0}
+.nextsteps{display:flex;flex-direction:column;gap:9px;text-align:left;max-width:460px;margin:0 auto 18px}
+
+.steps{display:flex;flex-direction:column;gap:11px}
+.step{display:flex;gap:13px;padding:14px;background:#141B13;border:3px solid #000;align-items:flex-start;min-width:0}
+.step .no{width:32px;height:32px;display:grid;place-items:center;background:#3F8F2A;border:2px solid #000;font:10px/1 var(--pixel);color:#fff;text-shadow:2px 2px 0 #235418;flex-shrink:0}
+.step img.si{width:27px;height:27px;flex-shrink:0}
+.step .st{flex:1;min-width:0}
+.step .st b{display:block;font:10px/1.4 var(--pixel);color:#fff;margin-bottom:7px;overflow-wrap:anywhere}
+.step .st p{font-size:13px;color:var(--dim);overflow-wrap:anywhere}
+.rules{display:flex;flex-direction:column;gap:9px}
+.rule{display:flex;gap:12px;padding:12px;background:#141B13;border:3px solid #000;font-size:13px;color:var(--dim);align-items:flex-start;min-width:0}
+.rule img{width:21px;height:21px;flex-shrink:0}
+.rule b{color:#fff;font-weight:600}
+.rule span{min-width:0;overflow-wrap:anywhere}
+
+.shophead{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:15px;align-items:stretch}
+@media(max-width:760px){.shophead{grid-template-columns:1fr}}
+.shophead .shmain{padding:18px;display:flex;flex-direction:column;gap:12px;justify-content:center}
+.shophead .shmain h2{font:16px/1.35 var(--pixel);color:#fff;text-shadow:3px 3px 0 #222;overflow-wrap:anywhere}
+.shophead .shmain p{font-size:13.5px;color:var(--dim);overflow-wrap:anywhere}
+.shophead .shgif{border:3px solid #000;background:#101610;overflow:hidden;display:grid;place-items:center}
+.shophead .shgif img{width:100%;height:100%;object-fit:cover;image-rendering:auto}
+.rankgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:15px}
+.rankcard{position:relative;overflow:hidden;border:3px solid #000;background:linear-gradient(180deg,#1B231A,#111710);box-shadow:inset 2px 2px 0 rgba(255,255,255,.06),0 10px 0 -3px rgba(0,0,0,.5),0 24px 48px -24px #000;transition:transform .16s,box-shadow .16s}
+.rankcard:hover{transform:translateY(-5px)}
+.rankcard .rtop{padding:16px;border-bottom:3px solid #000;background:linear-gradient(135deg,rgba(255,255,255,.05),transparent);display:flex;gap:13px;align-items:center;min-width:0}
+.rankcard .rtop img{width:48px;height:48px;border:2px solid #000;background:#101610;padding:3px;flex-shrink:0}
+.rankcard .rtop div{min-width:0}
+.rankcard .rname{font:13px/1 var(--pixel);text-shadow:3px 3px 0 rgba(0,0,0,.65);letter-spacing:.5px;overflow-wrap:anywhere}
+.rankcard .rprice{font:10px/1 var(--pixel);color:var(--txt);margin-top:9px;text-shadow:2px 2px 0 #222}
+.rankcard .rbody{padding:16px;display:flex;flex-direction:column;gap:13px;min-height:230px}
+.rankcard .perks{display:flex;flex-direction:column;gap:8px;flex:1}
+.perk{display:flex;gap:9px;align-items:flex-start;font-size:13px;color:var(--dim);min-width:0}
+.perk img{width:16px;height:16px;flex-shrink:0;margin-top:2px}
+.perk span{overflow-wrap:anywhere}
+.rankcard .rfoot{padding:0 16px 16px}
+.rankbar{height:5px;background:#050806;border:2px solid #000;overflow:hidden;margin-bottom:13px}
+.rankbar i{display:block;height:100%;width:var(--p,20%);background:currentColor;box-shadow:0 0 12px currentColor}
+.buyNote{font:8px/1.6 var(--pixel);color:var(--dim2);margin-top:10px;overflow-wrap:anywhere}
+
+.modal{position:fixed;inset:0;z-index:500;background:rgba(5,8,6,.9);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:16px}
+.modal.on{display:flex;animation:pagein .25s}
+.modal .box{width:min(620px,96vw);max-height:88vh;overflow-y:auto}
+.buyRank{display:flex;gap:13px;align-items:center;padding:14px;background:#0C110C;border:3px solid #000;box-shadow:inset 2px 2px 0 #1D251C;margin-bottom:15px;min-width:0}
+.buyRank img{width:46px;height:46px;border:2px solid #000;flex-shrink:0;background:#101610;padding:3px}
+.buyRank .brt{min-width:0;flex:1}
+.buyRank .brt b{display:block;font:12px/1.3 var(--pixel);overflow-wrap:anywhere;text-shadow:2px 2px 0 #000}
+.buyRank .brt span{display:block;font-size:12.5px;color:var(--dim);margin-top:7px;overflow-wrap:anywhere}
+.paybox{background:#0A0F0A;border:3px solid #000;box-shadow:inset 2px 2px 0 #1D251C;padding:15px;display:grid;grid-template-columns:150px minmax(0,1fr);gap:15px;align-items:center;min-width:0}
+@media(max-width:520px){.paybox{grid-template-columns:1fr;text-align:center}}
+.paybox .qrwrap{width:150px;height:150px;background:#fff;border:3px solid #000;display:grid;place-items:center;margin:0 auto;overflow:hidden}
+.paybox .qrwrap img{width:134px;height:134px;image-rendering:pixelated}
+.qrisBadge{display:inline-flex;align-items:center;gap:8px;padding:8px 10px;background:#111;border:2px solid #000;box-shadow:inset 2px 2px 0 #333;font:9px/1 var(--pixel);color:#fff}
+.qrisBadge svg{width:22px;height:22px;flex-shrink:0}
+.payInfo{display:flex;flex-direction:column;gap:9px;min-width:0}
+.payInfo .pi{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--dim);border-top:2px solid #141A13;padding-top:9px;min-width:0}
+.payInfo .pi b{font:9px/1 var(--pixel);color:var(--txt);text-align:right;overflow-wrap:anywhere}
+.termsCheck{display:flex;gap:11px;align-items:flex-start;padding:13px;background:#141B13;border:3px solid #000;cursor:pointer;min-width:0}
+.termsCheck .box{width:22px;height:22px;border:3px solid #000;background:#080C08;box-shadow:inset 2px 2px 0 #222B20;display:grid;place-items:center;flex-shrink:0}
+.termsCheck .box svg{width:14px;height:14px;color:var(--grass-l);opacity:0}
+.termsCheck.on .box{background:#1B2C16;box-shadow:inset 2px 2px 0 #2E4426}
+.termsCheck.on .box svg{opacity:1}
+.termsCheck span{font-size:12.5px;color:var(--dim);min-width:0;overflow-wrap:anywhere}
+.termsCheck a{color:var(--gold-l);text-decoration:underline}
+
+#toasts{position:fixed;bottom:calc(14px + var(--bottom));left:50%;transform:translateX(-50%);z-index:600;display:flex;flex-direction:column;gap:9px;width:min(520px,94vw);pointer-events:none}
+.toast{pointer-events:auto;display:flex;align-items:center;gap:12px;padding:13px;background:#1A2219;border:3px solid #000;box-shadow:inset 2px 2px 0 rgba(255,255,255,.08),0 16px 36px -16px #000;animation:tin .3s cubic-bezier(.2,1.3,.4,1);min-width:0}
+@keyframes tin{from{opacity:0;transform:translateY(18px)}}
+.toast.out{animation:tout .25s forwards}
+@keyframes tout{to{opacity:0;transform:translateY(12px)}}
+.toast img{width:24px;height:24px;flex-shrink:0}
+.toast p{flex:1;font-size:13px;color:var(--txt);min-width:0;overflow-wrap:anywhere}
+.toast p small{display:block;font:8px/1.5 var(--pixel);color:var(--dim2);margin-top:6px}
+
+footer{border-top:3px solid #000;margin-top:36px;padding:23px 14px 42px;background:linear-gradient(180deg,rgba(10,14,10,.6),rgba(7,10,8,.95))}
+.fwrap{max-width:1260px;margin:0 auto;display:flex;gap:18px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+footer p{font-size:12.5px;color:var(--dim2);max-width:680px;overflow-wrap:anywhere}
+footer b{color:var(--dim)}
+.fbrand{display:flex;align-items:center;gap:12px;min-width:0}
+.fbrand img{width:40px;height:40px;border:2px solid #000;flex-shrink:0}
+.fbrand b{font:11px/1 var(--pixel);color:#fff;text-shadow:2px 2px 0 #2E5A1C;display:block;overflow-wrap:anywhere}
+.fbrand span{font:7px/1 var(--pixel);color:var(--dim2);display:block;margin-top:8px;letter-spacing:1px;overflow-wrap:anywhere}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+@media(max-width:900px){
+  .brand .bt span{display:none}
+  .statuspill{display:none}
+  .tiles{gap:7px}.tile{padding:12px 4px 9px}
+  .panel-b{padding:14px}
+}
+@media(max-width:760px){
+  :root{--bottom:70px}
+  .topnav .navlinks{display:none}
+  .bottomnav{display:flex}
+  .brand .bt{display:none}
+  .brand img{width:34px;height:34px}
+  .wrap{padding:16px 10px 34px}
+  .sechead h2{font-size:12px}
+  .hero .banner{height:210px}
+  .hero .content{padding:14px}
+  .srvrow{flex-wrap:wrap}
+  .srvrow .right{align-items:flex-start;width:100%;flex-direction:row;justify-content:space-between;flex-wrap:wrap}
+  .preview{position:static}
+  .tile .lbl{font-size:6.5px;letter-spacing:.7px}
+}
+@media(max-width:520px){
+  .btn .lbl{display:none}.btn{padding:11px}
+  .srvrow .icon{width:50px;height:50px}
+  .navlinks a span{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* ===== UPDATE: BACKGROUND, BANNER, COIN & RESPONSIVE ===== */
+body:has(#page-home.on){
+  background-image:linear-gradient(rgba(5,9,6,.76),rgba(5,9,6,.88)),url("https://i.imgur.com/XtbaM9M.jpeg");
+  background-size:cover;background-position:center;background-attachment:fixed;
+}
+body:has(#page-report.on){
+  background-image:linear-gradient(rgba(5,9,6,.76),rgba(5,9,6,.9)),url("https://i.imgur.com/4nWlaiE.gif");
+  background-size:cover;background-position:center;background-attachment:fixed;
+}
+.report-banner,.shop-banner{
+  width:100%;height:200px;border:3px solid #000;border-radius:8px;
+  margin:0 0 20px;background-size:cover;background-position:center;
+  box-shadow:0 10px 0 -3px rgba(0,0,0,.55),0 20px 40px -24px #000;
+}
+.report-banner{background-image:url("https://i.imgur.com/Hq3TqYn.gif")}
+.shop-banner{background-image:url("https://i.imgur.com/uQAeTzt.jpeg")}
+.rankcard .rprice{display:flex;align-items:center;gap:8px}
+.rankcard .rprice::before{
+  content:"";display:inline-block;width:19px;height:19px;flex:0 0 19px;
+  background:url("https://i.imgur.com/QSUAtzQ.gif") center/contain no-repeat;
+  image-rendering:pixelated;
+}
+.mobile-menu-toggle{display:none;align-items:center;justify-content:center;gap:7px;
+  min-height:42px;padding:9px 12px;background:#182216;color:var(--txt);
+  border:2px solid #000;box-shadow:inset 2px 2px 0 rgba(255,255,255,.08);
+  font:8px/1 var(--pixel);white-space:nowrap;cursor:pointer}
+.mobile-menu-toggle .hamb{font:20px/1 Arial,sans-serif}
+@media(max-width:768px){
+  body{background-attachment:scroll}
+  .topnav{height:auto;min-height:var(--nav);flex-wrap:wrap;padding:8px 10px;gap:8px}
+  .mobile-menu-toggle{display:inline-flex;margin-left:auto}
+  .navlinks{display:none;order:5;flex:0 0 100%;width:100%;max-width:none;
+    margin:0;padding:7px 0 2px;flex-direction:column;gap:5px;
+    border-top:1px solid var(--line);overflow:visible}
+  .navlinks.active{display:flex}
+  .navlinks a{width:100%;padding:12px;border:1px solid var(--line)}
+  .navright{margin-left:auto}
+  .sp{display:none}
+  .countdown-container{flex-direction:column;gap:10px}
+  .countdown-item{padding:15px;min-width:80px}
+  .server-list{grid-template-columns:1fr}
+  .server-card{margin-bottom:15px}
+  .form-group{flex-direction:column}
+  .form-group label{margin-bottom:5px}
+  .report-form input,.report-form select,.report-form textarea{width:100%;max-width:100%}
+  .rankgrid{grid-template-columns:1fr}
+  .rankcard{margin-bottom:8px}
+  .progress-bar{width:100%;height:20px}
+  .slider-container{padding:10px 0}
+  img,.banner{max-width:100%}
+  .report-banner,.shop-banner{height:150px}
+  button,.btn{min-height:44px}
+  h1{font-size:clamp(20px,6vw,1.5rem)}
+  h2{font-size:1.3rem}
+  h3{font-size:1.1rem}
+  input,select,textarea{font-size:16px!important}
+}
+@media(min-width:769px) and (max-width:1024px){
+  .rankgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .server-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(prefers-reduced-motion:reduce){
+  body:has(#page-home.on),body:has(#page-report.on){background-attachment:scroll}
+}
+
+
+
+/* ===== UPDATE 2: PAGE BACKGROUNDS, JOIN BANNER & DESKTOP NOTICE ===== */
+body.home{background-image:linear-gradient(rgba(5,9,6,.76),rgba(5,9,6,.88)),url("https://i.imgur.com/XtbaM9M.jpeg")!important;background-size:cover;background-position:center;background-attachment:fixed;background-repeat:no-repeat}
+body.report{background-image:linear-gradient(rgba(5,9,6,.76),rgba(5,9,6,.90)),url('https://i.imgur.com/4nWlaiE.gif')!important;background-size:cover;background-position:center;background-attachment:fixed;background-repeat:no-repeat}
+body.join{background-image:linear-gradient(rgba(5,9,6,.76),rgba(5,9,6,.88)),url('https://i.imgur.com/LcMCcsj.gif')!important;background-size:cover;background-position:center;background-attachment:fixed;background-repeat:no-repeat}
+.join-banner{width:100%;height:200px;border-radius:8px;margin-bottom:20px;background-image:url('https://i.imgur.com/uQAeTzt.jpeg');background-size:100% auto;background-position:center;background-repeat:no-repeat;image-rendering:pixelated;border:3px solid #000;box-shadow:0 10px 0 -3px rgba(0,0,0,.55),0 20px 40px -24px #000}
+.desktop-only-warning{display:none;position:fixed;inset:0;width:100%;height:100vh;height:100dvh;background:rgba(0,0,0,.96);z-index:10000;justify-content:center;align-items:center;flex-direction:column;text-align:center;padding:24px;box-sizing:border-box}
+.desktop-only-warning.active{display:flex}
+.desktop-only-warning img{width:150px;height:150px;object-fit:contain;image-rendering:pixelated;margin-bottom:20px}
+.desktop-only-warning h2{color:#fff;font-family:var(--pixel,monospace);font-size:clamp(17px,3vw,24px);margin:0 0 15px;text-shadow:2px 2px 0 #3f3f3f}
+.desktop-only-warning p{color:#aaa;font-family:var(--pixel,monospace);font-size:clamp(11px,1.8vw,16px);max-width:500px;line-height:1.8;margin:0}
+.desktop-only-warning .btn-desktop{margin-top:20px;padding:15px 22px;background:#4caf50;color:#fff;border:2px solid #000;border-radius:4px;font-family:var(--pixel,monospace);font-size:14px;cursor:pointer;min-height:48px}
+.desktop-only-warning .btn-desktop:hover{background:#45a049}
+.message-notification{background-image:url('https://i.imgur.com/KM4v5bX.gif');background-size:contain;background-repeat:no-repeat;background-position:center;width:64px;height:64px;image-rendering:pixelated;margin:10px auto;display:block}
+.toast-message{position:fixed;top:20px;right:20px;max-width:min(420px,calc(100vw - 40px));background:rgba(0,0,0,.94);color:#fff;padding:13px 18px;border-radius:8px;border:2px solid #4caf50;font-family:var(--pixel,monospace);font-size:12px;line-height:1.6;z-index:9999;display:flex;align-items:center;gap:13px;box-shadow:0 8px 28px #0008;animation:slideIn .3s ease}
+.toast-message img{width:32px;height:32px;object-fit:contain;image-rendering:pixelated;flex:0 0 32px}
+.toast-message.error{border-color:#e05252}
+@keyframes slideIn{from{transform:translateX(400px);opacity:0}to{transform:translateX(0);opacity:1}}
+@media(max-width:1024px){.desktop-only-warning{display:flex}body.warning-open{overflow:hidden!important}}
+@media(max-width:768px){body.home,body.report,body.join{background-attachment:scroll}.join-banner{height:150px;background-size:cover}.toast-message{top:12px;right:12px;max-width:calc(100vw - 24px)}}
+@media(prefers-reduced-motion:reduce){.toast-message{animation:none}}
+
+
+/* Season 6 update: consistent banner and Join-page image sizing */
+.join-banner,.report-banner,.shop-banner{
+  display:block;width:100%;max-width:100%;height:180px;max-height:200px;
+  margin:20px auto;border-radius:8px;background-size:cover;background-position:center;
+  background-repeat:no-repeat;image-rendering:pixelated;box-sizing:border-box;
+}
+.join-banner{background-image:url('https://i.imgur.com/Ha0dJN9.gif')!important;height:180px;max-height:220px;margin:20px auto;background-size:cover;background-position:center}
+.report-banner{background-image:url('https://i.imgur.com/Hq3TqYn.gif')}
+.shop-banner{background-image:url('https://i.imgur.com/uQAeTzt.jpeg')}
+#page-join .joinhero>img{display:block;width:100%;max-width:100%;height:auto;max-height:150px;object-fit:contain;margin:0 auto}
+#page-join .panel-h>img[data-tex="block/grass_block_side.png"],
+#page-join .panel-h>img[data-tex="block/bedrock.png"]{
+  width:48px;height:48px;max-width:48px;object-fit:contain;image-rendering:pixelated;flex:0 0 48px
+}
+#page-join .tag img[data-tex="block/grass_block_side.png"],
+#page-join .tag img[data-tex="block/bedrock.png"]{
+  width:24px;height:24px;max-width:24px;object-fit:contain;image-rendering:pixelated;flex:0 0 24px
+}
+#page-join .step img.si{display:block;width:40px;height:40px;max-width:40px;max-height:40px;object-fit:contain;image-rendering:pixelated;flex:0 0 40px}
+#page-join .steps .step{min-width:0}
+.desktop-only-warning{display:none;opacity:0;transition:opacity .3s ease}
+.desktop-only-warning.active{display:flex;opacity:1}
+body.warning-open{overflow:hidden!important}
+@media(max-width:768px){
+  .join-banner,.report-banner,.shop-banner{height:120px;max-height:120px;margin:10px auto}
+  #page-join .panel-h>img[data-tex="block/grass_block_side.png"],
+  #page-join .panel-h>img[data-tex="block/bedrock.png"]{width:42px;height:42px;max-width:42px;flex-basis:42px}
+  #page-join .tag img[data-tex="block/grass_block_side.png"],
+  #page-join .tag img[data-tex="block/bedrock.png"]{width:22px;height:22px;max-width:22px;flex-basis:22px}
+  #page-join .step img.si{width:34px;height:34px;max-width:34px;max-height:34px;flex-basis:34px}
+}
+@media(prefers-reduced-motion:reduce){.desktop-only-warning{transition:none}}
+
+/* ===== UPDATE 4: JOIN BANNER & TEXT-ONLY EDITION LABELS ===== */
+#page-join .join-banner{background-image:url('https://i.imgur.com/f61gd9O.gif')!important;background-size:cover;background-position:center;background-repeat:no-repeat;height:200px;max-height:none;margin:0 0 20px;display:block}
+#page-join .joinhero .tag img[data-tex="block/grass_block_side.png"],
+#page-join .joinhero .tag img[data-tex="block/bedrock.png"],
+#page-join .panel-h>img[data-tex="block/grass_block_side.png"],
+#page-join .panel-h>img[data-tex="block/bedrock.png"],
+#page-join .steps img.grass-block-icon,
+#page-join .steps img.bedrock-icon,
+#page-join .steps img.edition-icon,
+#page-join .edition-card img{display:none!important}
+#page-join .edition-text-header{font-family:var(--pixel,monospace);font-size:22px;color:#fff;text-shadow:2px 2px 0 #3f3f3f;text-align:center;margin:0 0 15px;padding:12px;background:rgba(0,0,0,.6);border:2px solid #555;border-radius:4px;display:block;letter-spacing:2px}
+#page-join .panel-h .edition-text-header{margin:0 8px 0 0;padding:7px 9px;font-size:13px;letter-spacing:1px;flex:0 0 auto}
+#page-join .joinhero .tag{gap:6px}
+#page-join .joinhero .tag .edition-inline{font-family:var(--pixel,monospace);font-size:11px;letter-spacing:.5px}
+@media(max-width:768px){#page-join .join-banner{height:180px;max-height:220px;margin:10px auto}#page-join .edition-text-header{font-size:17px;padding:10px}}
+
+
+/* UPDATE 5: Minecraft XP boot bar */
+.xpbar-container{width:100%;display:flex;flex-direction:column;align-items:center;gap:6px}
+.xpbar{width:100%;max-width:380px;height:14px;background:#202020;border:2px solid #000;box-shadow:inset 1px 1px 0 rgba(255,255,255,.1);position:relative;overflow:hidden;image-rendering:pixelated}
+.xpbar-fill{height:100%;width:0%;background:linear-gradient(to bottom,#7FFF00 0%,#4CAF00 40%,#3D8C00 60%,#2D6B00 100%);box-shadow:inset 0 2px 0 rgba(255,255,255,.4),inset 0 -2px 0 rgba(0,0,0,.3);transition:width .3s ease;position:relative;z-index:1}
+.xpbar-segments{position:absolute;inset:0;width:100%;height:100%;background:repeating-linear-gradient(to right,transparent 0,transparent 18px,rgba(0,0,0,.3) 18px,rgba(0,0,0,.3) 19px);pointer-events:none;z-index:2}
+.xp-level{font-family:'Minecraft',monospace;font-size:16px;color:#80FF20;text-shadow:2px 2px 0 #3F3F3F;letter-spacing:1px}
+#page-join .join-banner{background-image:url('https://i.imgur.com/f61gd9O.gif')!important;background-size:cover;background-position:center;background-repeat:no-repeat;width:100%;height:200px;max-height:none;border:3px solid #000;box-shadow:0 10px 0 -3px rgba(0,0,0,.55),0 20px 40px -24px #000}
+.joinhero .jc .edition-inline{font-family:var(--pixel,monospace);font-size:11px;letter-spacing:.5px}
+@media(max-width:768px){#page-join .join-banner{height:150px}}
+
+</style>
+<!-- PXR · Pixel Rotate Warning -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+#pxr-overlay{position:fixed;inset:0;z-index:2147483000;display:none;align-items:center;justify-content:center;padding:24px;overflow:auto;text-align:center;font-family:'Press Start 2P','Courier New',monospace;color:#f0f0f0;background:radial-gradient(ellipse at center,rgba(0,0,0,0) 40%,rgba(0,0,0,.62) 100%),linear-gradient(rgba(10,6,3,.52),rgba(10,6,3,.74)),#0d0906;image-rendering:pixelated;-webkit-font-smoothing:none}
+@media screen and (orientation:portrait) and (max-width:900px){body.pxr-phone:not(.pxr-skipped) #pxr-overlay{display:flex}}
+body.pxr-skipped #pxr-overlay{display:none!important}
+.pxr-panel{position:relative;width:100%;max-width:430px;margin:auto;padding:26px 20px 22px;background:rgba(0,0,0,.64);border:3px solid #000;box-shadow:inset 3px 3px 0 rgba(255,255,255,.09),inset -3px -3px 0 rgba(0,0,0,.55),0 8px 0 rgba(0,0,0,.45)}
+.pxr-title{margin:0 0 12px;font-size:17px;color:#ffff55;letter-spacing:1px;text-shadow:3px 3px 0 #3f3f3f}.pxr-sub{margin:0;font-size:9px;line-height:1.9;color:#d8d8d8;text-shadow:2px 2px 0 #3f3f3f}.pxr-sub2{margin:0 0 10px;font-size:10px;color:#f0f0f0;text-shadow:2px 2px 0 #3f3f3f}
+.pxr-divider{display:flex;align-items:center;gap:8px;margin:18px 0 12px;font-size:8px;color:#9c9c9c}.pxr-divider:before,.pxr-divider:after{content:'';flex:1;height:2px;background:#000;box-shadow:0 2px 0 rgba(255,255,255,.08)}
+.pxr-tip{margin:0 0 16px;padding:10px 12px;text-align:left;font-size:8px;line-height:2;background:rgba(12,0,16,.9);border:2px solid #2b0a63;box-shadow:inset 0 0 0 2px #1c0647}.pxr-tip b{font-weight:normal;color:#c07bff}.pxr-tip .pxr-k{color:#9c9c9c}.pxr-tip .pxr-v{color:#ffff55}
+.pxr-btn{position:relative;display:block;width:100%;margin-top:10px;padding:13px 16px;font-family:inherit;font-size:11px;letter-spacing:.5px;color:#e8e8e8;text-shadow:2px 2px 0 #383838;background:#757575;border:2px solid #000;border-radius:0;cursor:pointer;overflow:hidden;box-shadow:inset 2px 2px 0 #b5b5b5,inset -2px -2px 0 #4c4c4c}.pxr-btn:not(.pxr-btn-alt):after{content:'';position:absolute;inset:0;pointer-events:none;opacity:.13;background:url('https://i.imgur.com/mNHejho.jpeg') 0 0/32px repeat;filter:grayscale(1) brightness(1.7)}.pxr-btn:hover{color:#ffffa0}.pxr-btn:active{box-shadow:inset -2px -2px 0 #b5b5b5,inset 2px 2px 0 #4c4c4c;transform:translateY(1px)}.pxr-btn-alt{background:#5c5c5c;font-size:9px;padding:11px 16px}
+.pxr-cube-wrap{width:74px;height:74px;margin:0 auto 20px;perspective:420px}.pxr-cube{width:100%;height:100%;position:relative;transform-style:preserve-3d;animation:pxr-spin 7s linear infinite}.pxr-face{position:absolute;inset:0;border:2px solid rgba(0,0,0,.45);background:#79553a}.pxr-f-front{transform:translateZ(37px)}.pxr-f-back{transform:rotateY(180deg) translateZ(37px);filter:brightness(.72)}.pxr-f-right{transform:rotateY(90deg) translateZ(37px);filter:brightness(.82)}.pxr-f-left{transform:rotateY(-90deg) translateZ(37px);filter:brightness(.82)}.pxr-f-top{transform:rotateX(90deg) translateZ(37px);filter:brightness(1.18)}.pxr-f-bottom{transform:rotateX(-90deg) translateZ(37px);filter:brightness(.5)}
+@keyframes pxr-spin{from{transform:rotateX(-18deg) rotateY(0deg)}to{transform:rotateX(-18deg) rotateY(360deg)}}.pxr-parts{position:absolute;inset:0;overflow:hidden;pointer-events:none}.pxr-part{position:absolute;bottom:-10px;opacity:.85;animation:pxr-rise linear infinite}@keyframes pxr-rise{to{transform:translateY(-110vh);opacity:0}}
+@media(prefers-reduced-motion:reduce){.pxr-cube{animation:none}.pxr-part{display:none}}
+</style>
+<style id="pxr-welcome-style">
+@font-face{
+  font-family:"MojangMinecraft";
+  src:url("https://classic.minecraft.net/assets/fonts/minecraftfont.woff") format("woff");
+  font-display:swap;
+}
+#pxr-overlay{
+  position:fixed;inset:0;z-index:2147483000;display:none;align-items:center;justify-content:center;
+  padding:clamp(16px,4vw,38px);overflow:auto;text-align:center;color:#fff;
+  font-family:"MojangMinecraft",'Press Start 2P',monospace;
+  background:#080d09 url("https://i.imgur.com/XtbaM9M.jpeg") center/cover no-repeat;
+  image-rendering:pixelated;-webkit-font-smoothing:none;
+}
+@media screen and (max-width:900px){
+  body.pxr-phone:not(.skipped) #pxr-overlay{display:flex}
+}
+body.skipped #pxr-overlay,body.pxr-skipped #pxr-overlay{display:none!important}
+body.desk{min-width:1100px}
+.pxr-fireworks{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  opacity:.72;filter:brightness(1.15) saturate(1.7) contrast(1.12);
+  mix-blend-mode:screen;pointer-events:none;
+}
+.pxr-shade{
+  position:absolute;inset:0;background:
+    linear-gradient(180deg,rgba(3,8,5,.25),rgba(3,8,5,.72)),
+    linear-gradient(90deg,rgba(0,0,0,.38),transparent 48%,rgba(0,0,0,.35)),
+    radial-gradient(ellipse at center,rgba(5,12,7,.04),rgba(0,0,0,.68));
+}
+.pxr-panel{
+  position:relative;z-index:2;width:min(100%,610px);margin:auto;
+  padding:clamp(25px,5vw,44px);
+  background:linear-gradient(145deg,rgba(14,22,15,.91),rgba(5,10,7,.88));
+  border:1px solid rgba(202,230,190,.38);
+  outline:3px solid rgba(0,0,0,.55);
+  box-shadow:0 22px 70px rgba(0,0,0,.65),inset 0 1px rgba(255,255,255,.13);
+  backdrop-filter:blur(9px);
+}
+.pxr-topline{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 0 23px;color:#c4d8bc;font:11px/1.4 system-ui,sans-serif;letter-spacing:2px;text-transform:uppercase}
+.pxr-topline:before,.pxr-topline:after{content:"";height:1px;width:36px;background:linear-gradient(90deg,transparent,#9acb82)}
+.pxr-topline:after{transform:scaleX(-1)}
+.pxr-firework-icon{
+  display:block;width:52px;height:52px;object-fit:contain;margin:0 auto 18px;
+  image-rendering:pixelated;filter:drop-shadow(0 5px 12px rgba(0,0,0,.8));
+}
+.pxr-eyebrow{margin:0 0 12px;font:12px/1.6 system-ui,sans-serif;font-weight:700;letter-spacing:3px;color:#b7d8a8;text-transform:uppercase}
+.pxr-title{margin:0 0 18px;font-size:clamp(25px,5vw,39px);line-height:1.35;letter-spacing:.3px;color:#fff;text-shadow:3px 3px #333,5px 5px #000}
+.pxr-sub{margin:0 0 12px;font-size:clamp(18px,3.6vw,23px);line-height:1.6;color:#fff;text-shadow:2px 2px #000}
+.pxr-sub strong{color:#ffe58a;font-weight:normal}
+.pxr-desc{max-width:475px;margin:0 auto 19px;font:15px/1.85 system-ui,-apple-system,'Segoe UI',sans-serif;color:#e4ebe1}
+.pxr-services{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:22px 0 23px;text-align:left
+}
+.pxr-service{
+  min-width:0;padding:13px 14px;background:rgba(255,255,255,.055);
+  border:1px solid rgba(207,231,195,.2);box-shadow:inset 0 1px rgba(255,255,255,.05)
+}
+.pxr-service b{display:block;margin-bottom:6px;color:#d5f0c7;font:13px/1.5 system-ui,sans-serif}
+.pxr-service span{display:block;color:#c4cec0;font:12px/1.65 system-ui,sans-serif}
+.pxr-note{margin:0 auto 22px;font:12px/1.7 system-ui,sans-serif;color:#aebbaa}
+.pxr-btn{
+  display:block;position:relative;width:100%;margin:0;padding:17px 20px;
+  border:2px solid #b8d9a4;border-radius:3px;
+  background:linear-gradient(180deg,#6bb348,#397c2d);color:#fff;
+  font-family:"MojangMinecraft",'Press Start 2P',monospace;font-size:clamp(13px,2.6vw,17px);line-height:1.6;
+  text-shadow:2px 2px #263d20;box-shadow:inset 0 2px rgba(255,255,255,.24),inset 0 -3px rgba(0,0,0,.2),0 6px 0 #203d1a,0 13px 26px rgba(0,0,0,.28);
+  cursor:pointer;transition:filter .15s,transform .12s,box-shadow .12s
+}
+.pxr-btn:hover{filter:brightness(1.13)}
+.pxr-btn:active{transform:translateY(4px);box-shadow:inset 0 2px rgba(0,0,0,.12),0 2px 0 #203d1a}
+@media(max-width:480px){
+  .pxr-panel{padding:25px 18px}
+  .pxr-services{grid-template-columns:1fr}
+  .pxr-service{padding:11px 13px}
+  .pxr-desc{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){.pxr-fireworks{display:none}.pxr-btn{transition:none}}
+
+.sync-line{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:10px;color:var(--dim2);margin-bottom:12px}.sync-line b{font:9px/1 var(--pixel);color:var(--gold-l)}.sync-dot{width:8px;height:8px;border-radius:50%;background:#55dd77;box-shadow:0 0 9px #55dd77}.sync-dot.offline{background:#ff5555;box-shadow:0 0 9px #ff5555}.report-marker{color:var(--gold-l);font-size:13px}.ticket-lookup{margin-top:15px;padding-top:14px;border-top:1px solid var(--line)}.ticket-lookup label{display:block;font:9px/1.5 var(--pixel);color:var(--gold-l);margin-bottom:8px}.ticket-lookup>div{display:flex;gap:8px}.ticket-lookup .tf{min-width:0;flex:1}.ticket-lookup p{font-size:12px;color:var(--dim2);min-height:16px;margin:8px 0 0}.lookup-stages{margin-top:12px}.ticket-decision{font-size:12px;line-height:1.6;color:var(--gold-l);max-width:520px;margin:0 auto 15px}.stage-icon{width:22px;height:22px;object-fit:contain;flex-shrink:0}.stage-fallback{font-size:10px;color:var(--dim2);min-width:70px}
+</style>
+
+</head>
+<body>\n<!-- BrezzSMP welcome overlay: desktop-width mode is applied after the visitor confirms. -->
+<div id="pxr-overlay" class="pxr-overlay" role="dialog" aria-modal="true" aria-labelledby="pxr-title">
+  <img class="pxr-fireworks" src="https://media1.tenor.com/m/feYL2bjOVhUAAAAd/minecraft-fireworks.gif" alt="" aria-hidden="true">
+  <div class="pxr-shade" aria-hidden="true"></div>
+  <section class="pxr-panel">
+    <div class="pxr-topline">BREZZSMP • SEASON 6</div>
+    <img class="pxr-firework-icon" src="https://assets.mcasset.cloud/1.21.4/assets/minecraft/textures/item/firework_rocket.png" alt="" aria-hidden="true">
+    <p class="pxr-eyebrow">SERVER SURVIVAL MINECRAFT</p>
+    <h2 id="pxr-title" class="pxr-title">SELAMAT DATANG</h2>
+    <p class="pxr-sub">Di website resmi <strong>BrezzSMP</strong>.</p>
+    <p class="pxr-desc">Temukan informasi Season 6, kenali fitur server, dan siapkan petualanganmu bersama komunitas BrezzSMP.</p>
+
+    <div class="pxr-services">
+      <div class="pxr-service">
+        <b>Laporkan pemain</b>
+        <span>Menemukan hacker atau pemain yang melanggar aturan? Pilih menu laporan agar tim kami dapat meninjaunya.</span>
+      </div>
+      <div class="pxr-service">
+        <b>Rank & ekonomi</b>
+        <span>Ingin membeli rank atau layanan ekonomi dalam game? Buka menu toko dan pilih layanan yang tersedia.</span>
+      </div>
+    </div>
+
+    <p class="pxr-note">Untuk pengalaman terbaik di ponsel, halaman akan dibuka dalam tampilan desktop.</p>
+    <button id="pxr-btn-continue" class="pxr-btn" type="button">OKE, MODE DESKTOP</button>
+  </section>
+</div>
+<script>
+(function(){
+  'use strict';
+  var KEY='pxr-welcome-seen';
+  var SOUND_URL='https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.12/assets/minecraft/sounds/random/levelup.ogg';
+
+  function getSeen(){
+    try{return sessionStorage.getItem(KEY)==='1'}catch(e){return false}
+  }
+  function setSeen(){
+    try{sessionStorage.setItem(KEY,'1')}catch(e){}
+  }
+  function applyDesktopMode(){
+    var viewport=document.getElementById('pxr-vp');
+    if(viewport){
+      viewport.setAttribute('content','width=1100');
+    }
+    document.body.classList.add('skipped','desk','pxr-skipped','pxr-desktop-mode');
+  }
+  function isPhone(){
+    var ua=navigator.userAgent||'';
+    if(/iPhone|iPod/.test(ua))return true;
+    if(/Android/i.test(ua)&&/Mobile/i.test(ua))return true;
+    return /Mobi|BlackBerry|Opera Mini|IEMobile|Windows Phone/i.test(ua);
+  }
+  function playLevelUp(){
+    try{
+      var audio=new Audio(SOUND_URL);
+      audio.volume=.55;
+      var promise=audio.play();
+      if(promise&&promise.catch)promise.catch(function(){});
+    }catch(e){}
+  }
+  function ready(fn){
+    if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fn);
+    else fn();
+  }
+  ready(function(){
+    var body=document.body;
+    var overlay=document.getElementById('pxr-overlay');
+    var button=document.getElementById('pxr-btn-continue');
+
+    /* JavaScript cannot press the browser's own "Situs desktop" / "Desktop site" menu.
+       This page instead requests a 1100px layout viewport to emulate a desktop layout. */
+    if(getSeen()){
+      applyDesktopMode();
+      if(overlay)overlay.setAttribute('aria-hidden','true');
+      return;
+    }
+    if(!overlay||!button||!isPhone()){
+      if(overlay)overlay.setAttribute('aria-hidden','true');
+      return;
+    }
+
+    body.classList.add('pxr-phone');
+    overlay.setAttribute('aria-hidden','false');
+    button.addEventListener('click',function(){
+      playLevelUp();
+      setSeen();
+      applyDesktopMode();
+      overlay.setAttribute('aria-hidden','true');
+      window.scrollTo(0,0);
+    });
+  });
+})();
+</script>
+
+<svg style="display:none" aria-hidden="true">
+<symbol id="i-vol" viewBox="0 0 24 24"><path d="M4 9h3l5-4v14l-5-4H4z"/><path d="M16 8.5a5 5 0 010 7M19 6a9 9 0 010 12"/></symbol>
+<symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9h3l5-4v14l-5-4H4z"/><path d="M16 9l5 6M21 9l-5 6"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12"/><path d="M5 15V3h12"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="M3 12l18-8-8 18-2-8z"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4h7v16H4zM13 4h7v16h-7z"/></symbol>
+<symbol id="i-sword" viewBox="0 0 24 24"><path d="M18 3l3 3-12 12-3-3z"/><path d="M6 15l-3 6 6-3"/></symbol>
+<symbol id="i-leaf" viewBox="0 0 24 24"><path d="M4 20c8 0 16-8 16-16C12 4 4 12 4 20z"/></symbol>
+<symbol id="i-shop" viewBox="0 0 24 24"><path d="M4 7h16l-1 13H5z"/><path d="M8 7V4h8v3"/></symbol>
+<symbol id="i-qris" viewBox="0 0 24 24"><rect x="2" y="2" width="8" height="8"/><rect x="14" y="2" width="8" height="8"/><rect x="2" y="14" width="8" height="8"/><path d="M14 14h3v3h-3zM19 14h3v3h-3zM14 19h3v3h-3zM19 19h3v3h-3z"/></symbol>
+</svg>
+
+<div class="bg bg-photo"></div>
+<div class="bg bg-tint"></div>
+<div class="bg bg-scan"></div>
+<div class="bg bg-grain"></div>
+<div class="motes" id="motes"></div>
+
+<div id="boot">
+  <div class="dirtbg" id="bootDirt"></div>
+  <div class="loadin">
+    <img class="loadlogo" src="https://i.imgur.com/TWlO27Y.png" alt="BrezzSMP" referrerpolicy="no-referrer">
+    <div class="loadtxt">BREZZSMP</div>
+    <div class="xpbar-container">
+      <div class="xpbar">
+        <div class="xpbar-fill" id="bootBar"></div>
+        <div class="xpbar-segments"></div>
+      </div>
+      <div class="xp-level" id="bootLevel">Lv 0</div>
+    </div>
+    <div class="loadpct" id="bootPct" style="margin-top:12px">0%</div>
+    <div class="loadsub" id="bootMsg">Memuat dunia...</div>
+  </div>
+</div>
+
+<div id="loader" class="done">
+  <div class="dirtbg" id="loadDirt"></div>
+  <div class="loadin">
+    <img class="loadlogo" src="https://i.imgur.com/TWlO27Y.png" alt="" referrerpolicy="no-referrer">
+    <div class="loadtxt" id="loadTitle">MEMPROSES</div>
+    <div class="bar gold"><i id="loadBar"></i></div>
+    <div class="loadpct" id="loadPct">0%</div>
+    <div class="loadsub" id="loadMsg">Menyusun terrain...</div>
+  </div>
+</div>
+
+<nav class="topnav">
+  <a class="brand" href="#home">
+    <img src="https://i.imgur.com/TWlO27Y.png" alt="Ikon BrezzSMP" referrerpolicy="no-referrer">
+    <span class="bt"><b>BrezzSMP</b><span>SURVIVAL EKONOMI</span></span>
+  </a>
+  <button class="mobile-menu-toggle" id="mobileMenuToggle" type="button" aria-controls="topLinks" aria-expanded="false"><span class="hamb">☰</span><span>MENU</span></button>
+  <div class="navlinks" id="topLinks">
+    <a href="#home" data-page="home" class="on"><img data-tex="block/grass_block_side.png" alt=""><span>Beranda</span></a>
+    <a href="#about" data-page="about"><img data-tex="item/knowledge_book.png" alt=""><span>Tentang</span></a>
+    <a href="#report" data-page="report"><img data-tex="item/iron_sword.png" alt=""><span>Laporkan</span></a>
+    <a href="#join" data-page="join"><img data-tex="item/ender_pearl.png" alt=""><span>Bergabung</span></a>
+    <a href="#shop" data-page="shop"><img src="https://i.imgur.com/QFBXpcd.png" alt=""><span>Toko Rank</span></a>
+  </div>
+  <div class="sp"></div>
+  <div class="navright">
+    <div class="statuspill"><i class="dot"></i><span>S6 · DEV</span></div>
+    <button class="btn ico dark pulse" id="soundBtn" title="Aktifkan musik"><svg class="ic" width="18" height="18"><use href="#i-vol"/></svg></button>
+  </div>
+</nav>
+
+<nav class="bottomnav" id="bottomNav">
+  <a href="#home" data-page="home" class="on"><img data-tex="block/grass_block_side.png" alt=""><span>Home</span></a>
+  <a href="#about" data-page="about"><img data-tex="item/knowledge_book.png" alt=""><span>Tentang</span></a>
+  <a href="#report" data-page="report"><img data-tex="item/iron_sword.png" alt=""><span>Lapor</span></a>
+  <a href="#join" data-page="join"><img data-tex="item/ender_pearl.png" alt=""><span>Gabung</span></a>
+  <a href="#shop" data-page="shop"><img src="https://i.imgur.com/QFBXpcd.png" alt=""><span>Toko</span></a>
+</nav>
+
+<main>
+
+<!-- ================= HOME ================= -->
+<section class="page on" id="page-home">
+  <div class="wrap">
+    <div class="hero">
+      <img class="banner" src="https://i.imgur.com/QSUAtzQ.gif" alt="Banner BrezzSMP" referrerpolicy="no-referrer">
+      <div class="veil"></div>
+      <div class="content">
+        <h1>BrezzSMP</h1>
+        <div class="sub">SURVIVAL EKONOMI SMP · JAVA + BEDROCK · SEASON 6</div>
+        <div class="row">
+          <span class="tag y"><img data-tex="item/nether_star.png" alt="">SEASON 6 DALAM PENGEMBANGAN</span>
+          <span class="tag g"><img data-tex="block/grass_block_side.png" alt="">JAVA</span>
+          <span class="tag a"><img data-tex="block/bedrock.png" alt="">BEDROCK</span>
+          <span class="tag v"><img data-tex="item/experience_bottle.png" alt="">10 LEVEL</span>
+        </div>
+      </div>
+    </div>
+    <div class="seasonstrip">
+      <img data-tex="item/clock_00.png" alt="">
+      <b>SEASON BARU</b>
+      <span>Kami baru masuk Season 6. Dunia sedang dibangun ulang dari nol: spawn baru, ekonomi baru, progresi baru.</span>
+    </div>
+
+    <div class="sechead">
+      <img data-tex="block/beacon.png" alt="">
+      <h2>DAFTAR SERVER</h2>
+      <p>Ditampilkan mirip daftar multiplayer Minecraft.</p>
+    </div>
+
+    <div class="srvlist">
+      <div class="lh"><img data-tex="item/compass.png" alt=""><b>MULTIPLAYER — JARINGAN BREZZ</b></div>
+
+      <div class="srvrow featured">
+        <img class="icon" src="https://i.imgur.com/TWlO27Y.png" alt="Ikon server BrezzSMP" referrerpolicy="no-referrer">
+        <div class="info">
+          <div class="nm">
+            <b>BrezzSMP</b>
+            <span class="tag y"><img data-tex="item/nether_star.png" alt="">S6</span>
+            <span class="tag n"><img data-tex="item/knowledge_book.png" alt="">1.21.x</span>
+          </div>
+          <div class="motd">
+            <span class="g">BrezzSMP</span> <span class="w">—</span> <span class="y">Season 6</span><br>
+            <span class="a">Survival Ekonomi</span> <span class="w">·</span> Claim <span class="w">·</span> Clan <span class="w">·</span> Shop<br>
+            <span class="r">Dalam pengembangan — rilis tanggal 25!</span>
+          </div>
+        </div>
+        <div class="right">
+          <div class="ping na"><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="pcount"><b>N/A</b> / <span>N/A</span></div>
+          <span class="tag y"><img data-tex="block/redstone_lamp.png" alt="">DEV</span>
+        </div>
+      </div>
+
+      <div class="srvrow">
+        <img class="icon" data-tex="block/bedrock.png" alt="" style="padding:6px;background:#121812">
+        <div class="info">
+          <div class="nm"><b>Gerbang Bedrock</b><span class="tag a"><img data-tex="item/ender_pearl.png" alt="">GEYSER</span></div>
+          <div class="motd"><span class="a">Main dari HP, konsol, atau Windows</span><br><span class="w">Dunia sama, ekonomi sama, pemain sama.</span></div>
+        </div>
+        <div class="right">
+          <div class="ping na"><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="pcount"><b>N/A</b></div>
+          <span class="tag n">PORT 19132</span>
+        </div>
+      </div>
+
+      <div class="srvrow">
+        <img class="icon" data-tex="block/crafting_table_front.png" alt="" style="padding:6px;background:#121812">
+        <div class="info">
+          <div class="nm"><b>Server Build Season 6</b><span class="tag y"><img data-tex="item/golden_shovel.png" alt="">STAFF</span></div>
+          <div class="motd"><span class="y">Whitelist — hanya builder</span><br><span class="w">Spawn, shop, dan arena sedang dirampungkan.</span></div>
+        </div>
+        <div class="right">
+          <div class="ping na"><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="pcount"><b>N/A</b></div>
+          <span class="tag r">TERTUTUP</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="sechead">
+      <img data-tex="item/clock_00.png" alt="">
+      <h2>HITUNGAN MUNDUR PELUNCURAN</h2>
+      <p>Berjalan real-time dari sekarang sampai pembukaan Season 6.</p>
+    </div>
+
+    <div class="panel glow cdwrap">
+      <div class="cdbanner" style="background-image:url('https://i.imgur.com/QSUAtzQ.gif')"></div>
+      <div class="cdveil"></div>
+      <div class="cdinner">
+        <div class="cdtop">
+          <img data-tex="item/nether_star.png" alt="">
+          <h3>PEMBUKAAN BESAR SEASON 6</h3>
+          <span class="tag y"><i class="dot" style="width:7px;height:7px"></i>DALAM PENGEMBANGAN</span>
+        </div>
+        <div class="tiles">
+          <div class="tile" id="tD"><span class="num">00</span><span class="lbl">HARI</span></div>
+          <div class="tile" id="tH"><span class="num">00</span><span class="lbl">JAM</span></div>
+          <div class="tile" id="tM"><span class="num">00</span><span class="lbl">MENIT</span></div>
+          <div class="tile sec" id="tS"><span class="num">00</span><span class="lbl">DETIK</span></div>
+        </div>
+        <div class="cdmeta">
+          <div class="line"><img data-tex="item/map.png" alt="">TARGET <b id="targetDate">—</b></div>
+          <div class="line"><img data-tex="item/redstone.png" alt="">STATUS <b id="cdStatus">MEMBANGUN SPAWN &amp; EKONOMI</b></div>
+          <div class="progline">
+            <div class="bar"><i id="seasonBar"></i></div>
+            <span id="seasonPct">0%</span>
+          </div>
+          <div class="line" style="color:var(--dim2)"><img data-tex="item/book.png" alt="">PROGRES BUILD SEJAK RESET SEASON</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sechead">
+      <img data-tex="item/ender_pearl.png" alt="">
+      <h2>EDISI YANG DIDUKUNG</h2>
+      <p>Satu jaringan, dua edisi. Cross-play berjalan lewat Geyser.</p>
+    </div>
+
+    <div class="support">
+      <div class="panel supcard">
+        <div class="top">
+          <img data-tex="block/grass_block_side.png" alt="Java Edition">
+          <div><b>JAVA EDITION</b><span>PC · WINDOWS / MAC / LINUX</span></div>
+        </div>
+        <div class="addr"><code class="na">Alamat diumumkan saat peluncuran</code></div>
+        <div class="body">
+          <p>Sambung langsung dari launcher vanilla atau client biasa. Tanpa mod — semua fitur berjalan di server.</p>
+          <div class="specrow"><img data-tex="item/knowledge_book.png" alt="">Versi <b>1.21.x</b></div>
+          <div class="specrow"><img data-tex="item/name_tag.png" alt="">Pemain <b>N/A</b></div>
+          <div class="specrow"><img data-tex="block/redstone_lamp.png" alt="">Status <b>DEV</b></div>
+        </div>
+      </div>
+
+      <div class="panel supcard bed">
+        <div class="top">
+          <img data-tex="block/bedrock.png" alt="Bedrock Edition">
+          <div><b>BEDROCK EDITION</b><span>MOBILE · KONSOL · WIN10</span></div>
+        </div>
+        <div class="addr"><code class="na">Alamat diumumkan saat peluncuran · port 19132</code></div>
+        <div class="body">
+          <p>Tambahkan server lewat tab Servers. Port Bedrock harus persis seperti yang ditulis.</p>
+          <div class="specrow"><img data-tex="item/compass.png" alt="">Port <b>19132</b></div>
+          <div class="specrow"><img data-tex="item/name_tag.png" alt="">Pemain <b>N/A</b></div>
+          <div class="specrow"><img data-tex="block/redstone_lamp_on.png" alt="">Cross-play <b>GEYSER</b></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sechead"><img data-tex="block/bookshelf.png" alt=""><h2>INFO SERVER</h2></div>
+
+    <div class="infobanner">
+      <img class="bi" src="https://i.imgur.com/M0HZWgU.png" alt="Banner informasi server" referrerpolicy="no-referrer">
+      <div class="ov"></div>
+      <div class="c">
+        <b>SEASON 6 SEDANG DIBANGUN</b>
+        <p>Delapan bulan sejarah Brezz, peta baru, dan ekonomi yang dibangun ulang. Claim, clan, shop, level, dan arena PvP sedang dipoles sebelum pintu dibuka.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px">
+          <a class="btn sm green" href="#about"><img data-tex="item/knowledge_book.png" alt=""><span class="lbl">BACA LEBIH LANJUT</span></a>
+          <a class="btn sm gold" href="#join"><img data-tex="item/ender_pearl.png" alt=""><span class="lbl">CARA GABUNG</span></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="sechead"><img data-tex="item/emerald.png" alt=""><h2>SEKILAS FITUR</h2></div>
+    <div class="grid g4">
+      <div class="panel"><div class="panel-b" style="text-align:center">
+        <img data-tex="item/emerald.png" alt="" style="width:38px;height:38px;margin:0 auto 13px">
+        <div style="font:16px/1 var(--pixel);color:var(--grass-l);text-shadow:3px 3px 0 #1E3A14">EKONOMI</div>
+        <p style="font-size:12.5px;color:var(--dim);margin-top:11px">Shop pemain, auction house, job, dan perputaran coin yang hidup.</p></div></div>
+      <div class="panel"><div class="panel-b" style="text-align:center">
+        <img data-tex="item/golden_shovel.png" alt="" style="width:38px;height:38px;margin:0 auto 13px">
+        <div style="font:16px/1 var(--pixel);color:var(--gold-l);text-shadow:3px 3px 0 #4A3208">CLAIM</div>
+        <p style="font-size:12.5px;color:var(--dim);margin-top:11px">Lindungi base pakai golden shovel. Trust teman, lock chest.</p></div></div>
+      <div class="panel"><div class="panel-b" style="text-align:center">
+        <img data-tex="item/diamond_sword.png" alt="" style="width:38px;height:38px;margin:0 auto 13px">
+        <div style="font:16px/1 var(--pixel);color:#FF8A8A;text-shadow:3px 3px 0 #4A1414">PVP</div>
+        <p style="font-size:12.5px;color:var(--dim);margin-top:11px">Arena opt-in dan clan war. Liar tetap adil.</p></div></div>
+      <div class="panel"><div class="panel-b" style="text-align:center">
+        <img data-tex="item/experience_bottle.png" alt="" style="width:38px;height:38px;margin:0 auto 13px">
+        <div style="font:16px/1 var(--pixel);color:var(--aqua);text-shadow:3px 3px 0 #143A3A">LEVEL</div>
+        <p style="font-size:12.5px;color:var(--dim);margin-top:11px">Sepuluh rank yang didapat dari playtime, quest, dan kontribusi.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="page" id="page-about">
+  <div class="wrap">
+    <div class="sechead">
+      <img data-tex="item/knowledge_book.png" alt="">
+      <h2>APA ITU BREZZSMP?</h2>
+      <p>Server survival multiplayer dengan dunia bersama, ekonomi pemain, dan tanpa pay-to-win.</p>
+    </div>
+
+    <div class="panel"><div class="panel-b">
+      <p style="font-size:14.5px;color:var(--dim);line-height:1.75">
+        <b style="color:#fff">SMP</b> adalah <b style="color:var(--grass-l)">Survival Multiplayer</b>. Kamu masuk ke satu dunia permanen bersama pemain lain, mengumpulkan resource, membangun base, dan pelan-pelan mengubah gubuk tanah jadi kota. Progress tidak direset seenaknya — peta hidup, pemain saling tukar-menukar, aliansi terbentuk, dan ekonomi terasa nyata karena semua orang mencari nafkah dari tanah yang sama.
+      </p>
+      <p style="font-size:14.5px;color:var(--dim);line-height:1.75;margin-top:14px">
+        Brezz menonjolkan sisi <b style="color:var(--gold-l)">ekonomi</b>. Ore bernilai karena pemain lain butuh. Shop dijalankan orang sungguhan, bukan toko admin tak terbatas. Lahan di-claim supaya bangunanmu aman saat kamu tidur. Kalau ingin bertarung, ada arena dan clan war — bukan gank acak di spawn.
+      </p>
+    </div></div>
+
+    <div class="sechead"><img data-tex="block/diamond_block.png" alt=""><h2>PILLAR UTAMA</h2><p>Empat hal yang jadi dasar semuanya.</p></div>
+
+    <div class="grid g2">
+      <div class="panel fcard">
+        <div class="fh">
+          <img src="https://i.imgur.com/vaONDiu.gif" alt="Ekonomi survival" referrerpolicy="no-referrer">
+          <div><b>SURVIVAL EKONOMI</b><span class="tag g"><img data-tex="item/emerald.png" alt="">INTI</span></div>
+        </div>
+        <div class="fb">
+          <p>Ekonomi survival penuh dengan banyak fitur. Dapatkan coin dari job, jual ke shop pemain, list item langka ke auction house, dan teleport pakai <b style="color:#fff">/tpa</b>. Claim lahan menjaga chest dan bangunanmu tetap aman.</p>
+          <div class="chips">
+            <span class="chip"><img data-tex="item/golden_shovel.png" alt=""><span>CLAIM LAND</span></span>
+            <span class="chip"><img data-tex="item/chest_minecart.png" alt=""><span>SHOP</span></span>
+            <span class="chip"><img data-tex="item/ender_pearl.png" alt=""><span>TPA</span></span>
+            <span class="chip"><img data-tex="item/emerald.png" alt=""><span>AUCTION</span></span>
+            <span class="chip"><img data-tex="item/iron_pickaxe.png" alt=""><span>JOB</span></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel fcard">
+        <div class="fh">
+          <img src="https://i.imgur.com/hFek8Ra.gif" alt="Komunitas ramah" referrerpolicy="no-referrer">
+          <div><b>RAMAH &amp; NYAMAN</b><span class="tag y"><img data-tex="item/golden_apple.png" alt="">8 BULAN</span></div>
+        </div>
+        <div class="fb">
+          <p>Brezz sudah berjalan <b style="color:var(--gold-l)">delapan bulan</b>. Orangnya saling kenal, pemain baru dibantu starter kit bukan diperas, dan chat-nya enak dibaca. Staff juga ikut main. Ini tipe server yang kamu buka sepulang sekolah lalu sadar sudah tengah malam.</p>
+          <div class="chips">
+            <span class="chip"><img data-tex="item/apple.png" alt=""><span>STARTER KIT</span></span>
+            <span class="chip"><img data-tex="item/writable_book.png" alt=""><span>STAFF AKTIF</span></span>
+            <span class="chip"><img data-tex="item/golden_apple.png" alt=""><span>NO P2W</span></span>
+            <span class="chip"><img data-tex="item/name_tag.png" alt=""><span>CHAT HELPFUL</span></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel fcard">
+        <div class="fh">
+          <img src="https://i.imgur.com/vaONDiu.gif" alt="Survival vanilla plus" referrerpolicy="no-referrer">
+          <div><b>VANILLA SURVIVAL+</b><span class="tag a"><img data-tex="item/diamond.png" alt="">SEASON 6</span></div>
+        </div>
+        <div class="fb">
+          <p>Loop inti tetap vanilla: mining, farming, building, exploring, fight dragon. Di atasnya kami tambah ekonomi, <b style="color:#fff">clan system</b> dengan claim bersama dan deklarasi war, proteksi lahan, serta PvP terstruktur.</p>
+          <div class="chips">
+            <span class="chip"><img data-tex="item/emerald.png" alt=""><span>EKONOMI</span></span>
+            <span class="chip"><img data-tex="item/totem_of_undying.png" alt=""><span>CLAN</span></span>
+            <span class="chip"><img data-tex="item/golden_shovel.png" alt=""><span>CLAIM</span></span>
+            <span class="chip"><img data-tex="item/diamond_sword.png" alt=""><span>PVP</span></span>
+            <span class="chip"><img data-tex="item/nether_star.png" alt=""><span>LEBIH BANYAK</span></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel fcard">
+        <div class="fh">
+          <img src="https://i.imgur.com/HpxkorR.png" alt="Progresi dan level" referrerpolicy="no-referrer">
+          <div><b>PROGRESI &amp; LEVEL</b><span class="tag g"><img data-tex="item/experience_bottle.png" alt="">10 RANK</span></div>
+        </div>
+        <div class="fb">
+          <p>Setiap jam bermainmu berarti. Level datang dari playtime, quest, vote, dan trading — bukan dari bayar. Tiap rank membuka claim block, home, slot shop, dan prefix chat. Rank tinggi dapat kosmetik dan suara di poll season, bukan keunggulan combat.</p>
+          <div class="chips">
+            <span class="chip"><img data-tex="item/experience_bottle.png" alt=""><span>PLAYTIME XP</span></span>
+            <span class="chip"><img data-tex="item/map.png" alt=""><span>QUEST</span></span>
+            <span class="chip"><img data-tex="item/gold_block.png" alt=""><span>PERK RANK</span></span>
+            <span class="chip"><img data-tex="item/paper.png" alt=""><span>POLL SEASON</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sechead"><img data-tex="item/experience_bottle.png" alt=""><h2>TANGGA LEVEL</h2><p>Rank didapat in-game. Requirement berikut target Season 6 dan bisa berubah sebelum rilis.</p></div>
+    <div class="levels" id="levels"></div>
+
+    <div class="sechead"><img data-tex="item/totem_of_undying.png" alt=""><h2>CARA KERJA SEASON</h2></div>
+    <div class="grid g2">
+      <div class="panel"><div class="panel-h"><img data-tex="item/clock_00.png" alt=""><h3>TIMELINE SEASON</h3></div>
+        <div class="panel-b"><div class="steps" id="timeline"></div></div></div>
+      <div class="panel"><div class="panel-h"><img data-tex="item/totem_of_undying.png" alt=""><h3>CLAN &amp; WAR</h3></div>
+        <div class="panel-b">
+          <p style="font-size:13.5px;color:var(--dim);line-height:1.7">Buat clan dengan <code style="color:var(--gold-l)">/clan create</code>, undang member, dan gabungkan claim block jadi wilayah bersama. Bank clan menyimpan coin untuk build bareng. War dideklarasikan resmi — dua pihak dapat jendela waktu, scoreboard, dan arena. Tidak ada raid offline, tidak ada griefing di luar war yang dinyatakan.</p>
+          <div class="chips" style="margin-top:15px">
+            <span class="chip"><img data-tex="item/gold_block.png" alt=""><span>BANK CLAN</span></span>
+            <span class="chip"><img data-tex="item/shield.png" alt=""><span>CLAIM BERSAMA</span></span>
+            <span class="chip"><img data-tex="item/diamond_sword.png" alt=""><span>DECLARED WAR</span></span>
+            <span class="chip"><img data-tex="item/map.png" alt=""><span>PETA WILAYAH</span></span>
+          </div>
+        </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= REPORT ================= -->
+<section class="page" id="page-report">
+  <div class="wrap">
+    <div class="report-banner" role="img" aria-label="Banner halaman laporan BrezzSMP"></div>
+    <div class="sechead">
+      <img data-tex="item/iron_sword.png" alt="">
+      <h2>LAPOR PEMAIN</h2>
+      <p>Menangkap cheater? Kirim di sini. Laporan masuk ke antrean staff lengkap dengan head pemain, tingkat pelanggaran, dan bukti.</p>
+    </div>
+
+    <div class="grid" style="grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);align-items:start">
+      <div class="panel glow">
+        <div class="panel-h"><img data-tex="item/writable_book.png" alt=""><h3>FORM LAPORAN</h3><span class="tag r"><img data-tex="item/redstone.png" alt="">ANTREAN STAFF</span></div>
+        <div class="panel-b">
+          <form id="reportForm" novalidate autocomplete="off">
+            <div class="formsec">
+              <div class="stitle"><img data-tex="item/name_tag.png" alt=""><b>PEMAIN</b><span class="ln"></span></div>
+              <div class="formgrid">
+                <div class="field">
+                  <label><img data-tex="item/apple.png" alt="">USERNAME KAMU <span class="req">*</span></label>
+                  <input class="tf" id="fReporter" type="text" placeholder="contoh: BrezzKnight" maxlength="16" spellcheck="false">
+                  <div class="headrow">
+                    <img class="head" id="headReporter" alt="Head pemain kamu" referrerpolicy="no-referrer">
+                    <div class="hi"><b id="nameReporter">Menunggu nama...</b><span id="statReporter"><i></i>BELUM DIKENALI</span></div>
+                  </div>
+                </div>
+                <div class="field">
+                  <label><img data-tex="item/diamond_sword.png" alt="">PEMAIN DILAPORKAN <span class="req">*</span></label>
+                  <input class="tf" id="fSuspect" type="text" placeholder="contoh: SusFlyGuy" maxlength="16" spellcheck="false">
+                  <div class="headrow">
+                    <img class="head" id="headSuspect" alt="Head pemain dilaporkan" referrerpolicy="no-referrer">
+                    <div class="hi"><b id="nameSuspect">Menunggu nama...</b><span id="statSuspect"><i></i>BELUM DIKENALI</span></div>
+                  </div>
+                </div>
+              </div>
+              <div class="err" id="errNames">Kedua username wajib diisi (3–16 karakter: huruf / angka / underscore) dan tidak boleh sama.</div>
+            </div>
+
+            <div class="formsec">
+              <div class="stitle"><img data-tex="item/redstone.png" alt=""><b>Pelanggaran</b><span class="ln"></span></div>
+              <div class="field">
+                <label><img data-tex="item/paper.png" alt="">JUDUL LAPORAN <span class="req">*</span></label>
+                <input class="tf" id="fTitle" type="text" maxlength="100" placeholder="Contoh: Dugaan penggunaan X-Ray di Survival">
+              </div>
+              <div class="field" style="margin-top:15px">
+                <label><img data-tex="item/iron_sword.png" alt="">KATEGORI <span class="req">*</span></label>
+                <div class="catgrid" id="catGrid"></div>
+                <div class="err" id="errCat">Pilih satu kategori agar staff bisa mengarahkan laporan.</div>
+              </div>
+              <div class="field" style="margin-top:15px">
+                <label><img data-tex="item/blaze_powder.png" alt="">TINGKAT <span class="req">*</span></label>
+                <div class="sevgrid" id="sevGrid">
+                  <div class="sevbtn" data-sev="low" style="color:#7FD957"><div class="sd" style="background:#7FD957"></div><span>RENDAH</span></div>
+                  <div class="sevbtn" data-sev="mid" style="color:#FFD24A"><div class="sd" style="background:#FFD24A"></div><span>SEDANG</span></div>
+                  <div class="sevbtn" data-sev="high" style="color:#FFAA00"><div class="sd" style="background:#FFAA00"></div><span>TINGGI</span></div>
+                  <div class="sevbtn" data-sev="crit" style="color:#FF5555"><div class="sd" style="background:#FF5555"></div><span>KRITIS</span></div>
+                </div>
+                <div class="err" id="errSev">Pilih tingkat pelanggaran.</div>
+              </div>
+            </div>
+
+            <div class="formsec">
+              <div class="stitle"><img data-tex="item/map.png" alt=""><b>BUKTI</b><span class="ln"></span></div>
+              <div class="field">
+                <label><img data-tex="item/item_frame.png" alt="">JENIS BUKTI</label>
+                <div class="evgrid" id="evGrid">
+                  <span class="evchip" data-ev="screenshot"><img data-tex="item/painting.png" alt="">TANGKAPAN LAYAR</span>
+                  <span class="evchip" data-ev="video"><img data-tex="item/music_disc_13.png" alt="">VIDEO / CLIP</span>
+                  <span class="evchip" data-ev="replay"><img data-tex="item/recovery_compass.png" alt="">REPLAY</span>
+                  <span class="evchip" data-ev="chatlog"><img data-tex="item/writable_book.png" alt="">LOG CHAT</span>
+                  <span class="evchip" data-ev="witness"><img data-tex="item/name_tag.png" alt="">SAKSI</span>
+                </div>
+              </div>
+              <div class="formgrid" style="margin-top:15px">
+                <div class="field"><label><img data-tex="item/clock_00.png" alt="">KAPAN TERJADI</label><input class="tf" id="fWhen" type="datetime-local"></div>
+                <div class="field"><label><img data-tex="item/lead.png" alt="">LINK BUKTI</label><input class="tf" id="fEvidence" type="url" placeholder="https://youtu.be/... atau link clip"></div>
+              </div>
+            </div>
+
+            <div class="formsec">
+              <div class="stitle"><img data-tex="item/paper.png" alt=""><b>DETAIL</b><span class="ln"></span></div>
+              <div class="field"><label><img data-tex="item/book.png" alt="">INFO TAMBAHAN</label><input class="tf" id="fExtra" type="text" placeholder="Dunia / koordinat / saksi / area server" maxlength="140"></div>
+              <div class="field" style="margin-top:15px">
+                <label><img data-tex="item/writable_book.png" alt="">APA YANG TERJADI <span class="req">*</span></label>
+                <textarea class="tf" id="fMessage" placeholder="Jelaskan apa adanya: apa yang mereka lakukan, berapa lama, dan apa yang membuatnya jelas. Timestamp di clip sangat membantu." maxlength="1200"></textarea>
+                <div style="display:flex;justify-content:space-between;font:8px/1 var(--pixel);color:var(--dim2)"><span>MIN 20 KARAKTER</span><span id="msgCount">0 / 1200</span></div>
+                <div class="err" id="errMsg">Ceritakan lebih lengkap — minimal 20 karakter.</div>
+              </div>
+            </div>
+
+            <div class="formsec">
+              <div class="stitle"><img data-tex="item/shield.png" alt=""><b>ANTI-BOT</b><span class="ln"></span></div>
+              <input class="tf hp" type="text" id="fHoney" tabindex="-1" autocomplete="off" placeholder="Jangan diisi">
+              <div class="antibot">
+                <div class="abhead"><img data-tex="item/tnt.png" alt=""><b>VERIFIKASI MANUSIA</b></div>
+                <div class="vtrack" id="vTrack">
+                  <div class="vfill" id="vFill"></div>
+                  <div class="vtarget"><img data-tex="item/gunpowder.png" alt=""></div>
+                  <div class="vlabel" id="vLabel">GESER TNT KE BUBUK MESIU</div>
+                  <div class="vhandle" id="vHandle"><img data-tex="block/tnt_side.png" alt=""></div>
+                </div>
+                <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+                  <span class="tag n" id="rateTag"><img data-tex="item/clock_00.png" alt="">SIAP KIRIM</span>
+                  <span style="font-size:11.5px;color:var(--dim2)">Rate limit: 1 laporan / menit, 5 / jam.</span>
+                </div>
+                <div class="err" id="errBot" style="margin-top:10px">Selesaikan verifikasi slider sebelum mengirim.</div>
+              </div>
+            </div>
+
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px">
+              <button class="btn red" type="submit" id="submitBtn" disabled><svg class="ic" width="18" height="18"><use href="#i-send"/></svg>KIRIM LAPORAN</button>
+              <button class="btn dark" type="button" id="resetBtn"><img data-tex="item/bucket.png" alt="">BERSIHKAN</button>
+            </div>
+          </form>
+
+          <div class="success" id="reportSuccess">
+            <img class="big" data-tex="item/emerald.png" alt="">
+            <h3>LAPORAN TERKIRIM</h3>
+            <p>Staff akan meninjau di antrean. Simpan ticket ID — sebutkan di Discord kalau perlu follow-up.</p>
+            <div class="ticket"><img data-tex="item/paper.png" alt=""><span id="ticketId">BRZ-00000</span></div>
+            <div class="nextsteps" id="ticketStages">
+              <div class="step" data-stage="accepted"><span class="no">1</span><img class="si stage-icon" src="https://i.imgur.com/lYBQu4C.png" alt="Belum selesai"><div class="st"><b>DITERIMA</b><p>Laporan masuk antrean dengan ticket di atas.</p></div></div>
+              <div class="step" data-stage="reviewing"><span class="no">2</span><img class="si stage-icon" src="https://i.imgur.com/lYBQu4C.png" alt="Belum selesai"><div class="st"><b>DITINJAU</b><p>Moderator memeriksa bukti dan log server.</p></div></div>
+              <div class="step" data-stage="decision"><span class="no">3</span><img class="si stage-icon" src="https://i.imgur.com/lYBQu4C.png" alt="Belum selesai"><div class="st"><b>TINDAKAN</b><p>Kalau terbukti, sanksi diterapkan dan kamu diberi tahu.</p></div></div>
+            </div>
+            <div id="ticketDecision" class="ticket-decision" aria-live="polite"></div>
+            <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+              <button class="btn sm dark" id="copyTicket"><svg class="ic" width="15" height="15"><use href="#i-copy"/></svg>SALIN ID</button>
+              <button class="btn sm green" id="anotherBtn"><img data-tex="item/writable_book.png" alt="">LAPORAN BARU</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="preview" style="display:flex;flex-direction:column;gap:15px">
+        <div class="panel">
+          <div class="panel-h"><img data-tex="item/item_frame.png" alt=""><h3>PREVIEW LANGSUNG</h3></div>
+          <div class="panel-b">
+            <div class="pvcard">
+              <div class="pvtop"><img id="pvHead" alt="Head tersangka" referrerpolicy="no-referrer"><div><b id="pvName">Nama tersangka</b><span id="pvStatus">STATUS BELUM DIKENALI</span></div></div>
+              <div class="pvrow"><span>Kategori</span><b id="pvCat">—</b></div>
+              <div class="pvrow"><span>Tingkat</span><b id="pvSev" style="color:var(--dim)">—</b></div>
+              <div class="pvrow"><span>Bukti</span><b id="pvEv">TIDAK ADA</b></div>
+              <div class="pvrow"><span>Dilaporkan oleh</span><b id="pvBy">—</b></div>
+            </div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-h"><img data-tex="block/beacon.png" alt=""><h3>ANTREAN STAFF</h3></div>
+          <div class="panel-b"><div class="qinfo">
+            <div class="qrow"><span class="pulse"></span><div class="qt"><b>STATUS ANTREAN</b><span>Staff aktif &amp; sedang meninjau</span></div><img data-tex="item/name_tag.png" alt=""></div>
+            <div class="qrow"><img data-tex="item/clock_00.png" alt=""><div class="qt"><b>RATA-RATA RESPONS</b><span>Di bawah 24 jam</span></div></div>
+            <div class="qrow"><img data-tex="item/shield.png" alt=""><div class="qt"><b>ANTI-CHEAT</b><span>Log + replay review</span></div></div>
+          </div></div>
+        </div>
+        <div class="panel">
+          <div class="panel-h"><img data-tex="item/knowledge_book.png" alt=""><h3>LAPORAN AKTIF</h3><span class="tag n" id="repCount">0</span></div>
+          <div class="panel-b">
+            <div class="sync-line"><span class="sync-dot" id="syncDot"></span><b id="syncState">AUTO SYNC</b><span id="syncUpdated">Memuat data...</span></div>
+            <div class="reportlist" id="reportList"><p style="font-size:13px;color:var(--dim2)">Menghubungkan ke server laporan...</p></div>
+            <div class="ticket-lookup"><label for="ticketLookup">LACAK TICKET</label><div><input class="tf" id="ticketLookup" maxlength="9" placeholder="BRZ-7K92P"><button class="btn sm green" id="lookupTicket" type="button">CEK</button></div><p id="lookupResult" aria-live="polite"></p>
+              <div class="nextsteps lookup-stages" id="lookupStages" style="display:none">
+                <div class="step" data-stage="accepted"><span class="no">1</span><img class="si stage-icon" src="https://i.imgur.com/lYBQu4C.png" alt="Belum selesai"><div class="st"><b>DITERIMA</b><p>Laporan masuk antrean dengan ticket di atas.</p></div></div>
+                <div class="step" data-stage="reviewing"><span class="no">2</span><img class="si stage-icon" src="https://i.imgur.com/lYBQu4C.png" alt="Belum selesai"><div class="st"><b>DITINJAU</b><p>Moderator memeriksa bukti dan log server.</p></div></div>
+                <div class="step" data-stage="decision"><span class="no">3</span><img class="si stage-icon" src="https://i.imgur.com/lYBQu4C.png" alt="Belum selesai"><div class="st"><b>TINDAKAN</b><p>Keputusan akhir staff.</p></div></div>
+              </div><p class="ticket-decision" id="lookupDecision" aria-live="polite"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= JOIN ================= -->
+<section class="page" id="page-join">
+  <div class="wrap">
+    <div class="join-banner" role="img" aria-label="Banner halaman bergabung BrezzSMP"></div>
+    <div class="sechead">
+      <img data-tex="item/ender_pearl.png" alt="">
+      <h2>CARA BERGABUNG</h2>
+      <p>Season 6 dibuka tanggal 25. Simpan halaman ini supaya kamu masuk di menit pertama.</p>
+    </div>
+
+    <div class="joinhero" style="margin-bottom:18px">
+      <img src="https://i.imgur.com/Ha0dJN9.gif" alt="Banner bergabung BrezzSMP" referrerpolicy="no-referrer">
+      <div class="jc">
+        <b>ALAMAT SERVER DIUMUMKAN SAAT PELUNCURAN</b>
+        <p>IP Season 6 dirilis bersamaan dengan opening. Sampai saat itu, pantau hitung mundur dan Discord resmi supaya tidak ketinggalan.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <span class="tag g"><span class="edition-inline">JAVA</span> 1.21.x</span>
+          <span class="tag a"><span class="edition-inline">BEDROCK</span> · PORT 19132</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid g2">
+      <div class="panel">
+        <div class="panel-h"><span class="edition-text-header">JAVA EDITION</span><h3>JAVA EDITION</h3><span class="tag g">PC</span></div>
+        <div class="panel-b"><div class="steps">
+          <div class="step"><span class="no">1</span><img class="si" data-tex="item/knowledge_book.png" alt=""><div class="st"><b>JALANKAN 1.21.x</b><p>Rilis terbaru apa pun bisa. Tanpa mod, tanpa resource pack wajib.</p></div></div>
+          <div class="step"><span class="no">2</span><img class="si" data-tex="item/compass.png" alt=""><div class="st"><b>MULTIPLAYER → TAMBAH SERVER</b><p>Nama server: BrezzSMP supaya mudah dicari.</p></div></div>
+          <div class="step"><span class="no">3</span><img class="si" data-tex="item/name_tag.png" alt=""><div class="st"><b>TEMPEL ALAMAT</b><p>Alamat diumumkan saat peluncuran — cek hitung mundur di beranda.</p></div></div>
+          <div class="step"><span class="no">4</span><img class="si" data-tex="item/golden_apple.png" alt=""><div class="st"><b>MASUK &amp; CLAIM</b><p>Jalankan /kit start, lalu claim lahan pakai golden shovel.</p></div></div>
+        </div></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-h"><span class="edition-text-header">BEDROCK EDITION</span><h3>BEDROCK EDITION</h3><span class="tag a">MOBILE / KONSOL</span></div>
+        <div class="panel-b"><div class="steps">
+          <div class="step"><span class="no">1</span><img class="si" data-tex="item/map.png" alt=""><div class="st"><b>PLAY → TAB SERVERS</b><p>Gulir ke bawah daftar featured.</p></div></div>
+          <div class="step"><span class="no">2</span><img class="si" data-tex="item/chest_minecart.png" alt=""><div class="st"><b>ADD SERVER</b><p>Nama server: BrezzSMP.</p></div></div>
+          <div class="step"><span class="no">3</span><img class="si" data-tex="item/compass.png" alt=""><div class="st"><b>ALAMAT + PORT</b><p>Alamat saat peluncuran. Port Bedrock default 19132.</p></div></div>
+          <div class="step"><span class="no">4</span><img class="si" data-tex="item/ender_pearl.png" alt=""><div class="st"><b>SIMPAN &amp; MASUK</b><p>Konsol mungkin butuh aplikasi pembantu daftar server Bedrock.</p></div></div>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="sechead"><img data-tex="item/book.png" alt=""><h2>ATURAN SERVER</h2><p>Versi ringkas. Rulebook lengkap dipinned di Discord.</p></div>
+    <div class="grid g2">
+      <div class="panel"><div class="panel-b"><div class="rules">
+        <div class="rule"><img data-tex="item/diamond_sword.png" alt=""><span><b>Tidak ada cheat.</b> Killaura, fly, speed, reach, x-ray, auto-clicker, macro. Ban permanen.</span></div>
+        <div class="rule"><img data-tex="item/tnt_minecart.png" alt=""><span><b>Tidak ada griefing.</b> Bangunan belum claim tetap kerjaan orang. War resmi satu-satunya pengecualian.</span></div>
+        <div class="rule"><img data-tex="item/emerald.png" alt=""><span><b>Tidak ada scam.</b> Kesepakatan trade ditegakkan. Screening transaksi sendiri.</span></div>
+      </div></div></div>
+      <div class="panel"><div class="panel-b"><div class="rules">
+        <div class="rule"><img data-tex="item/writable_book.png" alt=""><span><b>Hormati chat.</b> Tanpa slur, harassment, spam, atau iklan server lain.</span></div>
+        <div class="rule"><img data-tex="item/fermented_spider_eye.png" alt=""><span><b>Tidak abuse exploit.</b> Ketemu dupe? Laporkan. Pakai = balance dihapus.</span></div>
+        <div class="rule"><img data-tex="item/golden_apple.png" alt=""><span><b>Kata staff final.</b> Banding lewat Discord, bukan global chat.</span></div>
+      </div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SHOP ================= -->
+<section class="page" id="page-shop">
+  <div class="wrap">
+    <div class="shop-banner" role="img" aria-label="Banner toko rank BrezzSMP"></div>
+    <div class="shophead">
+      <div class="panel shmain">
+        <div class="sechead" style="margin:0;border:none;padding:0"><img data-tex="item/gold_block.png" alt=""><h2>TOKO RANK</h2></div>
+        <p>Dukungan kamu membuat server tetap jalan. Rank diberikan setelah pembayaran diverifikasi. Proses sekitar <b style="color:var(--gold-l)">1–10 menit</b>. Semua pembelian rank <b style="color:#FF8A8A">tidak dapat dikembalikan</b>.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <span class="tag g"><img data-tex="item/emerald.png" alt="">QRIS</span>
+          <span class="tag a"><img data-tex="item/name_tag.png" alt="">PROSES OTOMATIS</span>
+        </div>
+      </div>
+      <div class="panel shgif"><img src="https://i.imgur.com/vaONDiu.gif" alt="Animasi ekonomi Minecraft" referrerpolicy="no-referrer"></div>
+    </div>
+
+    <div class="sechead"><img data-tex="item/experience_bottle.png" alt=""><h2>PILIHAN RANK</h2><p>Warna rank mengikuti sistem chat BrezzSMP. Benefit bisa berubah sesuai balancing Season 6.</p></div>
+    <div class="rankgrid" id="rankGrid"></div>
+
+    <div class="sechead"><img data-tex="item/writable_book.png" alt=""><h2>CATATAN PEMBELLIAN</h2></div>
+    <div class="panel"><div class="panel-b">
+      <div class="rules">
+        <div class="rule"><img data-tex="item/name_tag.png" alt=""><span><b>Username harus benar.</b> Rank diproses ke akun Minecraft yang kamu tulis. Salah username = tanggung jawab pembeli.</span></div>
+        <div class="rule"><img data-tex="item/clock_00.png" alt=""><span><b>Proses 1–10 menit.</b> Jika lebih, hubungi staff dengan ticket ID.</span></div>
+        <div class="rule"><img data-tex="item/redstone.png" alt=""><span><b>Non-refundable.</b> Setelah pesanan masuk dan dibayar, rank tidak bisa dibatalkan atau refund kecuali error sistem yang terbukti.</span></div>
+        <div class="rule"><img data-tex="item/shield.png" alt=""><span><b>Baca Syarat &amp; Ketentuan.</b> Klik checkbox saat pembelian berarti kamu setuju.</span></div>
+      </div>
+      <div style="margin-top:15px;display:flex;gap:9px;flex-wrap:wrap">
+        <a class="btn sm gold" href="#terms"><img data-tex="item/book.png" alt=""><span class="lbl">SYARAT &amp; KETENTUAN</span></a>
+      </div>
+    </div></div>
+  </div>
+</section>
+
+<!-- ================= TERMS ================= -->
+<section class="page" id="page-terms">
+  <div class="wrap">
+    <div class="sechead"><img data-tex="item/book.png" alt=""><h2>SYARAT &amp; KETENTUAN RANK</h2><p>Baca sebelum membeli. Dengan melakukan pembelian, kamu dianggap menyetujui ketentuan berikut.</p></div>
+
+    <div class="panel"><div class="panel-b" style="display:flex;flex-direction:column;gap:16px">
+      <div>
+        <b style="font:11px/1 var(--pixel);color:var(--grass-l);display:block;margin-bottom:9px">1. SIFAT PEMBELIAN</b>
+        <p class="muted">Rank adalah dukungan sukarela untuk operasional server. Rank bukan barang fisik dan tidak dikirim lewat paket. Pemberian dilakukan in-game setelah pembayaran diverifikasi.</p>
+      </div>
+      <div>
+        <b style="font:11px/1 var(--pixel);color:var(--gold-l);display:block;margin-bottom:9px">2. NON-REFUNDABLE</b>
+        <p class="muted">Semua pembelian rank <b style="color:#FF8A8A">tidak dapat dikembalikan</b>. Mohon pastikan username dan rank benar sebelum mengirim pesanan. Refund hanya dipertimbangkan bila ada kegagalan sistem yang dapat dibuktikan staff, misalnya rank tidak masuk padahal pembayaran valid dan melewati batas waktu wajar.</p>
+      </div>
+      <div>
+        <b style="font:11px/1 var(--pixel);color:var(--aqua);display:block;margin-bottom:9px">3. PROSES &amp; WAKTU</b>
+        <p class="muted">Pesanan diproses setelah pembayaran diverifikasi staff. Pada jam sibuk atau verifikasi manual, proses dapat lebih lama. Simpan Order ID untuk follow-up.</p>
+      </div>
+      <div>
+        <b style="font:11px/1 var(--pixel);color:var(--violet);display:block;margin-bottom:9px">4. USERNAME</b>
+        <p class="muted">Rank diberikan ke username Minecraft yang kamu masukkan. Jika kamu mengganti username, pastikan nama terbaru saat memesan. Kesalahan penulisan username bukan grounds refund otomatis.</p>
+      </div>
+      <div>
+        <b style="font:11px/1 var(--pixel);color:var(--red);display:block;margin-bottom:9px">5. PENYALAHGUNAAN</b>
+        <p class="muted">Chargeback tanpa konfirmasi ke staff, klaim palsu, atau percobaan mendapat rank ganda dapat berujung pencabutan rank dan tindakan administratif lain.</p>
+      </div>
+      <div>
+        <b style="font:11px/1 var(--pixel);color:var(--dim);display:block;margin-bottom:9px">6. PERUBAHAN FITUR</b>
+        <p class="muted">Benefit rank dapat disesuaikan demi balancing season. Perubahan tidak mengubah status non-refundable pembelian yang sudah ada.</p>
+      </div>
+      <div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:4px">
+        <a class="btn green" href="#shop"><img data-tex="item/gold_block.png" alt=""><span class="lbl">KEMBALI KE TOKO</span></a>
+        <a class="btn dark" href="#join"><img data-tex="item/ender_pearl.png" alt=""><span class="lbl">CARA GABUNG</span></a>
+      </div>
+    </div></div>
+  </div>
+</section>
+
+<footer>
+  <div class="fwrap">
+    <div class="fbrand">
+      <img src="https://i.imgur.com/TWlO27Y.png" alt="" referrerpolicy="no-referrer">
+      <div><b>BrezzSMP</b><span>SURVIVAL EKONOMI · SEASON 6</span></div>
+    </div>
+    <p><b>BrezzSMP</b> adalah server Minecraft komunitas yang berjalan delapan bulan. Tidak berafiliasi dengan Mojang Studios atau Microsoft.</p>
+  </div>
+</footer>
+</main>
+
+<div class="modal" id="buyModal">
+  <div class="panel box">
+    <div class="panel-h"><img data-tex="item/gold_block.png" alt=""><h3>PESANAN RANK</h3><button class="btn sm dark ico" id="closeBuy"><svg class="ic" width="15" height="15"><use href="#i-x"/></svg></button></div>
+    <div class="panel-b">
+      <div class="buyRank" id="buyRankInfo"></div>
+      <form id="buyForm" novalidate autocomplete="off">
+        <div class="field">
+          <label><img data-tex="item/name_tag.png" alt="">USERNAME MINECRAFT <span class="req">*</span></label>
+          <input class="tf" id="buyUsername" type="text" placeholder="Username yang akan menerima rank" maxlength="16" spellcheck="false">
+          <div class="err" id="errBuyUser">Username wajib 3–16 karakter: huruf, angka, atau underscore.</div>
+        </div>
+
+        <div class="field" style="margin-top:15px">
+          <label><img data-tex="item/compass.png" alt="">METODE PEMBAYARAN</label>
+          <div class="evgrid">
+            <span class="evchip on" id="qrisChip"><svg class="ic" width="18" height="18" style="color:var(--aqua)"><use href="#i-qris"/></svg>QRIS</span>
+            <span class="tag n">Satu-satunya metode aktif saat ini</span>
+          </div>
+        </div>
+
+        <div class="paybox" style="margin-top:15px">
+          <div class="qrwrap"><img id="payQR" alt="Preview kode invoice BrezzSMP" referrerpolicy="no-referrer"></div>
+          <div class="payInfo">
+            <div class="qrisBadge"><svg class="ic" width="22" height="22"><use href="#i-qris"/></svg>INVOICE PREVIEW</div>
+            <div class="pi"><span>Invoice</span><b id="payInvoice">BRZ-.....</b></div>
+            <div class="pi"><span>Nominal</span><b id="payAmount">Rp0</b></div>
+            <div class="pi"><span>Status</span><b style="color:var(--gold-l)">MENUNGGU PEMBAYARAN</b></div>
+            <p style="font-size:12px;color:var(--dim2);margin:0">Kode QR ini hanya preview invoice, bukan QRIS pembayaran. Gunakan kanal pembayaran resmi yang diberikan staff setelah pesanan diverifikasi. Kirim pesanan untuk membuat Order ID.</p>
+          </div>
+        </div>
+
+        <label class="termsCheck" id="termsCheck" style="margin-top:15px">
+          <span class="box"><svg class="ic" width="14" height="14"><use href="#i-check"/></svg></span>
+          <span>Saya menyetujui <a href="#terms" id="termsLink">Syarat &amp; Ketentuan</a> dan memahami bahwa pembelian rank <b style="color:#FF8A8A">tidak dapat refund</b>.</span>
+        </label>
+        <div class="err" id="errBuyTerms">Kamu harus menyetujui syarat terlebih dahulu.</div>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:17px">
+          <button class="btn green" type="submit" id="buySubmit" disabled><svg class="ic" width="18" height="18"><use href="#i-send"/></svg>KIRIM PESANAN</button>
+          <button class="btn dark" type="button" id="cancelBuy">BATAL</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="orderModal">
+  <div class="panel box">
+    <div class="panel-h"><img data-tex="item/emerald.png" alt=""><h3>PESANAN DIPROSES</h3><button class="btn sm dark ico" id="closeOrder"><svg class="ic" width="15" height="15"><use href="#i-x"/></svg></button></div>
+    <div class="panel-b" style="text-align:center">
+      <img class="big" data-tex="item/nether_star.png" alt="" style="width:76px;height:76px;margin:0 auto 16px;border:3px solid #000;box-shadow:0 0 0 3px #2C3729,0 0 28px -6px rgba(255,170,0,.6);animation:bob 2.4s ease-in-out infinite">
+      <h3 style="font:14px/1.5 var(--pixel);color:var(--gold-l);text-shadow:3px 3px 0 #4A3208;margin-bottom:12px">MENUNGGU VERIFIKASI</h3>
+      <p style="font-size:13.5px;color:var(--dim);max-width:500px;margin:0 auto 16px">Pesanan kamu sudah dikirim ke staff dan menunggu verifikasi pembayaran. Rank tidak diberikan sebelum pembayaran sah diverifikasi.</p>
+      <div class="ticket"><img data-tex="item/paper.png" alt=""><span id="orderTicket">BRZ-.....</span></div>
+      <div class="grid g2" style="text-align:left;margin:0 auto 16px;max-width:520px">
+        <div class="panel"><div class="panel-b" style="padding:13px"><div class="specrow" style="border:none;padding:0 0 8px"><img data-tex="item/gold_block.png" alt="">Rank <b id="orderRank">—</b></div><div class="specrow" style="padding:0"><img data-tex="item/name_tag.png" alt="">Username <b id="orderUser">—</b></div></div></div>
+        <div class="panel"><div class="panel-b" style="padding:13px"><div class="specrow" style="border:none;padding:0 0 8px"><img data-tex="item/emerald.png" alt="">Nominal <b id="orderAmount">—</b></div><div class="specrow" style="padding:0"><img data-tex="item/compass.png" alt="">Metode <b>QRIS</b></div></div></div>
+      </div>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+        <button class="btn sm dark" id="copyOrder"><svg class="ic" width="15" height="15"><use href="#i-copy"/></svg>SALIN TICKET</button>
+        <button class="btn sm green" id="doneOrder">SELESAI</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toasts"></div>
+
+<script>
+/* Public API base URL only. Never put Discord bot tokens or secrets in this file. */
+window.BREZZ_API_BASE = "https://YOUR-BREZZSMP-BOT-HOST";
+</script>
+<script>
+"use strict";
+const $=(s,r)=>(r||document).querySelector(s),$$=(s,r)=>[...(r||document).querySelectorAll(s)];
+const clamp=(v,a,b)=>v<a?a:v>b?b:v;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad=n=>String(n).padStart(2,"0");
+const rp=n=>'Rp'+Number(n).toLocaleString('id-ID');
+
+const IMG={server:"https://i.imgur.com/TWlO27Y.png",bg:"https://i.imgur.com/HIbaU3C.jpeg",banner:"https://i.imgur.com/QSUAtzQ.gif",info:"https://i.imgur.com/M0HZWgU.png",a:"https://i.imgur.com/vaONDiu.gif",b:"https://i.imgur.com/hFek8Ra.gif",c:"https://i.imgur.com/HpxkorR.png"};
+const FALLBACKS=[IMG.a,IMG.b,IMG.c,IMG.server,IMG.info,IMG.banner];
+const ASSETS=[
+  "https://cdn.jsdelivr.net/gh/InventivetalentDev/minecraft-assets@1.20.1/assets/minecraft/",
+  "https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.20.1/assets/minecraft/",
+  "https://cdn.jsdelivr.net/gh/InventivetalentDev/minecraft-assets@1.19.4/assets/minecraft/",
+  "https://assets.mcasset.cloud/1.20.1/assets/minecraft/",
+  "https://cdn.jsdelivr.net/gh/InventivetalentDev/minecraft-assets@1.16.5/assets/minecraft/"
+];
+let assetIdx=0,assetReady=false,fb=0;
+function nextFb(){fb=(fb+1)%FALLBACKS.length;return FALLBACKS[fb];}
+function setTex(el,path){
+  if(el._tex)return; el._tex=1; el.referrerPolicy="no-referrer";
+  if(!assetReady){el.src=nextFb();el.style.imageRendering="auto";return;}
+  let i=assetIdx;
+  const step=()=>{
+    if(i<ASSETS.length)el.src=ASSETS[i]+"textures/"+path;
+    else{el.onerror=null;el.src=nextFb();el.style.imageRendering="auto";}
+  };
+  el.onerror=()=>{i++;step();};
+  step();
+}
+function applyTex(root){$$("img[data-tex]",root||document).forEach(im=>setTex(im,im.dataset.tex));}
+function probeAssets(){
+  return new Promise(res=>{
+    let done=false,tried=0;
+    const fin=()=>{tried++;if(!done&&tried>=ASSETS.length){done=true;res(false);}};
+    ASSETS.forEach((base,i)=>{
+      const t=new Image();t.referrerPolicy="no-referrer";
+      const to=setTimeout(fin,4500);
+      t.onload=()=>{if(done)return;done=true;clearTimeout(to);assetIdx=i;assetReady=true;res(true);};
+      t.onerror=()=>{clearTimeout(to);fin();};
+      t.src=base+"textures/block/stone.png";
+    });
+  });
+}
+function headURL(name,size){const n=encodeURIComponent((name||"MHF_Steve").trim()||"MHF_Steve");return "https://mc-heads.net/avatar/"+n+"/"+(size||96);}
+function bindHead(img,name){
+  const chain=[headURL(name,96),"https://minotar.net/helm/"+encodeURIComponent(name||"MHF_Steve")+"/96.png",(assetReady?ASSETS[assetIdx]:ASSETS[0])+"textures/entity/player/wide/steve.png",IMG.c];
+  let i=0;img.referrerPolicy="no-referrer";img.onerror=()=>{i++;if(i<chain.length)img.src=chain[i];};img.src=chain[0];
+}
+function toast(msg,sub,icon){
+  const el=document.createElement("div");el.className="toast";
+  const im=document.createElement("img");im.dataset.tex=icon||"item/emerald.png";im.alt="";
+  const p=document.createElement("p");p.innerHTML=esc(msg)+(sub?"<small>"+esc(sub)+"</small>":"");
+  const x=document.createElement("button");x.className="btn sm dark ico";x.innerHTML='<svg class="ic" width="15" height="15"><use href="#i-x"/></svg>';
+  el.append(im,p,x);$("#toasts").appendChild(el);applyTex(el);
+  const kill=()=>{clearTimeout(t);if(!el.parentNode)return;el.classList.add("out");setTimeout(()=>el.remove(),250);};
+  x.onclick=kill;const t=setTimeout(kill,4200);
+}
+
+/* sound */
+const SOUND={enabled:true,started:false,ready:false,mode:"remote",el:null,ac:null,master:null,synth:null,track:0};
+const TRACKS=["music/game/calm1","music/game/piano1","music/game/hal1","music/game/nuance1","music/game/a_familiar_room","music/game/left_to_bloom","music/game/stand_tall","music/game/wending","music/game/infinite_amethyst","music/game/ancestry","music/game/calm2","music/game/calm3"];
+function ensureAC(){
+  if(SOUND.ac)return SOUND.ac;
+  try{const AC=new (window.AudioContext||window.webkitAudioContext)();SOUND.ac=AC;SOUND.master=AC.createGain();SOUND.master.gain.value=.45;SOUND.master.connect(AC.destination);}catch(e){SOUND.ac=null;}
+  return SOUND.ac;
+}
+function synthNote(freq,dur,vol,type){
+  const ac=ensureAC();if(!ac)return;
+  const o=ac.createOscillator(),g=ac.createGain();o.type=type||"sine";o.frequency.value=freq;
+  const t=ac.currentTime;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.08);g.gain.exponentialRampToValueAtTime(.001,t+dur);
+  o.connect(g);g.connect(SOUND.master);o.start(t);o.stop(t+dur+.05);
+}
+function synthClick(){synthNote(760,.08,.12,"square");setTimeout(()=>synthNote(420,.07,.08,"triangle"),45);}
+function startSynth(){
+  if(SOUND.synth)return;
+  const scale=[261.63,293.66,329.63,392.00,440.00,523.25,587.33,659.25];
+  SOUND.synth=setInterval(()=>{
+    if(!SOUND.enabled||SOUND.mode!=="synth")return;
+    const n=scale[(Math.random()*scale.length)|0];
+    synthNote(n,2.2,.045,"sine");
+    if(Math.random()<.38)synthNote(n*2,1.4,.018,"triangle");
+    if(Math.random()<.18)synthNote(n/2,2.6,.025,"sine");
+  },1250);
+}
+function stopSynth(){clearInterval(SOUND.synth);SOUND.synth=null;}
+function setSoundBtn(){
+  const b=$("#soundBtn");
+  b.innerHTML='<svg class="ic" width="18" height="18"><use href="#'+(SOUND.enabled?"i-vol":"i-mute")+'"/></svg>';
+  b.title=SOUND.enabled?"Musik aktif — klik untuk bisukan":"Musik mati — klik untuk aktifkan";
+  b.classList.toggle("pulse",!SOUND.started);
+  b.style.color=SOUND.enabled?"":"#FF8A8A";
+}
+function initMusic(){
+  if(!assetReady){SOUND.mode="synth";if(SOUND.enabled&&SOUND.started)startSynth();setSoundBtn();return;}
+  const a=new Audio();a.volume=.24;a.referrerPolicy="no-referrer";SOUND.el=a;
+  let ti=0,mi=assetIdx;
+  const next=()=>{
+    if(ti>=TRACKS.length){SOUND.mode="synth";stopSynth();if(SOUND.enabled&&SOUND.started)startSynth();setSoundBtn();return;}
+    if(mi>=ASSETS.length){mi=0;ti++;return next();}
+    a.src=ASSETS[mi]+"sounds/"+TRACKS[ti]+".ogg";mi++;
+  };
+  a.onerror=()=>{next();};
+  a.oncanplay=()=>{SOUND.ready=true;SOUND.mode="remote";setSoundBtn();if(SOUND.enabled&&SOUND.started)a.play().catch(()=>{SOUND.mode="synth";startSynth();});};
+  a.onended=()=>{ti++;mi=assetIdx;next();if(SOUND.enabled&&SOUND.started)a.play().catch(()=>{});};
+  next();
+}
+function firstGesture(){
+  if(SOUND.started)return;SOUND.started=true;ensureAC();
+  if(SOUND.enabled){
+    if(SOUND.mode==="synth")startSynth();
+    else if(SOUND.el)SOUND.el.play().catch(()=>{SOUND.mode="synth";startSynth();});
+  }
+  setSoundBtn();
+}
+function clickSfx(){
+  if(!SOUND.enabled)return;
+  if(assetReady){const a=new Audio(ASSETS[assetIdx]+"sounds/random/click.ogg");a.volume=.28;a.referrerPolicy="no-referrer";a.onerror=synthClick;a.play().catch(synthClick);}else synthClick();
+}
+$("#soundBtn").onclick=()=>{
+  firstGesture();SOUND.enabled=!SOUND.enabled;setSoundBtn();
+  if(SOUND.enabled){if(SOUND.mode==="synth")startSynth();else if(SOUND.el)SOUND.el.play().catch(()=>{SOUND.mode="synth";startSynth();});toast("Musik diaktifkan","Ambient Minecraft","item/note_block.png");}
+  else{stopSynth();if(SOUND.el)SOUND.el.pause();toast("Musik dimatikan","","item/redstone.png");}
+};
+window.addEventListener("pointerdown",firstGesture,{once:true});
+window.addEventListener("keydown",firstGesture,{once:true});
+
+/* routing */
+const PAGES=["home","about","report","join","shop","terms"];
+
+const mobileMenuToggle=$("#mobileMenuToggle"),topLinks=$("#topLinks");
+if(mobileMenuToggle&&topLinks){
+  mobileMenuToggle.addEventListener("click",()=>{
+    const opened=topLinks.classList.toggle("active");
+    mobileMenuToggle.setAttribute("aria-expanded",String(opened));
+    clickSfx();
+  });
+  topLinks.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{
+    topLinks.classList.remove("active");
+    mobileMenuToggle.setAttribute("aria-expanded","false");
+  }));
+  document.addEventListener("click",e=>{
+    if(!e.target.closest(".topnav")){
+      topLinks.classList.remove("active");
+      mobileMenuToggle.setAttribute("aria-expanded","false");
+    }
+  });
+}
+
+function updatePageBackground(){
+  const body=document.body;
+  body.classList.remove("home","report","join","shop","about","terms");
+  const activePage=document.querySelector(".page.on");
+  if(activePage){
+    const pageId=activePage.id.replace(/^page-/,"");
+    if(["home","report","join","shop","about","terms"].includes(pageId))body.classList.add(pageId);
+  }
+}
+function route(){
+  let h=(location.hash||"#home").replace("#","");if(!PAGES.includes(h))h="home";
+  $$(".page").forEach(p=>p.classList.toggle("on",p.id==="page-"+h));
+  $$ ("[data-page]").forEach(a=>a.classList.toggle("on",a.dataset.page===h));
+  updatePageBackground();
+  window.scrollTo(0,0);document.title="BrezzSMP — "+h;
+  if(h==="report"){vLayout();if(verified)vSet(0,true);}
+}
+window.addEventListener("hashchange",()=>{route();clickSfx();});
+$$("[data-page]").forEach(a=>a.addEventListener("click",firstGesture));
+
+/* countdown */
+const MONTHS=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+const DAYS=["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
+function nextLaunch(){const n=new Date();return new Date(n.getFullYear(),n.getMonth()+1,25,19,0,0,0);}
+function seasonStart(){const t=nextLaunch();return new Date(t.getFullYear(),t.getMonth()-1,1,0,0,0,0);}
+function setTile(id,val){const el=$(id),n=el.querySelector(".num"),v=pad(val);if(n.textContent!==v){n.textContent=v;el.classList.add("tick");setTimeout(()=>el.classList.remove("tick"),190);}}
+function tickCountdown(){
+  const target=nextLaunch(),now=new Date();let ms=target-now;const done=ms<=0;if(done)ms=0;
+  const d=Math.floor(ms/86400000),h=Math.floor(ms/3600000)%24,m=Math.floor(ms/60000)%60,s=Math.floor(ms/1000)%60;
+  setTile("#tD",d);setTile("#tH",h);setTile("#tM",m);setTile("#tS",s);
+  $("#targetDate").textContent=DAYS[target.getDay()]+", "+target.getDate()+" "+MONTHS[target.getMonth()]+" "+target.getFullYear()+" · "+pad(target.getHours())+":"+pad(target.getMinutes());
+  $("#cdStatus").textContent=done?"SERVER SUDAH LIVE — MASUK SEKARANG":"MEMBANGUN SPAWN & EKONOMI";
+  const start=seasonStart(),pct=clamp((now-start)/Math.max(1,target-start),0,1)*100;
+  $("#seasonBar").style.width=pct.toFixed(1)+"%";
+  $("#seasonPct").textContent=Math.round(pct)+"%";
+}
+
+/* ================= about: level + timeline ================= */
+const LEVELS=[
+  ["block/coal_ore.png","PENJELAJAH","Spawn baru. Starter kit, 1 home, 500 claim block.","LV 1"],
+  ["block/iron_ore.png","PENDUDUK","Claim pertama terdaftar. Akses /tpa dan shop pemain.","LV 5"],
+  ["block/copper_ore.png","PETANI","Slot job terbuka. Jual panen dan ore jadi coin.","LV 10"],
+  ["block/gold_ore.png","PEDAGANG","Buka chest shop sendiri dan list ke auction house.","LV 18"],
+  ["block/redstone_ore.png","INSINYUR","Home kedua, radius claim lebih besar, perk contraption.","LV 26"],
+  ["block/lapis_ore.png","ULAMA","Akses quest board dan diskon enchanting.","LV 35"],
+  ["block/diamond_ore.png","KSATRIA","Masuk arena PvP ranked dan deklarasi clan war.","LV 45"],
+  ["block/emerald_ore.png","BARON","Kepemimpinan clan, bank bersama, banner wilayah.","LV 58"],
+  ["block/netherite_block.png","ADIPATI","Suara di poll season, prefix chat custom, home tambahan.","LV 72"],
+  ["block/beacon.png","LEGENDA","Hall of fame, kosmetik cape, namamu di dinding spawn.","LV 90"]
+];
+function buildLevels(){
+  const box=$("#levels");box.innerHTML="";
+  LEVELS.forEach(([tex,name,desc,req],i)=>{
+    const d=document.createElement("div");d.className="lvl";
+    d.innerHTML='<span class="n">'+pad(i+1)+'</span><img data-tex="'+tex+'" alt="">'+
+      '<div class="t"><b>'+name+'</b><span>'+esc(desc)+'</span></div><div class="req">'+req+'</div>';
+    box.appendChild(d);
+  });
+  applyTex(box);
+}
+const TIMELINE=[
+  ["item/golden_shovel.png","BULAN 0 — RESET","Dunia lama diarsipkan dan bisa diunduh. Semua mulai setara."],
+  ["item/map.png","MINGGU 1 — LARI LAHAN","Spawn dibuka, claim pertama masuk, harga ekonomi menetap."],
+  ["item/emerald.png","BULAN 1 — PASAR","Shop pemain mendominasi. Auction house jadi indeks harga."],
+  ["item/totem_of_undying.png","BULAN 2 — CLAN","Wilayah dan war mulai membentuk ulang peta."],
+  ["item/nether_star.png","BULAN 4 — ENDGAME","Dragon fight, beacon build, leaderboard terkunci."],
+  ["item/clock_00.png","BULAN 6+ — SEASON BERIKUTNYA","Poll dibuka, fitur baru divote, siklus berulang."]
+];
+function buildTimeline(){
+  const box=$("#timeline");box.innerHTML="";
+  TIMELINE.forEach(([tex,t,d],i)=>{
+    const el=document.createElement("div");el.className="step";
+    el.innerHTML='<span class="no">'+(i+1)+'</span><img class="si" data-tex="'+tex+'" alt="">'+
+      '<div class="st"><b>'+t+'</b><p>'+esc(d)+'</p></div>';
+    box.appendChild(el);
+  });
+  applyTex(box);
+}
+
+/* ================= report ================= */
+const CATS=[
+  ["killaura","KILLAURA","item/iron_sword.png"],["fly","FLY / SPEED","item/elytra.png"],
+  ["xray","X-RAY","item/diamond.png"],["reach","REACH","item/fishing_rod.png"],
+  ["autoclick","AUTO-CLICKER","item/redstone.png"],["exploit","BUG / DUPE","item/fermented_spider_eye.png"],
+  ["grief","GRIEFING","item/tnt_minecart.png"],["scam","SCAM","item/emerald.png"],
+  ["toxic","TOXIC CHAT","item/writable_book.png"],["ads","IKLAN SERVER","item/map.png"],
+  ["alt","BAN EVASION","item/name_tag.png"],["other","LAINNYA","item/nether_star.png"],
+  ["hacker","HACKER / CHEATING","item/iron_sword.png"],["bug","BUG","item/redstone.png"],
+  ["duplication","DUPLICATION","item/chest.png"],["abuse","ABUSE","item/shield.png"],
+  ["player-report","PLAYER REPORT","item/name_tag.png"],["other-issues","OTHER ISSUES","item/nether_star.png"]
+];
+const SEVS={low:{label:"RENDAH",color:"#7FD957"},mid:{label:"SEDANG",color:"#FFD24A"},
+  high:{label:"TINGGI",color:"#FFAA00"},crit:{label:"KRITIS",color:"#FF5555"}};
+let chosenCat="",chosenSev="",chosenEv=new Set(),verified=false;
+const NAME_RE=/^[A-Za-z0-9_]{3,16}$/;
+
+function buildCats(){
+  const g=$("#catGrid");g.innerHTML="";
+  CATS.forEach(([id,label,tex])=>{
+    const b=document.createElement("button");b.type="button";b.className="catbtn";b.dataset.cat=id;
+    b.innerHTML='<img data-tex="'+tex+'" alt=""><span>'+label+'</span>';
+    b.onclick=()=>{chosenCat=id;$$(".catbtn").forEach(x=>x.classList.toggle("on",x===b));
+      $("#errCat").classList.remove("show");updatePreview();validate();clickSfx();};
+    g.appendChild(b);
+  });
+  applyTex(g);
+}
+$$(".sevbtn").forEach(b=>b.onclick=()=>{
+  chosenSev=b.dataset.sev;$$(".sevbtn").forEach(x=>x.classList.toggle("on",x===b));
+  $("#errSev").classList.remove("show");updatePreview();validate();clickSfx();
+});
+$$(".evchip[data-ev]").forEach(c=>c.onclick=()=>{
+  const v=c.dataset.ev;if(chosenEv.has(v))chosenEv.delete(v);else chosenEv.add(v);
+  c.classList.toggle("on");updatePreview();clickSfx();
+});
+function refreshHeadStatus(){
+  [["#fReporter","#statReporter"],["#fSuspect","#statSuspect"]].forEach(([inp,st])=>{
+    const n=$(inp).value.trim(),el=$(st);
+    if(!NAME_RE.test(n)){el.className="";el.innerHTML="<i></i>BELUM DIKENALI";return;}
+    el.className="offline";el.innerHTML="<i></i>STATUS SAAT SERVER LIVE";
+  });
+}
+function bindNameField(inp,head,nameEl){
+  let t=null;
+  const upd=()=>{
+    const v=$(inp).value.trim();
+    $(nameEl).textContent=v||"Menunggu nama...";
+    bindHead($(head),v||"MHF_Steve");
+    refreshHeadStatus();updatePreview();validate();
+  };
+  $(inp).addEventListener("input",()=>{clearTimeout(t);t=setTimeout(upd,300);});
+  upd();
+}
+function updatePreview(){
+  const sus=$("#fSuspect").value.trim(),rep=$("#fReporter").value.trim();
+  $("#pvName").textContent=sus||"Nama tersangka";
+  bindHead($("#pvHead"),sus||"MHF_Steve");
+  $("#pvStatus").textContent=NAME_RE.test(sus)?"MENUNGGU PENINJAUAN":"USERNAME TIDAK VALID";
+  const c=CATS.find(x=>x[0]===chosenCat);
+  $("#pvCat").textContent=c?c[1]:"—";
+  const s=SEVS[chosenSev];
+  $("#pvSev").textContent=s?s.label:"—";
+  $("#pvSev").style.color=s?s.color:"var(--dim)";
+  $("#pvEv").textContent=chosenEv.size?[...chosenEv].join(", ").toUpperCase():"TIDAK ADA";
+  $("#pvBy").textContent=rep||"—";
+}
+function rateCheck(){
+  try{
+    const arr=JSON.parse(localStorage.getItem("brezz.rate")||"[]"),now=Date.now(),last=arr[arr.length-1]||0;
+    if(now-last<60000)return{ok:false,reason:"Tunggu "+Math.ceil((60000-(now-last))/1000)+" detik lagi."};
+    if(arr.filter(t=>now-t<3600000).length>=5)return{ok:false,reason:"Limit 5 laporan per jam tercapai."};
+    return{ok:true};
+  }catch(e){return{ok:true};}
+}
+function rateRecord(){
+  try{const arr=JSON.parse(localStorage.getItem("brezz.rate")||"[]");
+    arr.push(Date.now());localStorage.setItem("brezz.rate",JSON.stringify(arr.slice(-20)));}catch(e){}
+}
+function paintRateTag(){
+  const r=rateCheck();
+  $("#rateTag").innerHTML=r.ok
+    ?'<img data-tex="item/clock_00.png" alt="">SIAP KIRIM'
+    :'<img data-tex="item/clock_00.png" alt="">COOLDOWN';
+  applyTex($("#rateTag"));
+}
+function validate(){
+  const reporter=$("#fReporter").value.trim(),suspect=$("#fSuspect").value.trim(),msg=$("#fMessage").value.trim();
+  const namesOK=NAME_RE.test(reporter)&&NAME_RE.test(suspect)&&reporter.toLowerCase()!==suspect.toLowerCase();
+  const ok=namesOK&&msg.length>=20&&chosenCat&&chosenSev&&verified&&rateCheck().ok&&$("#fHoney").value==="";
+  $("#submitBtn").disabled=!ok;return ok;
+}
+
+/* anti-bot slider */
+const vTrack=$("#vTrack"),vHandle=$("#vHandle"),vFill=$("#vFill"),vLabel=$("#vLabel");
+let vDrag=false,vX=0,vMax=0;
+function vLayout(){vMax=vTrack.clientWidth-vHandle.offsetWidth-8;}
+function vSet(x,done){const pos=done?vMax:clamp(x,0,vMax);vHandle.style.left=(4+pos)+"px";vFill.style.width=(pos+vHandle.offsetWidth)+"px";}
+function vStart(e){if(verified)return;vDrag=true;vLayout();vX=(e.touches?e.touches[0].clientX:e.clientX)-vHandle.getBoundingClientRect().left;e.preventDefault();}
+function vMove(e){if(!vDrag||verified)return;const cx=(e.touches?e.touches[0].clientX:e.clientX);vSet(cx-vTrack.getBoundingClientRect().left-vX,false);}
+function vEnd(){if(!vDrag||verified)return;vDrag=false;const pos=parseFloat(vHandle.style.left)||4;
+  if(pos>=vMax-5)vDone();else{vSet(0,false);vFill.style.width="0";}}
+function vDone(){
+  verified=true;vTrack.classList.add("done");vSet(0,true);vFill.classList.add("ok");
+  vLabel.textContent="TERVERIFIKASI — MANUSIA";vLabel.style.color="#FFD24A";
+  $("#errBot").classList.remove("show");
+  toast("Verifikasi berhasil","Kamu boleh mengirim laporan","item/golden_apple.png");
+  validate();
+}
+function vReset(){
+  verified=false;vTrack.classList.remove("done");vFill.classList.remove("ok");
+  vLabel.textContent="GESER TNT KE BUBUK MESIU";vLabel.style.color="";
+  vSet(0,false);vFill.style.width="0";vHandle.style.left="4px";
+}
+vHandle.addEventListener("pointerdown",vStart);
+window.addEventListener("pointermove",vMove);
+window.addEventListener("pointerup",vEnd);
+vHandle.addEventListener("touchstart",vStart,{passive:false});
+window.addEventListener("touchmove",vMove,{passive:false});
+window.addEventListener("touchend",vEnd);
+window.addEventListener("resize",()=>{vLayout();if(verified)vSet(0,true);});
+
+/* report storage + list */
+let lastValidReports=[];
+let lastSyncAt=null;
+let nextSyncAt=Date.now()+60000;
+let syncBusy=false;
+let activeTicketId=null;
+function reportStatusLabel(status){return ({pending:"Menunggu diterima",accepted:"Diterima",reviewing:"Sedang ditinjau",decided:"Keputusan dibuat",done:"Selesai"})[status]||"Status tidak diketahui";}
+function renderReports(items=lastValidReports){
+  const box=$("#reportList");
+  $("#repCount").textContent=String(items.length);
+  if(!items.length){box.innerHTML='<p style="font-size:13px;color:var(--dim2)">Belum ada laporan aktif. Semua laporan akan muncul di sini secara otomatis.</p>';return;}
+  box.replaceChildren();
+  items.slice(0,30).forEach((r)=>{
+    const el=document.createElement("div");el.className="ritem";
+    const marker=document.createElement("span");marker.className="report-marker";marker.textContent="●";
+    const detail=document.createElement("div");detail.className="ri";
+    const title=document.createElement("b");title.textContent=r.ticketId;
+    const status=document.createElement("span");status.textContent=(r.category||"Laporan")+" · "+reportStatusLabel(r.status);
+    const id=document.createElement("span");id.className="id";id.textContent=new Date(r.updatedAt).toLocaleString("id-ID");
+    detail.append(title,status,id);el.append(marker,detail);box.append(el);
+  });
+}
+function setSyncState(ok,message){
+  $("#syncDot").classList.toggle("offline",!ok);
+  $("#syncState").textContent=ok?"AUTO SYNC":"KONEKSI BERMASALAH";
+  if(message)$("#syncUpdated").textContent=message;
+}
+async function syncReports(){
+  if(syncBusy)return;
+  syncBusy=true;
+  try{
+    const data=await apiRequest("/api/reports");
+    if(!data.ok||!Array.isArray(data.reports))throw new Error(data.error||"Respons API tidak valid.");
+    lastValidReports=data.reports;lastSyncAt=new Date();renderReports();
+    nextSyncAt=Date.now()+60000;
+    setSyncState(true,"Last updated: "+lastSyncAt.toLocaleTimeString("id-ID")+" · Next update: 60s");
+    if(activeTicketId)await refreshTicket(activeTicketId,false);
+  }catch(error){setSyncState(false,lastSyncAt?"Data terakhir: "+lastSyncAt.toLocaleTimeString("id-ID"):"Belum terhubung ke API");}
+  finally{syncBusy=false;nextSyncAt=Date.now()+60000;}
+}
+async function refreshTicket(ticketId,showErrors=true){
+  try{
+    const data=await apiRequest("/api/reports/"+encodeURIComponent(ticketId));
+    if(!data.ok||!data.report)throw new Error(data.error||"Ticket tidak ditemukan.");
+    showTicketStatus(data.report);
+    return data.report;
+  }catch(error){
+    if(showErrors)$("#lookupResult").textContent=error.message;
+    if(error.message.includes("Ticket not found or expired")){$("#lookupResult").textContent="Ticket sudah tidak aktif atau telah dihapus.";$("#lookupStages").style.display="none";$("#lookupDecision").textContent="";}
+    return null;
+  }
+}
+function showTicketStatus(report){
+  const complete={accepted:Boolean(report.acceptedAt),reviewing:Boolean(report.reviewingAt),decision:Boolean(report.decisionAt)};
+  Object.entries(complete).forEach(([stage,done])=>{
+    document.querySelectorAll('[data-stage="'+stage+'"]').forEach(row=>{
+      const img=row.querySelector("img");if(!img)return;
+      img.style.display="";img.src=done?"https://i.imgur.com/cLDroiE.png":"https://i.imgur.com/lYBQu4C.png";
+      img.alt=done?"Selesai":"Belum selesai";
+      img.onerror=()=>{img.style.display="none";let fallback=row.querySelector(".stage-fallback");if(!fallback){fallback=document.createElement("span");fallback.className="stage-fallback";fallback.textContent=done?"Selesai":"Belum selesai";img.after(fallback);}else fallback.textContent=done?"Selesai":"Belum selesai";};
+    });
+  });
+  const decision=$("#ticketDecision");
+  decision.textContent=report.decision?report.decision.outcome+" — "+report.decision.message+(report.decision.penalty?" ("+report.decision.penalty+")":""):report.status==="done"?"Laporan selesai.":"Status saat ini: "+reportStatusLabel(report.status);
+  if(report.status==="done")decision.textContent+=" Ticket akan dihapus otomatis 5 menit setelah staff menekan DONE.";
+  $("#ticketId").textContent=report.ticketId;
+  $("#lookupResult").textContent="Ticket "+report.ticketId+" · "+reportStatusLabel(report.status);
+  $("#lookupStages").style.display="flex";
+  $("#lookupDecision").textContent=decision.textContent;
+}
+async function apiRequest(path,options={}){
+  const base=(window.BREZZ_API_BASE||"").replace(/\/$/,"");
+  if(!base||base.includes("YOUR-BREZZSMP-BOT-HOST"))throw new Error("API website belum dikonfigurasi.");
+  const response=await fetch(base+path,{...options,headers:{"Content-Type":"application/json",...(options.headers||{})},cache:"no-store"});
+  const data=await response.json().catch(()=>({ok:false,error:"Respons server tidak valid."}));
+  if(!response.ok||data.ok===false)throw new Error(data.error||"Permintaan gagal.");
+  return data;
+}
+
+const LOAD_MSGS=["Menyusun terrain...","Mengemas payload laporan...","Menghubungi antrean staff...",
+  "Melampirkan bukti...","Memverifikasi username...","Memberi tahu moderator...","Selesai!"];
+function runLoader(title,ms){
+  return new Promise(res=>{
+    const L=$("#loader");L.classList.remove("done");
+    $("#loadTitle").textContent=title;
+    let p=0,i=0;
+    $("#loadBar").style.width="0%";$("#loadPct").textContent="0%";$("#loadMsg").textContent=LOAD_MSGS[0];
+    const steps=Math.max(6,Math.round(ms/160));
+    const iv=setInterval(()=>{
+      p=Math.min(100,p+100/steps);
+      $("#loadBar").style.width=p+"%";$("#loadPct").textContent=Math.round(p)+"%";
+      const ni=Math.min(LOAD_MSGS.length-1,Math.floor(p/100*(LOAD_MSGS.length-1)));
+      if(ni!==i){i=ni;$("#loadMsg").textContent=LOAD_MSGS[i];}
+      if(p>=100){clearInterval(iv);setTimeout(()=>{L.classList.add("done");res();},330);}
+    },160);
+  });
+}
+$("#fMessage").addEventListener("input",e=>{
+  $("#msgCount").textContent=e.target.value.length+" / 1200";
+  if(e.target.value.trim().length>=20)$("#errMsg").classList.remove("show");
+  validate();
+});
+["#fReporter","#fSuspect"].forEach(s=>$(s).addEventListener("input",()=>{
+  $("#errNames").classList.remove("show");updatePreview();validate();
+}));
+$("#fHoney").addEventListener("input",validate);
+$("#reportForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const reporter=$("#fReporter").value.trim(),suspect=$("#fSuspect").value.trim(),msg=$("#fMessage").value.trim();
+  let bad=false;
+  if($("#fHoney").value!==""){toast("Laporan diblokir","Spam terdeteksi.","item/redstone.png");return;}
+  if(!NAME_RE.test(reporter)||!NAME_RE.test(suspect)||reporter.toLowerCase()===suspect.toLowerCase()){$("#errNames").classList.add("show");bad=true;}
+  if(!$("#fTitle").value.trim()){toast("Judul laporan diperlukan","Isi judul singkat laporan.","item/paper.png");bad=true;}
+  if(!chosenCat){$("#errCat").classList.add("show");bad=true;}
+  if(!chosenSev){$("#errSev").classList.add("show");bad=true;}
+  if(msg.length<20){$("#errMsg").classList.add("show");bad=true;}
+  if(!verified){$("#errBot").classList.add("show");bad=true;}
+  const rc=rateCheck();
+  if(!rc.ok){toast("Rate limit",rc.reason,"item/clock_00.png");bad=true;}
+  if(bad){validate();return;}
+  $("#submitBtn").disabled=true;
+  $("#submitBtn").disabled=true;
+  try{
+    await runLoader("MENGIRIM LAPORAN",2100);
+    const payload={reporter,suspect,category:chosenCat,severity:chosenSev,title:$("#fTitle").value.trim(),description:msg,
+      evidence:$("#fEvidence").value.trim(),extra:$("#fExtra").value.trim(),occurredAt:$("#fWhen").value,
+      evidenceTypes:[...chosenEv]};
+    const result=await apiRequest("/api/reports",{method:"POST",body:JSON.stringify(payload)});
+    const id=result.ticketId;activeTicketId=id;rateRecord();paintRateTag();
+    $("#reportForm").style.display="none";$("#ticketId").textContent=id;
+    $("#ticketDecision").textContent="Laporan masuk antrean dengan ticket di atas.";
+    $("#reportSuccess").classList.add("show");applyTex($("#reportSuccess"));
+    await syncReports();await refreshTicket(id,false);
+    toast("Laporan terkirim","Ticket "+id,"item/emerald.png");playSound("success-sound");
+  }catch(error){toast("Laporan gagal dikirim",error.message,"item/redstone.png");}
+  finally{$("#submitBtn").disabled=false;validate();}
+});
+function resetReport(){
+  $("#reportForm").reset();chosenCat="";chosenSev="";chosenEv.clear();
+  $$(".catbtn").forEach(x=>x.classList.remove("on"));
+  $$(".sevbtn").forEach(x=>x.classList.remove("on"));
+  $$(".evchip[data-ev]").forEach(x=>x.classList.remove("on"));
+  $("#msgCount").textContent="0 / 1200";
+  $$(".err").forEach(e=>e.classList.remove("show"));
+  vReset();
+  bindNameField("#fReporter","#headReporter","#nameReporter");
+  bindNameField("#fSuspect","#headSuspect","#nameSuspect");
+  updatePreview();validate();
+}
+$("#anotherBtn").onclick=()=>{$("#reportSuccess").classList.remove("show");$("#reportForm").style.display="";resetReport();clickSfx();};
+$("#resetBtn").onclick=()=>{resetReport();clickSfx();};
+$("#copyTicket").onclick=()=>copyText($("#ticketId").textContent,"Ticket ID");
+$("#lookupTicket").onclick=()=>{const id=$("#ticketLookup").value.trim().toUpperCase();if(!/^BRZ-[A-Z0-9]{5}$/.test(id)){$("#lookupResult").textContent="Format ticket tidak valid.";return;}activeTicketId=id;refreshTicket(id,true);};
+$("#ticketLookup").addEventListener("keydown",(event)=>{if(event.key==="Enter")$("#lookupTicket").click();});
+
+
+/* ================= shop ================= */
+const RANKS=[
+  {id:"vip",name:"VIP",color:"#55FF55",price:10000,icon:"item/emerald.png",level:1,
+   perks:["Perk dasar","1 home tambahan","Prefix VIP di chat","Akses kit pemula lebih lengkap"]},
+  {id:"elite",name:"ELITE",color:"#55FFFF",price:20000,icon:"item/diamond.png",level:2,
+   perks:["Semua benefit VIP","3 home tambahan","Akses fitur eksklusif","Slot shop tambahan"]},
+  {id:"hero",name:"HERO",color:"#5599FF",price:35000,icon:"item/diamond_sword.png",level:3,
+   perks:["Semua benefit ELITE","Kit khusus","Kosmetik eksklusif","Prioritas event tertentu"]},
+  {id:"legend",name:"LEGEND",color:"#AA55FF",price:50000,icon:"item/nether_star.png",level:4,
+   perks:["Semua benefit HERO","Kit premium","Lebih banyak home","Efek chat premium"]},
+  {id:"titan",name:"TITAN",color:"#FFAA00",price:75000,icon:"item/netherite_ingot.png",level:5,
+   perks:["Semua benefit LEGEND","Benefit eksklusif","Prioritas antrean support","Claim block lebih besar"]},
+  {id:"emperor",name:"EMPEROR",color:"#FF5555",price:100000,icon:"item/dragon_head.png",level:6,
+   perks:["Semua benefit rank sebelumnya","Bonus eksklusif","Nama di board donor","Akses cosmetic tertinggi"]}
+];
+function buildShop(){
+  const box=$("#rankGrid");box.innerHTML="";
+  RANKS.forEach((r,i)=>{
+    const c=document.createElement("div");c.className="rankcard";c.style.color=r.color;
+    c.innerHTML='<div class="rtop"><img data-tex="'+r.icon+'" alt="">'+
+      '<div><div class="rname" style="color:'+r.color+'">'+r.name+'</div>'+
+      '<div class="rprice">'+rp(r.price)+'</div></div></div>'+
+      '<div class="rankbar" style="color:'+r.color+'"><i style="--p:'+((i+1)/RANKS.length*100)+'%"></i></div>'+
+      '<div class="rbody"><div class="perks">'+
+      r.perks.map(p=>'<div class="perk"><img data-tex="item/lime_dye.png" alt=""><span>'+esc(p)+'</span></div>').join("")+
+      '</div></div>'+
+      '<div class="rfoot"><button class="btn wide green" data-buy="'+r.id+'">'+
+      '<img data-tex="item/gold_ingot.png" alt="">BELI '+r.name+'</button>'+
+      '<div class="buyNote">Non-refundable · proses 1–10 menit</div></div>';
+    box.appendChild(c);
+  });
+  applyTex(box);
+  $$("[data-buy]").forEach(b=>b.onclick=()=>openBuy(b.dataset.buy));
+}
+let currentOrder=null;
+function openBuy(id){
+  const r=RANKS.find(x=>x.id===id);if(!r)return;
+  const pendingOrder={id:"",rank:r.id,rankName:r.name,color:r.color,price:r.price,
+    username:"",method:"QRIS",at:new Date().toISOString()};
+  currentOrder=pendingOrder;
+  $("#buyRankInfo").innerHTML='<img data-tex="'+r.icon+'" alt="">'+
+    '<div class="brt"><b style="color:'+r.color+'">'+r.name+'</b>'+
+    '<span>'+r.perks.slice(0,2).join(" · ")+' · '+rp(r.price)+'</span></div>';
+  applyTex($("#buyRankInfo"));
+  $("#buyUsername").value="";
+  $("#termsCheck").classList.remove("on");
+  $$(".err").forEach(e=>e.classList.remove("show"));
+  $("#payInvoice").textContent="MENYIAPKAN ID";
+  $("#payQR").src=IMG.c;
+  $("#buySubmit").disabled=true;
+  $("#buyModal").classList.add("on");clickSfx();
+  apiRequest("/api/orders/prepare",{method:"POST",body:JSON.stringify({rank:r.id,rankName:r.name,price:r.price})})
+    .then(result=>{if(currentOrder!==pendingOrder)return;pendingOrder.id=result.orderId;updatePayQR();validateBuy();})
+    .catch(error=>{if(currentOrder===pendingOrder){$("#payInvoice").textContent="API TIDAK TERSEDIA";toast("Gagal menyiapkan pesanan",error.message,"item/redstone.png");}});
+}
+function updatePayQR(){
+  if(!currentOrder||!currentOrder.id)return;
+  const user=$("#buyUsername").value.trim()||"USERNAME";
+  const data="BREZZSMP|"+currentOrder.rankName+"|"+user+"|"+currentOrder.price+"|"+currentOrder.id;
+  $("#payInvoice").textContent=currentOrder.id;
+  $("#payAmount").textContent=rp(currentOrder.price);
+  $("#payQR").src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=8&data="+encodeURIComponent(data);
+  $("#payQR").onerror=()=>{$("#payQR").src=IMG.c;};
+}
+function validateBuy(){
+  const user=$("#buyUsername").value.trim(),terms=$("#termsCheck").classList.contains("on");
+  const ok=NAME_RE.test(user)&&terms&&currentOrder&&Boolean(currentOrder.id);
+  $("#buySubmit").disabled=!ok;return ok;
+}
+$("#buyUsername").addEventListener("input",()=>{
+  $("#errBuyUser").classList.remove("show");
+  if(currentOrder)currentOrder.username=$("#buyUsername").value.trim();
+  updatePayQR();validateBuy();
+});
+$("#termsCheck").onclick=e=>{
+  e.preventDefault();
+  $("#termsCheck").classList.toggle("on");
+  $("#errBuyTerms").classList.remove("show");
+  validateBuy();clickSfx();
+};
+$("#termsLink").onclick=e=>{e.stopPropagation();$("#buyModal").classList.remove("on");location.hash="#terms";};
+$("#closeBuy").onclick=$("#cancelBuy").onclick=()=>{$("#buyModal").classList.remove("on");clickSfx();};
+$("#buyForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  if(!validateBuy()){
+    if(!NAME_RE.test($("#buyUsername").value.trim()))$("#errBuyUser").classList.add("show");
+    if(!$("#termsCheck").classList.contains("on"))$("#errBuyTerms").classList.add("show");
+    return;
+  }
+  $("#buySubmit").disabled=true;
+  await runLoader("MEMPROSES PESANAN RANK",2300);
+  const order=Object.assign({},currentOrder,{username:$("#buyUsername").value.trim()});
+  $("#buySubmit").disabled=true;
+  try{
+    const result=await apiRequest("/api/orders",{method:"POST",body:JSON.stringify({orderId:order.id,username:order.username,rank:order.rank,rankName:order.rankName,price:order.price,method:"QRIS"})});
+    order.id=result.orderId;
+  }catch(error){toast("Pesanan gagal dikirim",error.message,"item/redstone.png");$("#buySubmit").disabled=false;return;}
+  $("#buyModal").classList.remove("on");
+  $("#orderTicket").textContent=order.id;
+  $("#orderRank").textContent=order.rankName;
+  $("#orderRank").style.color=order.color;
+  $("#orderUser").textContent=order.username;
+  $("#orderAmount").textContent=rp(order.price);
+  $("#orderModal").classList.add("on");
+  applyTex($("#orderModal"));
+  toast("Pesanan dikirim","Ticket "+order.id,"item/gold_block.png");
+  playSound("success-sound");
+  $("#buySubmit").disabled=false;
+});
+$("#closeOrder").onclick=$("#doneOrder").onclick=()=>{$("#orderModal").classList.remove("on");clickSfx();};
+$("#copyOrder").onclick=()=>copyText($("#orderTicket").textContent,"Ticket pesanan");
+
+function copyText(t,label){
+  if(!t){toast("Tidak ada yang disalin","","item/paper.png");return;}
+  if(navigator.clipboard&&navigator.clipboard.writeText)
+    navigator.clipboard.writeText(t).then(()=>toast(label+" disalin",t,"item/name_tag.png"))
+      .catch(()=>toast("Gagal menyalin","Pilih manual","item/redstone.png"));
+  else toast("Clipboard diblokir","Tekan tahan untuk salin","item/paper.png");
+  clickSfx();
+}
+/* ================= partikel latar ================= */
+function buildMotes(){
+  const box=$("#motes"),base=(assetReady?ASSETS[assetIdx]:ASSETS[0])+"textures/particle/glow.png";
+  for(let i=0;i<28;i++){
+    const d=document.createElement("div");d.className="mote";
+    d.style.left=(Math.random()*100)+"%";d.style.bottom="-20px";
+    d.style.width=d.style.height=(6+Math.random()*9)+"px";
+    d.style.backgroundImage='url("'+base+'")';
+    d.style.animationDuration=(16+Math.random()*22)+"s";
+    d.style.animationDelay=(-Math.random()*30)+"s";
+    d.style.filter=Math.random()<.4?"hue-rotate(60deg) brightness(1.3)":"none";
+    box.appendChild(d);
+  }
+}
+
+/* ================= boot ================= */
+const BOOT_MSGS=["Memuat dunia...","Mengambil tekstur block...","Menyiapkan spawn...",
+  "Menghangatkan ekonomi...","Menghubungkan ke jaringan Brezz...","Hampir selesai..."];
+function setDirt(){
+  const url=(assetReady?ASSETS[assetIdx]:ASSETS[0])+"textures/block/dirt.png";
+  ["#bootDirt","#loadDirt"].forEach(s=>{
+    const el=$(s),t=new Image();t.referrerPolicy="no-referrer";
+    t.onload=()=>{el.style.backgroundImage='url("'+url+'")';el.style.backgroundSize="64px 64px";};
+    t.onerror=()=>{el.style.backgroundImage='url("'+IMG.bg+'")';el.style.backgroundSize="cover";};
+    t.src=url;
+  });
+}
+(async function boot(){
+  let p=0,mi=0;
+  const bar=$("#bootBar"),pct=$("#bootPct"),msg=$("#bootMsg");
+  const levelEl=$("#bootLevel");
+  const iv=setInterval(()=>{
+    p=Math.min(96,p+Math.random()*11+5);
+    bar.style.width=p+"%";pct.textContent=Math.round(p)+"%";
+    if(levelEl)levelEl.textContent="Lv "+Math.floor(p/10);
+    const ni=Math.min(BOOT_MSGS.length-1,Math.floor(p/100*BOOT_MSGS.length));
+    if(ni!==mi){mi=ni;msg.textContent=BOOT_MSGS[mi];}
+  },190);
+
+  await probeAssets();
+  setDirt();
+  buildLevels();buildTimeline();buildCats();buildShop();buildMotes();
+  applyTex(document);
+  bindNameField("#fReporter","#headReporter","#nameReporter");
+  bindNameField("#fSuspect","#headSuspect","#nameSuspect");
+  renderReports();syncReports();setInterval(syncReports,60000);setInterval(()=>{if(lastSyncAt){const remaining=Math.max(0,Math.ceil((nextSyncAt-Date.now())/1000));$("#syncUpdated").textContent="Last updated: "+lastSyncAt.toLocaleTimeString("id-ID")+" · Next update: "+remaining+"s";}},1000);updatePreview();validate();paintRateTag();vLayout();
+  initMusic();setSoundBtn();
+  route();
+  tickCountdown();setInterval(tickCountdown,1000);
+  setInterval(()=>{paintRateTag();validate();},5000);
+
+  clearInterval(iv);
+  bar.style.width="100%";pct.textContent="100%";msg.textContent="Siap bermain!";
+  if(levelEl)levelEl.textContent="Lv 10";
+  setTimeout(()=>{
+    $("#boot").classList.add("done");
+    toast("Selamat datang di BrezzSMP","Season 6 dibuka tanggal 25","item/nether_star.png");
+  },420);
+})();
+</script>
+
+<!-- Supplemental Minecraft-style feedback sounds; click sound remains handled by existing clickSfx(). -->
+<audio id="success-sound" preload="none" src="https://github.com/InventivetalentDev/minecraft-assets/raw/1.21/assets/minecraft/sounds/random/levelup.ogg"></audio>
+<audio id="error-sound" preload="none" src="https://github.com/InventivetalentDev/minecraft-assets/raw/1.21/assets/minecraft/sounds/ambient/cave/cave1.ogg"></audio>
+<script>
+function playSound(soundId){
+  const sound=document.getElementById(soundId);
+  if(!sound)return;
+  try{sound.currentTime=0;const p=sound.play();if(p&&p.catch)p.catch(()=>{});}catch(e){}
+}
+
+/* GIF toast helper: use showToast(message, "success"|"error") when needed. */
+function showToast(message,type="success"){
+  const toastEl=document.createElement("div");
+  toastEl.className="toast-message"+(type==="error"?" error":"");
+  const gif=document.createElement("img");gif.src="https://i.imgur.com/KM4v5bX.gif";gif.alt="Notifikasi";
+  const textEl=document.createElement("span");textEl.textContent=String(message);
+  toastEl.append(gif,textEl);document.body.appendChild(toastEl);
+  playSound(type==="success"?"success-sound":"error-sound");
+  setTimeout(()=>{toastEl.style.animation="slideIn .3s ease reverse";setTimeout(()=>toastEl.remove(),300);},3000);
+  return toastEl;
+}
+
+</script>
+
+</body>
+</html>
