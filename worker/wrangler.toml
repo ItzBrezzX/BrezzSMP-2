@@ -1,0 +1,10 @@
+name = "brezzsmp-bot"
+main = "src/index.js"
+compatibility_date = "2026-12-07"
+
+[vars]
+WEBSITE_ORIGIN = "https://itzbrezzx.github.io"
+
+[[kv_namespaces]]
+binding = "BREZZSMP_DATA"
+id = "1f36d88776144215b4356f5de5b523c8"
