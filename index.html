@@ -1056,12 +1056,12 @@ body.desk{min-width:1100px}
       <div class="panel">
         <div class="panel-h"><img data-tex="item/nether_star.png" alt=""><h3>RATING SERVER</h3></div>
         <div class="server-rating">
-          <div class="server-rating-score"><strong id="rateAvg">—</strong><span><b id="rateCount">0 rating</b><br>tersimpan di browser ini</span></div>
+          <div class="server-rating-score"><strong id="rateAvg">—</strong><span><b id="rateCount">0 rating</b><br>rating global BrezzSMP</span></div>
           <div class="server-rating-bar"><i id="rateBar"></i></div>
           <div class="server-rating-meta"><span>1 ★</span><span>5 ★</span></div>
           <div class="server-stars" id="starRow" aria-label="Beri rating 1 sampai 5"></div>
           <p class="server-rating-note" id="rateMine">Pilih bintang untuk memberi rating.</p>
-          <p class="server-rating-note" style="margin-top:8px">Rating ini disimpan secara lokal di perangkat/browser ini dan belum menjadi rating global.</p>
+          <p class="server-rating-note" id="rateGlobalStatus" style="margin-top:8px">Menghubungkan ke database rating global...</p>
         </div>
       </div>
     </div>
@@ -2317,30 +2317,42 @@ $("#copyServerAddress").addEventListener("click",()=>{
   if(!address){toast("Alamat belum diumumkan","IP server akan ditampilkan saat peluncuran","item/paper.png");clickSfx();return;}
   copyText(address,"Alamat server");
 });
-const SERVER_RATING_KEY="brezz.serverRating";
-function getServerRating(){
+const RATING_API="https://brezzsmp-rating.brezzteam5.workers.dev";
+const SERVER_VOTER_KEY="brezz.serverVoterId";
+let serverRatingState={sum:0,count:0,mine:null,loading:true};
+function getServerVoterId(){
+  let id=localStorage.getItem(SERVER_VOTER_KEY);
+  if(!id){id=(crypto.randomUUID?crypto.randomUUID():"v-"+Date.now().toString(36)+Math.random().toString(36).slice(2));localStorage.setItem(SERVER_VOTER_KEY,id);}
+  return id;
+}
+function ratingAverage(){return serverRatingState.count?serverRatingState.sum/serverRatingState.count:0;}
+async function loadGlobalRating(){
+  const status=$("#rateGlobalStatus");
   try{
-    const saved=JSON.parse(localStorage.getItem(SERVER_RATING_KEY)||"null");
-    if(saved&&Array.isArray(saved.ratings)){
-      const ratings=saved.ratings.filter(n=>Number.isInteger(n)&&n>=1&&n<=5);
-      const mine=Number.isInteger(saved.myRating)&&saved.myRating>=1&&saved.myRating<=5?saved.myRating:null;
-      return {ratings,mine};
-    }
-  }catch(e){}
-  return {ratings:[],mine:null};
+    const voterId=getServerVoterId();
+    const response=await fetch(RATING_API+"/rating?voterId="+encodeURIComponent(voterId),{cache:"no-store"});
+    if(!response.ok)throw new Error("HTTP "+response.status);
+    const data=await response.json();
+    serverRatingState={sum:Number(data.sum)||0,count:Number(data.count)||0,mine:Number.isInteger(data.mine)?data.mine:null,loading:false};
+    if(status)status.textContent="Terhubung · rating tersimpan secara global dan dapat dilihat semua pengunjung.";
+  }catch(error){
+    serverRatingState.loading=false;
+    if(status)status.textContent="Gagal memuat rating global. Periksa koneksi atau konfigurasi Worker.";
+  }
+  renderStars();
 }
 function renderStars(){
   const row=$("#starRow");if(!row)return;
-  const state=getServerRating();
-  const avg=state.ratings.length?state.ratings.reduce((a,b)=>a+b,0)/state.ratings.length:0;
-  $("#rateAvg").textContent=state.ratings.length?avg.toFixed(1)+" / 5":"—";
-  $("#rateCount").textContent=state.ratings.length+" rating";
+  const state=serverRatingState,avg=ratingAverage();
+  $("#rateAvg").textContent=state.count?avg.toFixed(1)+" / 5":"—";
+  $("#rateCount").textContent=state.count+" rating";
   $("#rateBar").style.width=(avg/5*100)+"%";
-  $("#rateMine").textContent=state.mine?"Rating kamu: "+state.mine+" dari 5 bintang. Terima kasih!":"Pilih bintang untuk memberi rating.";
+  $("#rateMine").textContent=state.mine?"Rating kamu: "+state.mine+" dari 5 bintang. Terima kasih!":(state.loading?"Memuat rating...":"Pilih bintang untuk memberi rating.");
   row.innerHTML="";
   for(let i=1;i<=5;i++){
     const btn=document.createElement("button");
     btn.type="button";btn.className="server-star"+(state.mine&&i<=state.mine?" selected":"");
+    btn.disabled=!!state.mine||state.loading;
     btn.setAttribute("aria-label","Beri rating "+i+" dari 5");
     btn.setAttribute("aria-pressed",String(state.mine===i));
     const img=document.createElement("img");img.src="https://assets.mcasset.cloud/1.20.1/assets/minecraft/textures/item/nether_star.png";
@@ -2351,24 +2363,32 @@ function renderStars(){
     row.appendChild(btn);
   }
 }
-function submitServerRating(value){
-  const state=getServerRating();
-  if(state.mine){
-    toast("Rating sudah diberikan","Browser ini hanya dapat memberi satu rating.","item/nether_star.png");
-    clickSfx();return;
+async function submitServerRating(value){
+  if(serverRatingState.mine){toast("Rating sudah diberikan","Browser ini sudah mengirim rating.","item/nether_star.png");clickSfx();return;}
+  if(!Number.isInteger(value)||value<1||value>5)return;
+  const row=$("#starRow");row.querySelectorAll("button").forEach(btn=>btn.disabled=true);
+  try{
+    const response=await fetch(RATING_API+"/rating",{
+      method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({voterId:getServerVoterId(),rating:value})
+    });
+    const data=await response.json();
+    if(!response.ok){if(response.status===409){serverRatingState.mine=value;await loadGlobalRating();toast("Rating sudah diberikan","Browser ini sudah memiliki rating.","item/nether_star.png");return;}throw new Error(data.error||"Gagal menyimpan");}
+    serverRatingState={sum:Number(data.sum)||0,count:Number(data.count)||0,mine:value,loading:false};
+    renderStars();
+    toast("Achievement unlocked!","Rating kamu tersimpan secara global.","item/nether_star.png");
+    playSound("success-sound");
+  }catch(error){
+    renderStars();
+    toast("Rating gagal dikirim","Coba lagi setelah koneksi tersedia.","item/redstone.png");
   }
-  state.ratings.push(value);state.mine=value;
-  try{localStorage.setItem(SERVER_RATING_KEY,JSON.stringify({ratings:state.ratings,myRating:value}));}
-  catch(e){toast("Rating tidak tersimpan","Penyimpanan browser tidak tersedia.","item/redstone.png");return;}
-  renderStars();
-  toast("Achievement unlocked!","Kamu memberi rating untuk BrezzSMP.","item/nether_star.png");
-  playSound("success-sound");
 }
 $(".srvrow.featured").addEventListener("click",()=>{location.hash="#server";});
 $(".srvrow.featured").addEventListener("keydown",e=>{
   if(e.key==="Enter"||e.key===" "){e.preventDefault();location.hash="#server";}
 });
 selectServerEdition("java");
+loadGlobalRating();
 
 /* ================= partikel latar ================= */
 function buildMotes(){
