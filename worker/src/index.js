@@ -499,7 +499,7 @@ async function handleReportInteraction(interaction, env) {
   return ephemeral("Interaksi tidak dikenali.");
 }
 
-async function handleInteraction(request, env) {
+async function handleInteraction(request, env, ctx) {
   const signature = request.headers.get("X-Signature-Ed25519");
   const timestamp = request.headers.get("X-Signature-Timestamp");
   const body = await request.text();
@@ -515,17 +515,77 @@ async function handleInteraction(request, env) {
     return Response.json({ type: 1 });
   }
 
-  if (interaction.type === 3 || interaction.type === 5) {
+  if (interaction.type !== 3 && interaction.type !== 5) {
+    return Response.json(ephemeral("Interaksi belum didukung."));
+  }
+
+  const roles = interaction.member?.roles || [];
+  if (!roles.includes(env.DISCORD_STAFF_ROLE_ID)) {
+    return Response.json(ephemeral("Kamu tidak memiliki izin staff untuk mengelola laporan."));
+  }
+
+  const customId = interaction.data?.custom_id || "";
+
+  // Tombol keputusan harus langsung menampilkan modal.
+  if (interaction.type === 3 && customId.startsWith("report:decision:")) {
     try {
-      const response = await handleReportInteraction(interaction, env);
-      return Response.json(response);
+      return Response.json(await handleReportInteraction(interaction, env));
     } catch (error) {
-      console.error(error);
-      return Response.json(ephemeral("Terjadi kesalahan saat memproses interaksi."));
+      console.error("Decision modal error:", error);
+      return Response.json(ephemeral("Gagal membuka formulir keputusan."));
     }
   }
 
-  return Response.json(ephemeral("Interaksi belum didukung."));
+  if (
+    (interaction.type === 3 && !customId.startsWith("report:")) ||
+    (interaction.type === 5 && !customId.startsWith("reportmodal:"))
+  ) {
+    return Response.json(ephemeral("Interaksi tidak dikenali."));
+  }
+
+  // Akui interaksi sekarang, proses Discord/KV di background.
+  const task = (async () => {
+    try {
+      const result = await handleReportInteraction(interaction, env);
+
+      // Modal submit memakai deferred ephemeral reply.
+      if (interaction.type === 5) {
+        const content = result?.data?.content || "Keputusan staff berhasil diproses.";
+        await fetch(
+          `https://discord.com/api/v10/webhooks/${interaction.application_id}/${interaction.token}`,
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ content, flags: 64 })
+          }
+        );
+      }
+    } catch (error) {
+      console.error("Background interaction error:", error);
+
+      if (interaction.type === 5) {
+        await fetch(
+          `https://discord.com/api/v10/webhooks/${interaction.application_id}/${interaction.token}`,
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              content: "Terjadi kesalahan saat memproses keputusan. Silakan coba lagi.",
+              flags: 64
+            })
+          }
+        ).catch(e => console.error("Interaction follow-up failed:", e));
+      }
+    }
+  })();
+
+  ctx.waitUntil(task);
+
+  if (interaction.type === 3) {
+    return Response.json({ type: 6 });
+  }
+
+  return Response.json({ type: 5, data: { flags: 64 } });
 }
 
 async function apiRequest(request, env) {
@@ -632,7 +692,7 @@ async function cleanup(env) {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
 
     if (url.pathname === "/discord/interactions" && request.method === "POST") {
