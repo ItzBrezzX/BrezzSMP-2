@@ -637,10 +637,8 @@ body.warning-open{overflow:hidden!important}
 .kitcard:hover{transform:translateY(-5px)}
 .kitcard .ktop{padding:16px;border-bottom:3px solid #000;display:flex;gap:13px;align-items:center}
 .kitcard .kshulker{
-  width:48px;height:48px;border:2px solid #000;flex-shrink:0;
-  background-image:url('https://assets.mcasset.cloud/1.20.1/assets/minecraft/textures/item/shulker_box.png');
-  background-size:cover;background-position:center;background-repeat:no-repeat;
-  background-blend-mode:multiply;image-rendering:pixelated;
+  display:block;width:48px;height:48px;border:2px solid #000;flex-shrink:0;
+  object-fit:cover;background-size:cover;image-rendering:pixelated;
   box-shadow:inset 2px 2px 0 rgba(255,255,255,.2), inset -2px -2px 0 rgba(0,0,0,.4)
 }
 .kitcard .kname{font:13px/1 var(--pixel);text-shadow:3px 3px 0 rgba(0,0,0,.65)}
@@ -2015,14 +2013,14 @@ const MONEY_PACKS = [
 
 // Kategori Kits (Sesuai tabel rekomendasi Anda)
 const KITS = [
-  { id: "k_starter", name: "Starter Kit", color: "#AAAAAA", hex: "#9D9D97", price: 5000, items: "<b>Iron Armor</b>, Iron Sword, Iron Tools, 32 Beef, 16 Golden Apple" },
-  { id: "k_warrior", name: "Warrior Kit", color: "#55FF55", hex: "#7EBC1F", price: 15000, items: "<b>Diamond Sword</b>, Diamond Armor, 32 Golden Apple, 16 Ender Pearl" },
-  { id: "k_knight", name: "Knight Kit", color: "#55FFFF", hex: "#3493B5", price: 25000, items: "<b>Diamond Armor & Sword</b>, Diamond Pickaxe, Shield, 32 Gapple, 16 Ender Pearl" },
-  { id: "k_assassin", name: "Assassin Kit", color: "#AA55FF", hex: "#A34EB9", price: 35000, items: "<b>Diamond Sword & Bow</b>, 64 Arrows, Diamond Boots/Leggings, 16 Ender Pearl, 8 Gapple" },
-  { id: "k_berserker", name: "Berserker Kit", color: "#FF5555", hex: "#8E2124", price: 50000, items: "<b>Netherite Sword</b>, Diamond Armor, Netherite Pickaxe, 32 Gapple, 16 Ender Pearl, 2 Totem" },
-  { id: "k_phantom", name: "Phantom Kit", color: "#555555", hex: "#15151A", price: 75000, items: "<b>Full Netherite</b> (Sword, Armor, Pick), Bow, 64 Arrows, 32 Gapple, 2 Totem" },
-  { id: "k_emperor", name: "Emperor Kit", color: "#FFAA00", hex: "#FAC12C", price: 100000, items: "<b>Full Netherite + Elytra</b>, 32 Gapple, 32 Ender Pearl, 4 Totem of Undying" },
-  { id: "k_immortal", name: "Immortal Kit", color: "#FF55FF", hex: "#D1658C", price: 150000, items: "<b>Full Netherite Tools + Elytra</b>, 64 Golden Apple, 32 Ender Pearl, 8 Totem of Undying" }
+  { id: "k_starter", name: "Starter Kit", color: "#AAAAAA", shulker: "item/shulker_box.png", price: 5000, items: "<b>Iron Armor</b>, Iron Sword, Iron Tools, 32 Beef, 16 Golden Apple" },
+  { id: "k_warrior", name: "Warrior Kit", color: "#55FF55", shulker: "item/lime_shulker_box.png", price: 15000, items: "<b>Diamond Sword</b>, Diamond Armor, 32 Golden Apple, 16 Ender Pearl" },
+  { id: "k_knight", name: "Knight Kit", color: "#55FFFF", shulker: "item/cyan_shulker_box.png", price: 25000, items: "<b>Diamond Armor & Sword</b>, Diamond Pickaxe, Shield, 32 Gapple, 16 Ender Pearl" },
+  { id: "k_assassin", name: "Assassin Kit", color: "#AA55FF", shulker: "item/purple_shulker_box.png", price: 35000, items: "<b>Diamond Sword & Bow</b>, 64 Arrows, Diamond Boots/Leggings, 16 Ender Pearl, 8 Gapple" },
+  { id: "k_berserker", name: "Berserker Kit", color: "#FF5555", shulker: "item/red_shulker_box.png", price: 50000, items: "<b>Netherite Sword</b>, Diamond Armor, Netherite Pickaxe, 32 Gapple, 16 Ender Pearl, 2 Totem" },
+  { id: "k_phantom", name: "Phantom Kit", color: "#AAAAAA", shulker: "item/black_shulker_box.png", price: 75000, items: "<b>Full Netherite</b> (Sword, Armor, Pick), Bow, 64 Arrows, 32 Gapple, 2 Totem" },
+  { id: "k_emperor", name: "Emperor Kit", color: "#FFAA00", shulker: "item/yellow_shulker_box.png", price: 100000, items: "<b>Full Netherite + Elytra</b>, 32 Gapple, 32 Ender Pearl, 4 Totem of Undying" },
+  { id: "k_immortal", name: "Immortal Kit", color: "#FF55FF", shulker: "item/pink_shulker_box.png", price: 150000, items: "<b>Full Netherite Tools + Elytra</b>, 64 Golden Apple, 32 Ender Pearl, 8 Totem of Undying" }
 ];
 
 function buildShop(){
@@ -2059,16 +2057,16 @@ function buildShop(){
     mBox.appendChild(c);
   });
 
-  // 3. Build Kits
-  const kBox=$("#kitGrid");kBox.innerHTML="";
-  KITS.forEach(k=>{
-    const c=document.createElement("div");c.className="kitcard";
-    c.innerHTML='<div class="ktop">'+
-      '<div class="kshulker" style="background-color:'+k.hex+'"></div>'+
-      '<div><div class="kname" style="color:'+k.color+'">'+k.name+'</div>'+
-      '<div class="kprice">'+rp(k.price)+'</div></div></div>'+
-      '<div class="kbody"><div class="kitems">'+k.items+'</div>'+
-      '<button class="btn wide dark" data-buy="'+k.id+'" data-type="kit" data-name="'+k.name+'" data-price="'+k.price+'">'+
+  // 3. Build Kits (Shulker Box asli Minecraft)
+  const kBox = $("#kitGrid"); kBox.innerHTML = "";
+  KITS.forEach(k => {
+    const c = document.createElement("div"); c.className = "kitcard";
+    c.innerHTML = '<div class="ktop">' +
+      '<img class="kshulker" data-tex="' + k.shulker + '" alt="' + k.name + '">' +
+      '<div><div class="kname" style="color:' + k.color + '">' + k.name + '</div>' +
+      '<div class="kprice">' + rp(k.price) + '</div></div></div>' +
+      '<div class="kbody"><div class="kitems">' + k.items + '</div>' +
+      '<button class="btn wide dark" data-buy="' + k.id + '" data-type="kit" data-name="' + k.name + '" data-price="' + k.price + '">' +
       '<img data-tex="item/chest.png" alt="">BELI KIT</button></div>';
     kBox.appendChild(c);
   });
