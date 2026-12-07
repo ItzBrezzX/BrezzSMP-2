@@ -4,6 +4,7 @@ compatibility_date = "2025-01-01"
 
 [vars]
 WEBSITE_ORIGIN = "https://itzbrezzx.github.io"
+DISCORD_REPORT_CHANNEL_ID = "1560962226133925888"
 
 [[kv_namespaces]]
 binding = "BREZZSMP_DATA"
