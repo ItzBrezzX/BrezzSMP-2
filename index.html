@@ -490,10 +490,12 @@ body:has(#page-report.on){
 .report-banner{background-image:url("https://i.imgur.com/Hq3TqYn.gif")}
 .shop-banner{background-image:url("https://i.imgur.com/uQAeTzt.jpeg")}
 .rankcard .rprice{display:flex;align-items:center;gap:8px}
-.rankcard .rprice::before{
-  content:"";display:inline-block;width:19px;height:19px;flex:0 0 19px;
-  background:url("https://i.imgur.com/QSUAtzQ.gif") center/contain no-repeat;
+.rankcard .rprice::before,
+.kitcard .kprice::before{
+  content:"";display:inline-block;width:18px;height:18px;flex:0 0 18px;
+  background:url("https://assets.mcasset.cloud/1.20.1/assets/minecraft/textures/item/gold_nugget.png") center/contain no-repeat;
   image-rendering:pixelated;
+  filter:drop-shadow(1px 1px 0 rgba(0,0,0,.6));
 }
 .mobile-menu-toggle{display:none;align-items:center;justify-content:center;gap:7px;
   min-height:42px;padding:9px 12px;background:#182216;color:var(--txt);
@@ -2075,7 +2077,7 @@ KITS.forEach(k => {
     '<div class="kprice">' + rp(k.price) + '</div></div></div>' +
     '<div class="kbody"><div class="kitems">' + k.items + '</div>' +
     '<button class="btn wide dark" data-buy="' + k.id + '" data-type="kit" data-name="' + k.name + '" data-price="' + k.price + '">' +
-    '<img data-tex="item/chest.png" alt="">BELI KIT</button></div>';
+    '<img data-tex="item/nether_star.png" alt="">BELI KIT</button></div>';
   kBox.appendChild(c);
 });
 
