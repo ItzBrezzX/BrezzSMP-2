@@ -696,7 +696,7 @@ export default {
     const url = new URL(request.url);
 
     if (url.pathname === "/discord/interactions" && request.method === "POST") {
-      return handleInteraction(request, env);
+      return handleInteraction(request, env, ctx);
     }
 
     return apiRequest(request, env);
