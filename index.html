@@ -658,6 +658,41 @@ body.warning-open{overflow:hidden!important}
 .kitcard .kitems{font:11px/1.6 var(--body);color:var(--dim);margin-bottom:15px}
 .kitcard .kitems b{color:#fff;font-weight:600}
 
+
+/* ===== SERVER DETAIL + LOCAL RATING ===== */
+.srvrow.featured{cursor:pointer}
+.srvrow.featured:focus-visible{outline:3px solid var(--grass-l);outline-offset:3px}
+.server-detail-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(260px,.8fr);gap:15px}
+.server-detail-hero{display:flex;align-items:center;gap:15px;padding:18px;background:linear-gradient(135deg,rgba(93,187,62,.16),rgba(12,17,12,.95));border-bottom:3px solid #000}
+.server-detail-hero img{width:72px;height:72px;border:3px solid #000;box-shadow:0 0 0 2px #34432f;flex-shrink:0}
+.server-detail-hero b{display:block;font:clamp(12px,2vw,16px)/1.5 var(--pixel);color:#fff;text-shadow:3px 3px 0 #234018}
+.server-detail-hero span{display:block;color:var(--dim);font-size:12px;margin-top:7px}
+.server-editions{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:13px}
+.server-edition{display:inline-flex;align-items:center;gap:8px;padding:10px 13px;border:3px solid #000;background:#131a12;color:var(--dim);font:9px/1.3 var(--pixel);cursor:pointer}
+.server-edition img{width:19px;height:19px}
+.server-edition.active{background:linear-gradient(180deg,#34552a,#1b2c18);color:#fff;box-shadow:inset 2px 2px 0 rgba(127,217,87,.2),0 0 0 1px var(--grass-l)}
+.server-address{display:flex;align-items:center;gap:10px;padding:13px;background:#080c08;border:3px solid #000;min-width:0}
+.server-address code{flex:1;min-width:0;color:var(--gold-l);font:13px/1.5 ui-monospace,monospace;overflow-wrap:anywhere}
+.server-address small{display:block;color:var(--dim2);font:11px/1.5 var(--body);margin-top:3px}
+.server-specs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:13px}
+.server-spec{padding:11px;background:#111811;border:2px solid #000;color:var(--dim);font-size:12px}
+.server-spec b{display:block;color:#fff;font:9px/1.5 var(--pixel);margin-top:6px;overflow-wrap:anywhere}
+.server-rating{padding:17px}
+.server-rating-score{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.server-rating-score strong{font:22px/1 var(--pixel);color:var(--gold-l)}
+.server-rating-score span{font-size:12px;color:var(--dim)}
+.server-stars{display:flex;gap:5px;flex-wrap:wrap;margin:14px 0}
+.server-star{width:40px;height:40px;display:grid;place-items:center;background:#171e16;border:2px solid #000;cursor:pointer;transition:transform .12s,filter .12s}
+.server-star img{width:27px;height:27px;opacity:.38;filter:grayscale(1)}
+.server-star.selected img,.server-star.active img{opacity:1;filter:none;transform:scale(1.06)}
+.server-star:hover{transform:translateY(-2px);filter:brightness(1.2)}
+.server-rating-note{font-size:11px;color:var(--dim2);line-height:1.6}
+.server-rating-bar{height:9px;background:#050806;border:2px solid #000;margin:12px 0 8px;overflow:hidden}
+.server-rating-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#B37A12,#FFD24A)}
+.server-rating-meta{display:flex;justify-content:space-between;gap:10px;font-size:11px;color:var(--dim2)}
+@media(max-width:760px){.server-detail-grid{grid-template-columns:1fr}.server-detail-hero{padding:14px}.server-detail-hero img{width:58px;height:58px}}
+@media(max-width:420px){.server-specs{grid-template-columns:1fr}.server-address{align-items:flex-start;flex-wrap:wrap}.server-address .btn{width:100%}}
+
 </style>
 <style>.sync-line{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:10px;color:var(--dim2);margin-bottom:12px}.sync-line b{font:9px/1 var(--pixel);color:var(--gold-l)}.sync-dot{width:8px;height:8px;border-radius:50%;background:#55dd77;box-shadow:0 0 9px #55dd77}.sync-dot.offline{background:#ff5555;box-shadow:0 0 9px #ff5555}.report-marker{color:var(--gold-l);font-size:13px}.ticket-lookup{margin-top:15px;padding-top:14px;border-top:1px solid var(--line)}.ticket-lookup label{display:block;font:9px/1.5 var(--pixel);color:var(--gold-l);margin-bottom:8px}.ticket-lookup>div{display:flex;gap:8px}.ticket-lookup .tf{min-width:0;flex:1}.ticket-lookup p{font-size:12px;color:var(--dim2);min-height:16px;margin:8px 0 0}.lookup-stages{margin-top:12px}.ticket-decision{font-size:12px;line-height:1.6;color:var(--gold-l);max-width:520px;margin:0 auto 15px}.stage-icon{width:22px;height:22px;object-fit:contain;flex-shrink:0}.stage-fallback{font-size:10px;color:var(--dim2);min-width:70px}</style>
 
@@ -826,7 +861,7 @@ body.desk{min-width:1100px}
     <div class="srvlist">
       <div class="lh"><img data-tex="item/compass.png" alt=""><b>MULTIPLAYER — JARINGAN BREZZ</b></div>
 
-      <div class="srvrow featured">
+      <div class="srvrow featured" role="link" tabindex="0" aria-label="Buka detail server BrezzSMP">
         <img class="icon" src="https://i.imgur.com/TWlO27Y.png" alt="Ikon server BrezzSMP" referrerpolicy="no-referrer">
         <div class="info">
           <div class="nm">
@@ -976,6 +1011,64 @@ body.desk{min-width:1100px}
         <img data-tex="item/experience_bottle.png" alt="" style="width:38px;height:38px;margin:0 auto 13px">
         <div style="font:16px/1 var(--pixel);color:var(--aqua);text-shadow:3px 3px 0 #143A3A">LEVEL</div>
         <p style="font-size:12.5px;color:var(--dim);margin-top:11px">Sepuluh rank yang didapat dari playtime, quest, dan kontribusi.</p></div></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ================= SERVER DETAIL ================= -->
+<section class="page" id="page-server">
+  <div class="wrap">
+    <div class="sechead">
+      <img data-tex="item/nether_star.png" alt="">
+      <h2>DETAIL SERVER</h2>
+      <p>Informasi jaringan BrezzSMP Season 6 dan penilaian komunitas.</p>
+    </div>
+
+    <div class="server-detail-grid">
+      <div class="panel glow">
+        <div class="server-detail-hero">
+          <img src="https://i.imgur.com/TWlO27Y.png" alt="Ikon BrezzSMP">
+          <div><b>BREZZSMP · SEASON 6</b><span>Survival Economy SMP · Java + Bedrock</span><span class="tag y" style="margin-top:9px"><img data-tex="block/redstone_lamp.png" alt=""> DEVELOPMENT</span></div>
+        </div>
+        <div class="panel-b">
+          <div class="server-editions" role="tablist" aria-label="Pilih edisi Minecraft">
+            <button class="server-edition active" type="button" data-server-edition="java" role="tab" aria-selected="true"><img data-tex="block/grass_block_side.png" alt=""> JAVA</button>
+            <button class="server-edition" type="button" data-server-edition="bedrock" role="tab" aria-selected="false"><img data-tex="block/bedrock.png" alt=""> BEDROCK</button>
+          </div>
+          <div class="server-address">
+            <div style="flex:1;min-width:0">
+              <code id="serverAddress">Alamat diumumkan saat peluncuran</code>
+              <small id="serverAddressHint">Alamat Java belum diumumkan · port 25565</small>
+            </div>
+            <button class="btn sm green" type="button" id="copyServerAddress"><img data-tex="item/name_tag.png" alt=""> SALIN</button>
+          </div>
+          <div class="server-specs">
+            <div class="server-spec">EDISI<b id="serverEditionName">JAVA EDITION</b></div>
+            <div class="server-spec">PORT<b id="serverPort">25565</b></div>
+            <div class="server-spec">VERSI<b>1.21.x</b></div>
+            <div class="server-spec">STATUS<b>DALAM PENGEMBANGAN</b></div>
+          </div>
+          <p style="font-size:12px;color:var(--dim2);margin-top:13px">Alamat IP akan ditampilkan setelah diumumkan resmi. Port di atas adalah port standar edisi, bukan alamat server aktif.</p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-h"><img data-tex="item/nether_star.png" alt=""><h3>RATING SERVER</h3></div>
+        <div class="server-rating">
+          <div class="server-rating-score"><strong id="rateAvg">—</strong><span><b id="rateCount">0 rating</b><br>tersimpan di browser ini</span></div>
+          <div class="server-rating-bar"><i id="rateBar"></i></div>
+          <div class="server-rating-meta"><span>1 ★</span><span>5 ★</span></div>
+          <div class="server-stars" id="starRow" aria-label="Beri rating 1 sampai 5"></div>
+          <p class="server-rating-note" id="rateMine">Pilih bintang untuk memberi rating.</p>
+          <p class="server-rating-note" style="margin-top:8px">Rating ini disimpan secara lokal di perangkat/browser ini dan belum menjadi rating global.</p>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:16px;display:flex;gap:9px;flex-wrap:wrap">
+      <a class="btn dark" href="#home"><img data-tex="item/arrow_back.png" alt=""> KEMBALI</a>
+      <a class="btn green" href="#join"><img data-tex="item/ender_pearl.png" alt=""> CARA GABUNG</a>
     </div>
   </div>
 </section>
@@ -1619,7 +1712,7 @@ window.addEventListener("pointerdown",firstGesture,{once:true});
 window.addEventListener("keydown",firstGesture,{once:true});
 
 /* routing */
-const PAGES=["home","about","report","join","shop","terms"];
+const PAGES=["home","server","about","report","join","shop","terms"];
 
 const mobileMenuToggle=$("#mobileMenuToggle"),topLinks=$("#topLinks");
 if(mobileMenuToggle&&topLinks){
@@ -1642,11 +1735,11 @@ if(mobileMenuToggle&&topLinks){
 
 function updatePageBackground(){
   const body=document.body;
-  body.classList.remove("home","report","join","shop","about","terms");
+  body.classList.remove("home","server","report","join","shop","about","terms");
   const activePage=document.querySelector(".page.on");
   if(activePage){
     const pageId=activePage.id.replace(/^page-/,"");
-    if(["home","report","join","shop","about","terms"].includes(pageId))body.classList.add(pageId);
+    if(["home","server","report","join","shop","about","terms"].includes(pageId))body.classList.add(pageId);
   }
 }
 function route(){
@@ -2199,6 +2292,84 @@ function copyText(t,label){
   else toast("Clipboard diblokir","Tekan tahan untuk salin","item/paper.png");
   clickSfx();
 }
+
+/* ================= server detail + rating ================= */
+const SERVER_ADDRESS={java:"",bedrock:""};
+let serverEdition="java";
+function selectServerEdition(edition){
+  serverEdition=edition==="bedrock"?"bedrock":"java";
+  const isBedrock=serverEdition==="bedrock";
+  $("#serverEditionName").textContent=isBedrock?"BEDROCK EDITION":"JAVA EDITION";
+  $("#serverPort").textContent=isBedrock?"19132":"25565";
+  $("#serverAddress").textContent=SERVER_ADDRESS[serverEdition]||"Alamat diumumkan saat peluncuran";
+  $("#serverAddressHint").textContent=isBedrock?"Alamat Bedrock belum diumumkan · port 19132":"Alamat Java belum diumumkan · port 25565";
+  $$(".server-edition").forEach(btn=>{
+    const active=btn.dataset.serverEdition===serverEdition;
+    btn.classList.toggle("active",active);
+    btn.setAttribute("aria-selected",String(active));
+  });
+}
+$$(".server-edition").forEach(btn=>btn.addEventListener("click",()=>{
+  selectServerEdition(btn.dataset.serverEdition);clickSfx();
+}));
+$("#copyServerAddress").addEventListener("click",()=>{
+  const address=SERVER_ADDRESS[serverEdition];
+  if(!address){toast("Alamat belum diumumkan","IP server akan ditampilkan saat peluncuran","item/paper.png");clickSfx();return;}
+  copyText(address,"Alamat server");
+});
+const SERVER_RATING_KEY="brezz.serverRating";
+function getServerRating(){
+  try{
+    const saved=JSON.parse(localStorage.getItem(SERVER_RATING_KEY)||"null");
+    if(saved&&Array.isArray(saved.ratings)){
+      const ratings=saved.ratings.filter(n=>Number.isInteger(n)&&n>=1&&n<=5);
+      const mine=Number.isInteger(saved.myRating)&&saved.myRating>=1&&saved.myRating<=5?saved.myRating:null;
+      return {ratings,mine};
+    }
+  }catch(e){}
+  return {ratings:[],mine:null};
+}
+function renderStars(){
+  const row=$("#starRow");if(!row)return;
+  const state=getServerRating();
+  const avg=state.ratings.length?state.ratings.reduce((a,b)=>a+b,0)/state.ratings.length:0;
+  $("#rateAvg").textContent=state.ratings.length?avg.toFixed(1)+" / 5":"—";
+  $("#rateCount").textContent=state.ratings.length+" rating";
+  $("#rateBar").style.width=(avg/5*100)+"%";
+  $("#rateMine").textContent=state.mine?"Rating kamu: "+state.mine+" dari 5 bintang. Terima kasih!":"Pilih bintang untuk memberi rating.";
+  row.innerHTML="";
+  for(let i=1;i<=5;i++){
+    const btn=document.createElement("button");
+    btn.type="button";btn.className="server-star"+(state.mine&&i<=state.mine?" selected":"");
+    btn.setAttribute("aria-label","Beri rating "+i+" dari 5");
+    btn.setAttribute("aria-pressed",String(state.mine===i));
+    const img=document.createElement("img");img.src="https://assets.mcasset.cloud/1.20.1/assets/minecraft/textures/item/nether_star.png";
+    img.alt="";btn.appendChild(img);
+    btn.addEventListener("mouseenter",()=>{$$("#starRow .server-star").forEach((star,index)=>star.classList.toggle("active",index<i));});
+    btn.addEventListener("mouseleave",()=>{$$("#starRow .server-star").forEach(star=>star.classList.remove("active"));});
+    btn.addEventListener("click",()=>submitServerRating(i));
+    row.appendChild(btn);
+  }
+}
+function submitServerRating(value){
+  const state=getServerRating();
+  if(state.mine){
+    toast("Rating sudah diberikan","Browser ini hanya dapat memberi satu rating.","item/nether_star.png");
+    clickSfx();return;
+  }
+  state.ratings.push(value);state.mine=value;
+  try{localStorage.setItem(SERVER_RATING_KEY,JSON.stringify({ratings:state.ratings,myRating:value}));}
+  catch(e){toast("Rating tidak tersimpan","Penyimpanan browser tidak tersedia.","item/redstone.png");return;}
+  renderStars();
+  toast("Achievement unlocked!","Kamu memberi rating untuk BrezzSMP.","item/nether_star.png");
+  playSound("success-sound");
+}
+$(".srvrow.featured").addEventListener("click",()=>{location.hash="#server";});
+$(".srvrow.featured").addEventListener("keydown",e=>{
+  if(e.key==="Enter"||e.key===" "){e.preventDefault();location.hash="#server";}
+});
+selectServerEdition("java");
+
 /* ================= partikel latar ================= */
 function buildMotes(){
   const box=$("#motes"),base=(assetReady?ASSETS[assetIdx]:ASSETS[0])+"textures/particle/glow.png";
@@ -2242,6 +2413,7 @@ function setDirt(){
   setDirt();
   buildLevels();buildTimeline();buildCats();buildShop();buildMotes();
   applyTex(document);
+  renderStars();
   bindNameField("#fReporter","#headReporter","#nameReporter");
   bindNameField("#fSuspect","#headSuspect","#nameSuspect");
   renderReports();syncReports();setInterval(syncReports,60000);setInterval(()=>{if(lastSyncAt){const remaining=Math.max(0,Math.ceil((nextSyncAt-Date.now())/1000));$("#syncUpdated").textContent="Last updated: "+lastSyncAt.toLocaleTimeString("id-ID")+" · Next update: "+remaining+"s";}},1000);updatePreview();validate();paintRateTag();vLayout();
