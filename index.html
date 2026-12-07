@@ -641,7 +641,6 @@ body.warning-open{overflow:hidden!important}
   width:48px;height:48px;border:2px solid #000;flex-shrink:0;
   background-size:cover;image-rendering:pixelated;
   box-shadow:inset 2px 2px 0 rgba(255,255,255,.2), inset -2px -2px 0 rgba(0,0,0,.4);
-  background-image:url("https://assets.mcasset.cloud/1.20.1/assets/minecraft/textures/item/shulker_box.png");
 }
 .kitcard .kshulker[data-color]{
   background-image:var(--shulker-url);
@@ -2018,7 +2017,7 @@ const MONEY_PACKS = [
 ];
 
 // Kategori Kits (Sesuai tabel rekomendasi Anda)
-const SHULKER_BASE = "https://assets.mcasset.cloud/1.20.1/assets/minecraft/textures/item/";
+const SHULKER_CDN = "https://assets.mcasset.cloud/1.20.1/assets/minecraft/textures/item/";
 
 const KITS = [
   { id:"k_starter", name:"Starter Kit", color:"#AAAAAA", shulker:"shulker_box.png", price:5000, items:"<b>Iron Armor</b>, Iron Sword, Iron Tools, 32 Beef, 16 Golden Apple" },
@@ -2065,13 +2064,14 @@ function buildShop(){
     mBox.appendChild(c);
   });
 
-  // 3. Build Kits — direct mcasset.cloud texture URLs
+  // 3. Build Kits — direct CDN URL with fallback
 const kBox = $("#kitGrid"); kBox.innerHTML = "";
 KITS.forEach(k => {
-  const shulkerUrl = SHULKER_BASE + k.shulker;
+  const shulkerUrl = SHULKER_CDN + k.shulker;
+  const defaultShulker = SHULKER_CDN + "shulker_box.png";
   const c = document.createElement("div"); c.className = "kitcard";
   c.innerHTML = '<div class="ktop">' +
-    '<img class="kshulker" src="' + shulkerUrl + '" alt="' + k.name + '" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src=\'' + SHULKER_BASE + 'shulker_box.png\'">' +
+    '<img class="kshulker" src="' + shulkerUrl + '" alt="' + k.name + '" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src=\'' + defaultShulker + '\'">' +
     '<div><div class="kname" style="color:' + k.color + '">' + k.name + '</div>' +
     '<div class="kprice">' + rp(k.price) + '</div></div></div>' +
     '<div class="kbody"><div class="kitems">' + k.items + '</div>' +
