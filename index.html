@@ -693,6 +693,17 @@ body.warning-open{overflow:hidden!important}
 @media(max-width:760px){.server-detail-grid{grid-template-columns:1fr}.server-detail-hero{padding:14px}.server-detail-hero img{width:58px;height:58px}}
 @media(max-width:420px){.server-specs{grid-template-columns:1fr}.server-address{align-items:flex-start;flex-wrap:wrap}.server-address .btn{width:100%}}
 
+
+/* ===== GLOBAL RATING COOLDOWN POPUP ===== */
+.cooldown-popup{position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.85);backdrop-filter:blur(8px);padding:18px}
+.cooldown-popup.active{display:flex;animation:pagein .3s ease}
+.cooldown-box{width:min(90vw,420px);background:linear-gradient(180deg,#1e2b1c,#0f170e);border:4px solid #000;box-shadow:inset 3px 3px 0 rgba(255,255,255,.1),inset -3px -3px 0 rgba(0,0,0,.8),0 20px 60px rgba(0,0,0,.9);padding:30px 25px;text-align:center}
+.cooldown-box img{width:64px;height:64px;margin:0 auto 15px;border:3px solid #000;box-shadow:0 0 0 3px #2a3a26}
+.cooldown-box h3{font:16px/1.4 var(--pixel);color:var(--gold-l);text-shadow:3px 3px 0 #4A3208;margin-bottom:12px}
+.cooldown-box p{font:12px/1.7 var(--body);color:var(--dim);margin-bottom:20px}
+.cooldown-box .timer{font:14px/1.5 var(--pixel);color:var(--grass-l);text-shadow:2px 2px 0 #1E3A14;margin-bottom:18px}
+.cooldown-box .btn{width:100%}
+
 </style>
 <style>.sync-line{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:10px;color:var(--dim2);margin-bottom:12px}.sync-line b{font:9px/1 var(--pixel);color:var(--gold-l)}.sync-dot{width:8px;height:8px;border-radius:50%;background:#55dd77;box-shadow:0 0 9px #55dd77}.sync-dot.offline{background:#ff5555;box-shadow:0 0 9px #ff5555}.report-marker{color:var(--gold-l);font-size:13px}.ticket-lookup{margin-top:15px;padding-top:14px;border-top:1px solid var(--line)}.ticket-lookup label{display:block;font:9px/1.5 var(--pixel);color:var(--gold-l);margin-bottom:8px}.ticket-lookup>div{display:flex;gap:8px}.ticket-lookup .tf{min-width:0;flex:1}.ticket-lookup p{font-size:12px;color:var(--dim2);min-height:16px;margin:8px 0 0}.lookup-stages{margin-top:12px}.ticket-decision{font-size:12px;line-height:1.6;color:var(--gold-l);max-width:520px;margin:0 auto 15px}.stage-icon{width:22px;height:22px;object-fit:contain;flex-shrink:0}.stage-fallback{font-size:10px;color:var(--dim2);min-width:70px}</style>
 
@@ -2007,7 +2018,11 @@ function showTicketStatus(report){
 async function apiRequest(path,options={}){
   const base=(window.BREZZ_API_BASE||"").replace(/\/$/,"");
   if(!base||base.includes("YOUR-BREZZSMP-BOT-HOST"))throw new Error("API website belum dikonfigurasi.");
-  const response=await fetch(base+path,{...options,headers:{"Content-Type":"application/json",...(options.headers||{})},cache:"no-store"});
+  const isReportSubmit=path==="/api/reports"&&(options.method||"GET").toUpperCase()==="POST";
+  const target=isReportSubmit?RATING_API+"/reports":base+path;
+  const headers={"Content-Type":"application/json",...(options.headers||{})};
+  if(isReportSubmit)headers["X-Brezz-Voter-ID"]=getServerVoterId();
+  const response=await fetch(target,{...options,headers,cache:"no-store"});
   const data=await response.json().catch(()=>({ok:false,error:"Respons server tidak valid."}));
   if(!response.ok||data.ok===false)throw new Error(data.error||"Permintaan gagal.");
   return data;
@@ -2319,22 +2334,58 @@ $("#copyServerAddress").addEventListener("click",()=>{
 });
 const RATING_API="https://brezzsmp-rating.brezzteam5.workers.dev";
 const SERVER_VOTER_KEY="brezz.serverVoterId";
-let serverRatingState={sum:0,count:0,mine:null,loading:true};
+const RATE_COOLDOWN_MS=7*24*60*60*1000;
+let serverRatingState={sum:0,count:0,mine:null,cooldownUntil:0,canRate:true,loading:true};
+let cooldownTicker=null;
 function getServerVoterId(){
   let id=localStorage.getItem(SERVER_VOTER_KEY);
   if(!id){id=(crypto.randomUUID?crypto.randomUUID():"v-"+Date.now().toString(36)+Math.random().toString(36).slice(2));localStorage.setItem(SERVER_VOTER_KEY,id);}
   return id;
 }
 function ratingAverage(){return serverRatingState.count?serverRatingState.sum/serverRatingState.count:0;}
+function formatCooldown(ms){
+  const days=Math.floor(ms/86400000),hours=Math.floor(ms%86400000/3600000),mins=Math.floor(ms%3600000/60000);
+  return days+" hari "+hours+" jam "+mins+" menit";
+}
+function showRatingCooldown(until){
+  const popup=$("#cooldownPopup");
+  if(!popup)return;
+  const update=()=>{
+    const remaining=Math.max(0,until-Date.now());
+    $("#cooldownMsg").textContent="Kamu sudah memberikan rating. Kamu bisa menilai kembali setelah cooldown selesai.";
+    $("#cooldownTimer").textContent=remaining?formatCooldown(remaining):"Cooldown selesai — muat ulang rating untuk menilai lagi.";
+    if(!remaining&&cooldownTicker){clearInterval(cooldownTicker);cooldownTicker=null;}
+  };
+  update();
+  if(cooldownTicker)clearInterval(cooldownTicker);
+  cooldownTicker=setInterval(update,30000);
+  popup.classList.add("active");
+  if(typeof applyTex==="function")applyTex(popup);
+}
+$("#cooldownClose").addEventListener("click",()=>{
+  $("#cooldownPopup").classList.remove("active");
+  if(cooldownTicker){clearInterval(cooldownTicker);cooldownTicker=null;}
+  clickSfx();
+});
+function applyRatingResponse(data){
+  serverRatingState={
+    sum:Number(data.sum)||0,
+    count:Number(data.count)||0,
+    mine:Number.isInteger(data.mine)?data.mine:null,
+    cooldownUntil:Number(data.cooldownUntil)||0,
+    canRate: data.canRate!==false,
+    loading:false
+  };
+}
 async function loadGlobalRating(){
   const status=$("#rateGlobalStatus");
   try{
     const voterId=getServerVoterId();
     const response=await fetch(RATING_API+"/rating?voterId="+encodeURIComponent(voterId),{cache:"no-store"});
-    if(!response.ok)throw new Error("HTTP "+response.status);
     const data=await response.json();
-    serverRatingState={sum:Number(data.sum)||0,count:Number(data.count)||0,mine:Number.isInteger(data.mine)?data.mine:null,loading:false};
-    if(status)status.textContent="Terhubung · rating tersimpan secara global dan dapat dilihat semua pengunjung.";
+    if(!response.ok)throw new Error(data.error||"HTTP "+response.status);
+    applyRatingResponse(data);
+    if(status)status.textContent="Terhubung · rating global tersimpan di Cloudflare KV.";
   }catch(error){
     serverRatingState.loading=false;
     if(status)status.textContent="Gagal memuat rating global. Periksa koneksi atau konfigurasi Worker.";
@@ -2347,25 +2398,34 @@ function renderStars(){
   $("#rateAvg").textContent=state.count?avg.toFixed(1)+" / 5":"—";
   $("#rateCount").textContent=state.count+" rating";
   $("#rateBar").style.width=(avg/5*100)+"%";
-  $("#rateMine").textContent=state.mine?"Rating kamu: "+state.mine+" dari 5 bintang. Terima kasih!":(state.loading?"Memuat rating...":"Pilih bintang untuk memberi rating.");
+  const cooling=!state.canRate&&state.cooldownUntil>Date.now();
+  $("#rateMine").textContent=cooling
+    ?"Rating kamu: "+(state.mine||"—")+" bintang · cooldown 7 hari"
+    :(state.mine?"Rating kamu sebelumnya: "+state.mine+" bintang. Kamu bisa menilai kembali.":(state.loading?"Memuat rating...":"Pilih bintang untuk memberi rating."));
   row.innerHTML="";
   for(let i=1;i<=5;i++){
     const btn=document.createElement("button");
     btn.type="button";btn.className="server-star"+(state.mine&&i<=state.mine?" selected":"");
-    btn.disabled=!!state.mine||state.loading;
-    btn.setAttribute("aria-label","Beri rating "+i+" dari 5");
+    btn.disabled=state.loading||cooling;
+    btn.setAttribute("aria-label",cooling?"Cooldown rating aktif":"Beri rating "+i+" dari 5");
     btn.setAttribute("aria-pressed",String(state.mine===i));
     const img=document.createElement("img");img.src="https://assets.mcasset.cloud/1.20.1/assets/minecraft/textures/item/nether_star.png";
     img.alt="";btn.appendChild(img);
     btn.addEventListener("mouseenter",()=>{$$("#starRow .server-star").forEach((star,index)=>star.classList.toggle("active",index<i));});
     btn.addEventListener("mouseleave",()=>{$$("#starRow .server-star").forEach(star=>star.classList.remove("active"));});
-    btn.addEventListener("click",()=>submitServerRating(i));
+    btn.addEventListener("click",()=>{
+      if(cooling){showRatingCooldown(state.cooldownUntil);clickSfx();return;}
+      submitServerRating(i);
+    });
     row.appendChild(btn);
   }
+  if(cooling)row.addEventListener("click",()=>showRatingCooldown(state.cooldownUntil),{once:true});
 }
 async function submitServerRating(value){
-  if(serverRatingState.mine){toast("Rating sudah diberikan","Browser ini sudah mengirim rating.","item/nether_star.png");clickSfx();return;}
   if(!Number.isInteger(value)||value<1||value>5)return;
+  if(!serverRatingState.canRate&&serverRatingState.cooldownUntil>Date.now()){
+    showRatingCooldown(serverRatingState.cooldownUntil);clickSfx();return;
+  }
   const row=$("#starRow");row.querySelectorAll("button").forEach(btn=>btn.disabled=true);
   try{
     const response=await fetch(RATING_API+"/rating",{
@@ -2373,10 +2433,17 @@ async function submitServerRating(value){
       body:JSON.stringify({voterId:getServerVoterId(),rating:value})
     });
     const data=await response.json();
-    if(!response.ok){if(response.status===409){serverRatingState.mine=value;await loadGlobalRating();toast("Rating sudah diberikan","Browser ini sudah memiliki rating.","item/nether_star.png");return;}throw new Error(data.error||"Gagal menyimpan");}
-    serverRatingState={sum:Number(data.sum)||0,count:Number(data.count)||0,mine:value,loading:false};
+    if(!response.ok){
+      if(response.status===429){
+        applyRatingResponse(data);renderStars();
+        showRatingCooldown(serverRatingState.cooldownUntil);
+        return;
+      }
+      throw new Error(data.error||"Gagal menyimpan");
+    }
+    applyRatingResponse(data);
     renderStars();
-    toast("Achievement unlocked!","Rating kamu tersimpan secara global.","item/nether_star.png");
+    toast("Achievement unlocked!","Rating kamu tersimpan global. Bisa diperbarui lagi setelah 7 hari.","item/nether_star.png");
     playSound("success-sound");
   }catch(error){
     renderStars();
@@ -2495,5 +2562,17 @@ function showToast(message,type="success"){
   ready(function(){var body=document.body,overlay=document.getElementById('pxr-overlay'),button=document.getElementById('pxr-btn-continue');if(getSeen()){applyDesktopMode();if(overlay)overlay.setAttribute('aria-hidden','true');return}if(!overlay||!button||!isPhone()){if(overlay)overlay.setAttribute('aria-hidden','true');return}body.classList.add('pxr-phone');overlay.setAttribute('aria-hidden','false');spawnParticles();randomizeSplash();var splashTimer=setInterval(randomizeSplash,4000);initParallax();button.addEventListener('mouseenter',function(){playSound(CLICK_URL,.3)});button.addEventListener('click',function(){playSound(SOUND_URL,.55);setSeen();applyDesktopMode();overlay.style.transition='opacity .6s, transform .6s';overlay.style.opacity='0';overlay.style.transform='scale(1.05)';clearInterval(splashTimer);setTimeout(function(){overlay.setAttribute('aria-hidden','true');window.scrollTo(0,0)},600)})});
 })();
 </script>
+
+<!-- Global Rating Cooldown Popup -->
+<div class="cooldown-popup" id="cooldownPopup" role="dialog" aria-modal="true" aria-labelledby="cooldownTitle">
+  <div class="cooldown-box">
+    <img data-tex="item/clock_00.png" alt="">
+    <h3 id="cooldownTitle">COOLDOWN AKTIF</h3>
+    <p id="cooldownMsg">Kamu sudah memberikan rating. Coba lagi nanti.</p>
+    <div class="timer" id="cooldownTimer">7 hari 0 jam 0 menit</div>
+    <button class="btn dark" id="cooldownClose" type="button">TUTUP</button>
+  </div>
+</div>
+
 </body>
 </html>
