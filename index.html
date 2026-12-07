@@ -622,6 +622,56 @@ body.warning-open{overflow:hidden!important}
 .joinhero .jc .edition-inline{font-family:var(--pixel,monospace);font-size:11px;letter-spacing:.5px}
 @media(max-width:768px){#page-join .join-banner{height:150px}}
 
+
+/* ===== RESOURCE LOADER SCREEN (CP BAR 1:1) ===== */
+#res-loader{position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#000 url('https://i.imgur.com/TWlO27Y.png') center/64px repeat;transition:opacity .8s ease, visibility .8s ease}
+#res-loader.done{opacity:0;visibility:hidden;pointer-events:none}
+.res-box{width:min(90vw, 600px);text-align:center;position:relative;z-index:2;background:rgba(0,0,0,.6);padding:30px;border:4px solid #000;box-shadow:inset 2px 2px 0 rgba(255,255,255,.1), inset -2px -2px 0 rgba(0,0,0,.8)}
+.res-title{font:18px/1.5 var(--pixel);color:#fff;text-shadow:3px 3px 0 #3f3f3f;margin-bottom:25px}
+.res-bar-bg{width:100%;height:24px;background:#000;border:3px solid #fff;position:relative;box-shadow:inset 0 0 0 3px #000}
+.res-bar-fill{height:100%;width:0%;background:linear-gradient(to bottom, #7FFF00 0%, #4CAF00 40%, #3D8C00 60%, #2D6B00 100%);transition:width .1s linear;position:relative}
+.res-bar-fill::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg, transparent 0, transparent 18px, rgba(0,0,0,.25) 18px, rgba(0,0,0,.25) 20px)}
+.res-pct{font:14px/1 var(--pixel);color:#fff;text-shadow:2px 2px 0 #3f3f3f;margin-top:15px}
+.res-status{font:10px/1.5 var(--pixel);color:#aaa;text-shadow:1px 1px 0 #000;margin-top:10px;min-height:20px}
+
+/* ===== WELCOME OVERLAY 100x BETTER ===== */
+#welcome-overlay{position:fixed;inset:0;z-index:90000;display:none;flex-direction:column;align-items:center;justify-content:center;background:rgba(0,0,0,.9);backdrop-filter:blur(8px);transition:opacity .6s ease, visibility .6s ease}
+#welcome-overlay.active{display:flex}
+#welcome-overlay.done{opacity:0;visibility:hidden;pointer-events:none}
+.wel-panel{width:min(92vw, 750px);background:linear-gradient(180deg, #1e2b1c, #0f170e);border:4px solid #000;box-shadow:inset 3px 3px 0 rgba(255,255,255,.1), inset -3px -3px 0 rgba(0,0,0,.8), 0 20px 60px rgba(0,0,0,.9);padding:40px 30px;text-align:center;position:relative;overflow:hidden}
+.wel-panel::before{content:'';position:absolute;inset:0;background:url('https://i.imgur.com/XtbaM9M.jpeg') center/cover;opacity:.12;pointer-events:none;z-index:0}
+.wel-content{position:relative;z-index:1}
+.wel-logo{width:110px;height:110px;margin:0 auto 20px;border:4px solid #000;box-shadow:0 0 0 4px #2a3a26, 0 10px 30px rgba(0,0,0,.6);animation:bob 3s ease-in-out infinite}
+.wel-title{font:clamp(22px, 5vw, 38px)/1.2 var(--pixel);color:#fff;text-shadow:4px 4px 0 #2e5a1c, 0 0 20px rgba(127,217,87,.4);margin-bottom:15px;letter-spacing:1px}
+.wel-sub{font:14px/1.6 var(--body);color:var(--dim);margin-bottom:30px;max-width:550px;margin-left:auto;margin-right:auto}
+.wel-features{display:grid;grid-template-columns:repeat(auto-fit, minmax(150px, 1fr));gap:15px;margin-bottom:35px}
+.wel-feat{background:rgba(0,0,0,.5);border:2px solid #000;padding:18px 12px;box-shadow:inset 2px 2px 0 rgba(255,255,255,.05)}
+.wel-feat b{display:block;font:11px/1.4 var(--pixel);color:var(--grass-l);margin-bottom:10px;text-shadow:2px 2px 0 #000}
+.wel-feat span{font:12px/1.5 var(--body);color:var(--dim2)}
+.wel-btn{font:15px/1 var(--pixel);padding:18px 30px;background:linear-gradient(180deg, #5dbb3e, #3b7a26);border:3px solid #000;color:#fff;text-shadow:2px 2px 0 #1e3a14;box-shadow:inset 2px 2px 0 rgba(255,255,255,.3), inset -2px -2px 0 rgba(0,0,0,.4), 0 6px 0 #1e3a14;cursor:pointer;transition:all .1s;width:100%;max-width:320px}
+.wel-btn:hover{filter:brightness(1.15)}
+.wel-btn:active{transform:translateY(4px);box-shadow:inset 2px 2px 0 rgba(0,0,0,.2), 0 2px 0 #1e3a14}
+
+/* ===== SHOP CATEGORY TABS ===== */
+.shop-tabs{display:flex;gap:10px;margin-bottom:20px;border-bottom:3px solid #000;padding-bottom:10px;flex-wrap:wrap}
+.shop-tab{font:10px/1 var(--pixel);padding:12px 18px;background:#141B13;border:2px solid #000;color:var(--dim);cursor:pointer;transition:.15s;box-shadow:inset 2px 2px 0 rgba(255,255,255,.05)}
+.shop-tab:hover{background:#1D271B;color:#fff}
+.shop-tab.active{background:linear-gradient(180deg,#2E4426,#1D2C18);color:#fff;box-shadow:inset 2px 2px 0 rgba(127,217,87,.3),inset -2px -2px 0 rgba(0,0,0,.5)}
+.shop-category{display:none;animation:pagein .3s ease}
+.shop-category.active{display:block}
+
+/* ===== KIT CARDS ===== */
+.kitgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:15px}
+.kitcard{position:relative;overflow:hidden;border:3px solid #000;background:linear-gradient(180deg,#1B231A,#111710);box-shadow:inset 2px 2px 0 rgba(255,255,255,.06),0 10px 0 -3px rgba(0,0,0,.5);transition:transform .16s}
+.kitcard:hover{transform:translateY(-5px)}
+.kitcard .ktop{padding:16px;border-bottom:3px solid #000;display:flex;gap:13px;align-items:center}
+.kitcard .kshulker{width:48px;height:48px;border:2px solid #000;flex-shrink:0;box-shadow:inset 2px 2px 0 rgba(255,255,255,.2), inset -2px -2px 0 rgba(0,0,0,.4)}
+.kitcard .kname{font:13px/1 var(--pixel);text-shadow:3px 3px 0 rgba(0,0,0,.65)}
+.kitcard .kprice{font:10px/1 var(--pixel);color:var(--gold-l);margin-top:8px;text-shadow:2px 2px 0 #222}
+.kitcard .kbody{padding:16px}
+.kitcard .kitems{font:11px/1.6 var(--body);color:var(--dim);margin-bottom:15px}
+.kitcard .kitems b{color:#fff;font-weight:600}
+
 </style>
 <!-- PXR · Pixel Rotate Warning -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -721,7 +771,52 @@ body.desk{min-width:1100px}
 </style>
 
 </head>
-<body>\n<!-- BrezzSMP welcome overlay: desktop-width mode is applied after the visitor confirms. -->
+<body>
+<!-- RESOURCE LOADER SCREEN -->
+<div id="res-loader">
+  <div class="res-box">
+    <div class="res-title">LOADING SERVER RESOURCES...</div>
+    <div class="res-bar-bg">
+      <div class="res-bar-fill" id="resBar"></div>
+    </div>
+    <div class="res-pct" id="resPct">0%</div>
+    <div class="res-status" id="resStatus">Connecting to resource server...</div>
+  </div>
+</div>
+
+<!-- WELCOME OVERLAY 100x BETTER -->
+<div id="welcome-overlay">
+  <div class="wel-panel">
+    <div class="wel-content">
+      <img class="wel-logo" src="https://i.imgur.com/TWlO27Y.png" alt="BrezzSMP Logo">
+      <h1 class="wel-title">SELAMAT DATANG DI BREZZSMP</h1>
+      <p class="wel-sub">Server Survival Ekonomi Minecraft terbaik dengan komunitas ramah, ekonomi stabil, dan tanpa Pay-to-Win. Season 6 sedang dalam pengembangan!</p>
+      
+      <div class="wel-features">
+        <div class="wel-feat">
+          <b>EKONOMI HIDUP</b>
+          <span>Shop pemain, auction house, dan job system yang seimbang.</span>
+        </div>
+        <div class="wel-feat">
+          <b>CLAIM AMAN</b>
+          <span>Lindungi base dan chest kamu dari griefing dengan Golden Shovel.</span>
+        </div>
+        <div class="wel-feat">
+          <b>CROSS-PLAY</b>
+          <span>Main bareng teman dari Java Edition maupun Bedrock Edition.</span>
+        </div>
+        <div class="wel-feat">
+          <b>NO P2W</b>
+          <span>Rank hanya untuk kosmetik dan kualitas hidup, bukan keunggulan combat.</span>
+        </div>
+      </div>
+      
+      <button class="wel-btn" id="btn-enter-site">MASUK KE SERVER</button>
+    </div>
+  </div>
+</div>
+
+\n<!-- BrezzSMP welcome overlay: desktop-width mode is applied after the visitor confirms. -->
 <div id="pxr-overlay" class="pxr-overlay" role="dialog" aria-modal="true" aria-labelledby="pxr-title">
   <img class="pxr-fireworks" src="https://media1.tenor.com/m/feYL2bjOVhUAAAAd/minecraft-fireworks.gif" alt="" aria-hidden="true">
   <div class="pxr-shade" aria-hidden="true"></div>
@@ -1425,36 +1520,49 @@ body.desk{min-width:1100px}
 
 <!-- ================= SHOP ================= -->
 <section class="page" id="page-shop">
-  <div class="wrap">
-    <div class="shop-banner" role="img" aria-label="Banner toko rank BrezzSMP"></div>
-    <div class="shophead">
-      <div class="panel shmain">
-        <div class="sechead" style="margin:0;border:none;padding:0"><img data-tex="item/gold_block.png" alt=""><h2>TOKO RANK</h2></div>
-        <p>Dukungan kamu membuat server tetap jalan. Rank diberikan setelah pembayaran diverifikasi. Proses sekitar <b style="color:var(--gold-l)">1–10 menit</b>. Semua pembelian rank <b style="color:#FF8A8A">tidak dapat dikembalikan</b>.</p>
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <span class="tag g"><img data-tex="item/emerald.png" alt="">QRIS</span>
-          <span class="tag a"><img data-tex="item/name_tag.png" alt="">PROSES OTOMATIS</span>
-        </div>
-      </div>
-      <div class="panel shgif"><img src="https://i.imgur.com/vaONDiu.gif" alt="Animasi ekonomi Minecraft" referrerpolicy="no-referrer"></div>
+<div class="wrap">
+  <div class="shop-banner" role="img" aria-label="Banner toko BrezzSMP"></div>
+  <div class="shophead">
+    <div class="panel shmain">
+      <div class="sechead" style="margin:0;border:none;padding:0"><img data-tex="item/gold_block.png" alt=""><h2>TOKO BREZZSMP</h2></div>
+      <p>Pilih kategori di bawah ini. Semua pembelian diproses otomatis melalui sistem ticket. Proses sekitar <b style="color:var(--gold-l)">1–10 menit</b>.</p>
     </div>
+    <div class="panel shgif"><img src="https://i.imgur.com/vaONDiu.gif" alt="Animasi ekonomi" referrerpolicy="no-referrer"></div>
+  </div>
 
-    <div class="sechead"><img data-tex="item/experience_bottle.png" alt=""><h2>PILIHAN RANK</h2><p>Warna rank mengikuti sistem chat BrezzSMP. Benefit bisa berubah sesuai balancing Season 6.</p></div>
+  <!-- TABS KATEGORI -->
+  <div class="shop-tabs">
+    <button class="shop-tab active" data-target="cat-rank">RANK SERVER</button>
+    <button class="shop-tab" data-target="cat-money">UANG SERVER (1M = Rp 3.000)</button>
+    <button class="shop-tab" data-target="cat-kits">TOOLS & KITS</button>
+  </div>
+
+  <!-- KATEGORI 1: RANK (Existing) -->
+  <div class="shop-category active" id="cat-rank">
+    <div class="sechead"><img data-tex="item/experience_bottle.png" alt=""><h2>PILIHAN RANK</h2><p>Warna rank mengikuti sistem chat BrezzSMP.</p></div>
     <div class="rankgrid" id="rankGrid"></div>
-
-    <div class="sechead"><img data-tex="item/writable_book.png" alt=""><h2>CATATAN PEMBELLIAN</h2></div>
+    <div class="sechead" style="margin-top:30px"><img data-tex="item/writable_book.png" alt=""><h2>CATATAN PEMBELIAN</h2></div>
     <div class="panel"><div class="panel-b">
       <div class="rules">
-        <div class="rule"><img data-tex="item/name_tag.png" alt=""><span><b>Username harus benar.</b> Rank diproses ke akun Minecraft yang kamu tulis. Salah username = tanggung jawab pembeli.</span></div>
-        <div class="rule"><img data-tex="item/clock_00.png" alt=""><span><b>Proses 1–10 menit.</b> Jika lebih, hubungi staff dengan ticket ID.</span></div>
-        <div class="rule"><img data-tex="item/redstone.png" alt=""><span><b>Non-refundable.</b> Setelah pesanan masuk dan dibayar, rank tidak bisa dibatalkan atau refund kecuali error sistem yang terbukti.</span></div>
-        <div class="rule"><img data-tex="item/shield.png" alt=""><span><b>Baca Syarat &amp; Ketentuan.</b> Klik checkbox saat pembelian berarti kamu setuju.</span></div>
-      </div>
-      <div style="margin-top:15px;display:flex;gap:9px;flex-wrap:wrap">
-        <a class="btn sm gold" href="#terms"><img data-tex="item/book.png" alt=""><span class="lbl">SYARAT &amp; KETENTUAN</span></a>
+        <div class="rule"><img data-tex="item/name_tag.png" alt=""><span><b>Username harus benar.</b> Salah username = tanggung jawab pembeli.</span></div>
+        <div class="rule"><img data-tex="item/redstone.png" alt=""><span><b>Non-refundable.</b> Rank tidak bisa dibatalkan atau refund.</span></div>
       </div>
     </div></div>
   </div>
+
+  <!-- KATEGORI 2: MONEY (New) -->
+  <div class="shop-category" id="cat-money">
+    <div class="sechead"><img data-tex="item/emerald.png" alt=""><h2>UANG SERVER (ECONOMY)</h2><p>Konversi: 1 Juta Coin = Rp 3.000. Uang langsung masuk ke balance /money kamu.</p></div>
+    <div class="rankgrid" id="moneyGrid"></div>
+  </div>
+
+  <!-- KATEGORI 3: KITS (New) -->
+  <div class="shop-category" id="cat-kits">
+    <div class="sechead"><img data-tex="item/diamond_sword.png" alt=""><h2>TOOLS & KITS</h2><p>Paket survival siap pakai. Klaim menggunakan perintah /kit [nama] setelah pembelian.</p></div>
+    <div class="kitgrid" id="kitGrid"></div>
+  </div>
+</div>
+
 </section>
 
 <!-- ================= TERMS ================= -->
@@ -2084,22 +2192,40 @@ $("#lookupTicket").onclick=()=>{const id=$("#ticketLookup").value.trim().toUpper
 $("#ticketLookup").addEventListener("keydown",(event)=>{if(event.key==="Enter")$("#lookupTicket").click();});
 
 
-/* ================= shop ================= */
+/* ================= shop: ranks, money, kits ================= */
 const RANKS=[
-  {id:"vip",name:"VIP",color:"#55FF55",price:10000,icon:"item/emerald.png",level:1,
-   perks:["Perk dasar","1 home tambahan","Prefix VIP di chat","Akses kit pemula lebih lengkap"]},
-  {id:"elite",name:"ELITE",color:"#55FFFF",price:20000,icon:"item/diamond.png",level:2,
-   perks:["Semua benefit VIP","3 home tambahan","Akses fitur eksklusif","Slot shop tambahan"]},
-  {id:"hero",name:"HERO",color:"#5599FF",price:35000,icon:"item/diamond_sword.png",level:3,
-   perks:["Semua benefit ELITE","Kit khusus","Kosmetik eksklusif","Prioritas event tertentu"]},
-  {id:"legend",name:"LEGEND",color:"#AA55FF",price:50000,icon:"item/nether_star.png",level:4,
-   perks:["Semua benefit HERO","Kit premium","Lebih banyak home","Efek chat premium"]},
-  {id:"titan",name:"TITAN",color:"#FFAA00",price:75000,icon:"item/netherite_ingot.png",level:5,
-   perks:["Semua benefit LEGEND","Benefit eksklusif","Prioritas antrean support","Claim block lebih besar"]},
-  {id:"emperor",name:"EMPEROR",color:"#FF5555",price:100000,icon:"item/dragon_head.png",level:6,
-   perks:["Semua benefit rank sebelumnya","Bonus eksklusif","Nama di board donor","Akses cosmetic tertinggi"]}
+  {id:"vip",name:"VIP",color:"#55FF55",price:10000,icon:"item/emerald.png",perks:["Prefix VIP","1 Home tambahan","Akses /kit vip"]},
+  {id:"elite",name:"ELITE",color:"#55FFFF",price:20000,icon:"item/diamond.png",perks:["Semua benefit VIP","3 Home tambahan","Akses /fly di claim"]},
+  {id:"hero",name:"HERO",color:"#5599FF",price:35000,icon:"item/diamond_sword.png",perks:["Semua benefit ELITE","Kit Hero harian","Slot shop tambahan"]},
+  {id:"legend",name:"LEGEND",color:"#AA55FF",price:50000,icon:"item/nether_star.png",perks:["Semua benefit HERO","5 Home tambahan","Efek partikel custom"]},
+  {id:"titan",name:"TITAN",color:"#FFAA00",price:75000,icon:"item/netherite_ingot.png",perks:["Semua benefit LEGEND","Prioritas antrean server","Claim block x2"]},
+  {id:"emperor",name:"EMPEROR",color:"#FF5555",price:100000,icon:"item/dragon_head.png",perks:["Semua benefit TITAN","Nama di Spawn Wall","Akses semua /kit"]}
 ];
+
+// Kategori Uang: 1M = Rp 3.000
+const MONEY_PACKS = [
+  { id: "m1", name: "1 Juta Coin", amount: "1.000.000", price: 3000, icon: "item/gold_ingot.png" },
+  { id: "m5", name: "5 Juta Coin", amount: "5.000.000", price: 15000, icon: "item/gold_block.png" },
+  { id: "m10", name: "10 Juta Coin", amount: "10.000.000", price: 30000, icon: "item/emerald.png" },
+  { id: "m25", name: "25 Juta Coin", amount: "25.000.000", price: 75000, icon: "item/emerald_block.png" },
+  { id: "m50", name: "50 Juta Coin", amount: "50.000.000", price: 150000, icon: "item/netherite_ingot.png" },
+  { id: "m100", name: "100 Juta Coin", amount: "100.000.000", price: 300000, icon: "item/netherite_block.png" }
+];
+
+// Kategori Kits (Sesuai tabel rekomendasi Anda)
+const KITS = [
+  { id: "k_starter", name: "Starter Kit", color: "#AAAAAA", hex: "#AAAAAA", price: 5000, items: "<b>Iron Armor</b>, Iron Sword, Iron Tools, 32 Beef, 16 Golden Apple" },
+  { id: "k_warrior", name: "Warrior Kit", color: "#55FF55", hex: "#55FF55", price: 15000, items: "<b>Diamond Sword</b>, Diamond Armor, 32 Golden Apple, 16 Ender Pearl" },
+  { id: "k_knight", name: "Knight Kit", color: "#55FFFF", hex: "#55FFFF", price: 25000, items: "<b>Diamond Armor & Sword</b>, Diamond Pickaxe, Shield, 32 Gapple, 16 Ender Pearl" },
+  { id: "k_assassin", name: "Assassin Kit", color: "#AA55FF", hex: "#AA55FF", price: 35000, items: "<b>Diamond Sword & Bow</b>, 64 Arrows, Diamond Boots/Leggings, 16 Ender Pearl, 8 Gapple" },
+  { id: "k_berserker", name: "Berserker Kit", color: "#FF5555", hex: "#FF5555", price: 50000, items: "<b>Netherite Sword</b>, Diamond Armor, Netherite Pickaxe, 32 Gapple, 16 Ender Pearl, 2 Totem" },
+  { id: "k_phantom", name: "Phantom Kit", color: "#555555", hex: "#AAAAAA", price: 75000, items: "<b>Full Netherite</b> (Sword, Armor, Pick), Bow, 64 Arrows, 32 Gapple, 2 Totem" },
+  { id: "k_emperor", name: "Emperor Kit", color: "#FFAA00", hex: "#FFAA00", price: 100000, items: "<b>Full Netherite + Elytra</b>, 32 Gapple, 32 Ender Pearl, 4 Totem of Undying" },
+  { id: "k_immortal", name: "Immortal Kit", color: "#FF55FF", hex: "#FF55FF", price: 150000, items: "<b>Full Netherite Tools + Elytra</b>, 64 Golden Apple, 32 Ender Pearl, 8 Totem of Undying" }
+];
+
 function buildShop(){
+  // 1. Build Ranks
   const box=$("#rankGrid");box.innerHTML="";
   RANKS.forEach((r,i)=>{
     const c=document.createElement("div");c.className="rankcard";c.style.color=r.color;
@@ -2110,24 +2236,82 @@ function buildShop(){
       '<div class="rbody"><div class="perks">'+
       r.perks.map(p=>'<div class="perk"><img data-tex="item/lime_dye.png" alt=""><span>'+esc(p)+'</span></div>').join("")+
       '</div></div>'+
-      '<div class="rfoot"><button class="btn wide green" data-buy="'+r.id+'">'+
+      '<div class="rfoot"><button class="btn wide green" data-buy="'+r.id+'" data-type="rank">'+
       '<img data-tex="item/gold_ingot.png" alt="">BELI '+r.name+'</button>'+
       '<div class="buyNote">Non-refundable · proses 1–10 menit</div></div>';
     box.appendChild(c);
   });
-  applyTex(box);
-  $$("[data-buy]").forEach(b=>b.onclick=()=>openBuy(b.dataset.buy));
+
+  // 2. Build Money Packs
+  const mBox=$("#moneyGrid");mBox.innerHTML="";
+  MONEY_PACKS.forEach(m=>{
+    const c=document.createElement("div");c.className="rankcard";c.style.color="#FFAA00";
+    c.innerHTML='<div class="rtop"><img data-tex="'+m.icon+'" alt="">'+
+      '<div><div class="rname" style="color:#FFD24A">'+m.name+'</div>'+
+      '<div class="rprice">'+rp(m.price)+'</div></div></div>'+
+      '<div class="rbody" style="min-height:auto;padding-top:20px;text-align:center">'+
+      '<div style="font:18px/1 var(--pixel);color:#fff;text-shadow:2px 2px 0 #000;margin-bottom:10px">'+m.amount+' Coin</div>'+
+      '<div style="font:11px/1.5 var(--body);color:var(--dim)">Langsung masuk ke /balance</div>'+
+      '</div>'+
+      '<div class="rfoot"><button class="btn wide gold" data-buy="'+m.id+'" data-type="money">'+
+      '<img data-tex="item/emerald.png" alt="">BELI UANG</button></div>';
+    mBox.appendChild(c);
+  });
+
+  // 3. Build Kits
+  const kBox=$("#kitGrid");kBox.innerHTML="";
+  KITS.forEach(k=>{
+    const c=document.createElement("div");c.className="kitcard";
+    c.innerHTML='<div class="ktop">'+
+      '<div class="kshulker" style="background-color:'+k.hex+'"></div>'+
+      '<div><div class="kname" style="color:'+k.color+'">'+k.name+'</div>'+
+      '<div class="kprice">'+rp(k.price)+'</div></div></div>'+
+      '<div class="kbody"><div class="kitems">'+k.items+'</div>'+
+      '<button class="btn wide dark" data-buy="'+k.id+'" data-type="kit" data-name="'+k.name+'" data-price="'+k.price+'">'+
+      '<img data-tex="item/chest.png" alt="">BELI KIT</button></div>';
+    kBox.appendChild(c);
+  });
+
+  applyTex(document.getElementById("page-shop"));
+
+  // Bind all buy buttons
+  $$("[data-buy]").forEach(b=>b.onclick=()=>openBuy(b.dataset.buy, b.dataset.type, b.dataset));
 }
+
+// Tab Switching Logic
+document.querySelectorAll(".shop-tab").forEach(tab=>{
+  tab.addEventListener("click", function(){
+    document.querySelectorAll(".shop-tab").forEach(t=>t.classList.remove("active"));
+    document.querySelectorAll(".shop-category").forEach(c=>c.classList.remove("active"));
+    this.classList.add("active");
+    document.getElementById(this.dataset.target).classList.add("active");
+    clickSfx();
+  });
+});
+
+// Update openBuy function to handle different types
 let currentOrder=null;
-function openBuy(id){
-  const r=RANKS.find(x=>x.id===id);if(!r)return;
-  const pendingOrder={id:"",rank:r.id,rankName:r.name,color:r.color,price:r.price,
-    username:"",method:"QRIS",at:new Date().toISOString()};
+function openBuy(id, type, dataset){
+  let itemName, itemPrice, itemColor, itemIcon;
+
+  if(type === "rank") {
+    const r = RANKS.find(x=>x.id===id); if(!r) return;
+    itemName = r.name; itemPrice = r.price; itemColor = r.color; itemIcon = r.icon;
+  } else if (type === "money") {
+    const m = MONEY_PACKS.find(x=>x.id===id); if(!m) return;
+    itemName = m.name; itemPrice = m.price; itemColor = "#FFD24A"; itemIcon = m.icon;
+  } else if (type === "kit") {
+    itemName = dataset.name; itemPrice = Number(dataset.price); itemColor = "#AAAAAA"; itemIcon = "item/chest.png";
+  }
+
+  const pendingOrder={id:"", rank:id, rankName:itemName, color:itemColor, price:itemPrice, username:"", method:"QRIS", at:new Date().toISOString(), type: type};
   currentOrder=pendingOrder;
-  $("#buyRankInfo").innerHTML='<img data-tex="'+r.icon+'" alt="">'+
-    '<div class="brt"><b style="color:'+r.color+'">'+r.name+'</b>'+
-    '<span>'+r.perks.slice(0,2).join(" · ")+' · '+rp(r.price)+'</span></div>';
+  
+  $("#buyRankInfo").innerHTML='<img data-tex="'+itemIcon+'" alt="">'+
+    '<div class="brt"><b style="color:'+itemColor+'">'+itemName+'</b>'+
+    '<span>'+ (type==="money" ? "Paket Uang Server" : type==="kit" ? "Paket Survival Kit" : "Rank Server") +' · '+rp(itemPrice)+'</span></div>';
   applyTex($("#buyRankInfo"));
+  
   $("#buyUsername").value="";
   $("#termsCheck").classList.remove("on");
   $$(".err").forEach(e=>e.classList.remove("show"));
@@ -2135,10 +2319,12 @@ function openBuy(id){
   $("#payQR").src=IMG.c;
   $("#buySubmit").disabled=true;
   $("#buyModal").classList.add("on");clickSfx();
-  apiRequest("/api/orders/prepare",{method:"POST",body:JSON.stringify({rank:r.id,rankName:r.name,price:r.price})})
+  
+  apiRequest("/api/orders/prepare",{method:"POST",body:JSON.stringify({rank:id, rankName:itemName, price:itemPrice, type:type})})
     .then(result=>{if(currentOrder!==pendingOrder)return;pendingOrder.id=result.orderId;updatePayQR();validateBuy();})
     .catch(error=>{if(currentOrder===pendingOrder){$("#payInvoice").textContent="API TIDAK TERSEDIA";toast("Gagal menyiapkan pesanan",error.message,"item/redstone.png");}});
 }
+
 function updatePayQR(){
   if(!currentOrder||!currentOrder.id)return;
   const user=$("#buyUsername").value.trim()||"USERNAME";
@@ -2174,11 +2360,11 @@ $("#buyForm").addEventListener("submit",async e=>{
     return;
   }
   $("#buySubmit").disabled=true;
-  await runLoader("MEMPROSES PESANAN RANK",2300);
+  await runLoader("MEMPROSES PESANAN TOKO",2300);
   const order=Object.assign({},currentOrder,{username:$("#buyUsername").value.trim()});
   $("#buySubmit").disabled=true;
   try{
-    const result=await apiRequest("/api/orders",{method:"POST",body:JSON.stringify({orderId:order.id,username:order.username,rank:order.rank,rankName:order.rankName,price:order.price,method:"QRIS"})});
+    const result=await apiRequest("/api/orders",{method:"POST",body:JSON.stringify({orderId:order.id,username:order.username,rank:order.rank,rankName:order.rankName,price:order.price,method:"QRIS",type:order.type||"rank"})});
     order.id=result.orderId;
   }catch(error){toast("Pesanan gagal dikirim",error.message,"item/redstone.png");$("#buySubmit").disabled=false;return;}
   $("#buyModal").classList.remove("on");
@@ -2287,6 +2473,88 @@ function showToast(message,type="success"){
   return toastEl;
 }
 
+</script>
+
+<script>
+(function(){
+  // 1. LOGIC RESOURCE LOADER (CP BAR)
+  const resLoader = document.getElementById('res-loader');
+  const resBar = document.getElementById('resBar');
+  const resPct = document.getElementById('resPct');
+  const resStatus = document.getElementById('resStatus');
+  
+  const loadingSteps = [
+    "Preparing website assets...",
+    "Loading Minecraft textures...",
+    "Loading interface components...",
+    "Preparing visual effects...",
+    "Initializing shop interface...",
+    "Finishing page setup...",
+    "Done! Welcome to BrezzSMP..."
+  ];
+
+  let progress = 0;
+  let stepIndex = 0;
+
+  function runResourceLoader() {
+    const interval = setInterval(() => {
+      // Simulasi download acak ala Minecraft
+      progress += Math.random() * 8 + 2; 
+      if(progress > 100) progress = 100;
+      
+      resBar.style.width = progress + '%';
+      resPct.textContent = Math.floor(progress) + '%';
+      
+      // Update status text berdasarkan progress
+      const newStep = Math.min(loadingSteps.length - 1, Math.floor((progress / 100) * loadingSteps.length));
+      if(newStep !== stepIndex) {
+        stepIndex = newStep;
+        resStatus.textContent = loadingSteps[stepIndex];
+      }
+
+      if(progress >= 100) {
+        clearInterval(interval);
+        setTimeout(() => {
+          resLoader.classList.add('done');
+          // Setelah resource selesai, tampilkan Welcome Screen
+          showWelcomeScreen();
+        }, 800);
+      }
+    }, 150); // Kecepatan loading
+  }
+
+  // 2. LOGIC WELCOME SCREEN
+  const welcomeOverlay = document.getElementById('welcome-overlay');
+  const btnEnter = document.getElementById('btn-enter-site');
+  const WELCOME_KEY = 'brezz_welcomed';
+
+  function showWelcomeScreen() {
+    // Cek apakah user sudah pernah klik masuk sebelumnya (opsional, hapus if ini jika ingin selalu muncul tiap refresh)
+    try {
+      if(sessionStorage.getItem(WELCOME_KEY) === '1') {
+        startMainSite();
+        return;
+      }
+    } catch(e){}
+
+    welcomeOverlay.classList.add('active');
+  }
+
+  function startMainSite() {
+    welcomeOverlay.classList.add('done');
+    try { sessionStorage.setItem(WELCOME_KEY, '1'); } catch(e){}
+    
+    // Putar suara levelup saat masuk
+    playSound("success-sound");
+  }
+
+  if(btnEnter) {
+    btnEnter.addEventListener('click', startMainSite);
+  }
+
+  // Mulai proses loading saat halaman pertama kali dibuka
+  window.addEventListener('DOMContentLoaded', runResourceLoader);
+})();
 </script>
 
 </body>

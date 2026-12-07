@@ -18,6 +18,23 @@ const RANKS = {
   emperor: ["EMPEROR", 100000]
 };
 
+const STORE_PRODUCTS = {
+  m1: ["1 Juta Coin", 3000, "money"],
+  m5: ["5 Juta Coin", 15000, "money"],
+  m10: ["10 Juta Coin", 30000, "money"],
+  m25: ["25 Juta Coin", 75000, "money"],
+  m50: ["50 Juta Coin", 150000, "money"],
+  m100: ["100 Juta Coin", 300000, "money"],
+  k_starter: ["Starter Kit", 5000, "kit"],
+  k_warrior: ["Warrior Kit", 15000, "kit"],
+  k_knight: ["Knight Kit", 25000, "kit"],
+  k_assassin: ["Assassin Kit", 35000, "kit"],
+  k_berserker: ["Berserker Kit", 50000, "kit"],
+  k_phantom: ["Phantom Kit", 75000, "kit"],
+  k_emperor: ["Emperor Kit", 100000, "kit"],
+  k_immortal: ["Immortal Kit", 150000, "kit"]
+};
+
 const clean = (v, max = 100) =>
   String(v ?? "").replace(/[\u0000-\u001f\u007f]/g, "")
     .replace(/<[^>]*>/g, "").trim().slice(0, max);
@@ -299,11 +316,13 @@ async function createReport(request, env) {
 }
 
 async function prepareOrder(input, env) {
-  const rankId = clean(input.rank, 30).toLowerCase();
-  const item = RANKS[rankId];
+  const productId = clean(input.rank, 30).toLowerCase();
+  const productType = clean(input.type || "rank", 10).toLowerCase();
+  const item = productType === "rank" ? RANKS[productId] : STORE_PRODUCTS[productId];
 
   if (!item ||
-      clean(input.rankName, 30).toUpperCase() !== item[0] ||
+      (productType !== "rank" && item[2] !== productType) ||
+      clean(input.rankName, 30).toUpperCase() !== item[0].toUpperCase() ||
       Number(input.price) !== item[1]) {
     throw new Error("Produk atau harga tidak valid.");
   }
@@ -313,7 +332,7 @@ async function prepareOrder(input, env) {
 
   await env.BREZZSMP_DATA.put(
     `order:${id}`,
-    JSON.stringify({ rank: item[0], price: item[1], expiresAt }),
+    JSON.stringify({ rank: item[0], price: item[1], type: productType, expiresAt }),
     { expirationTtl: 900 }
   );
 
@@ -338,18 +357,20 @@ async function createOrder(input, env) {
   const price = Number(input.price);
 
   if (!NAME_RE.test(username)) throw new Error("Username Minecraft tidak valid.");
-  if (rank !== reservation.rank || price !== reservation.price) {
+  const type = clean(input.type || "rank", 10).toLowerCase();
+  if (rank !== reservation.rank || price !== reservation.price ||
+      type !== (reservation.type || "rank")) {
     throw new Error("Data pesanan tidak cocok dengan reservasi.");
   }
 
   await env.BREZZSMP_DATA.delete(`order:${id}`);
 
   const embed = {
-    title: `PESANAN RANK BARU • ${id}`,
+    title: `PESANAN TOKO BARU • ${id}`,
     color: 14002255,
     fields: [
       { name: "Minecraft username", value: username, inline: true },
-      { name: "Rank / Produk", value: rank, inline: true },
+      { name: "Produk (" + type.toUpperCase() + ")", value: rank, inline: true },
       { name: "Harga", value: `Rp${price.toLocaleString("id-ID")}`, inline: true },
       { name: "Metode", value: clean(input.method || "QRIS", 20), inline: true },
       { name: "Status pembayaran", value: "MENUNGGU VERIFIKASI STAFF — BELUM DIBAYAR" }
