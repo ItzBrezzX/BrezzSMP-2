@@ -637,13 +637,12 @@ body.warning-open{overflow:hidden!important}
 .kitcard:hover{transform:translateY(-5px)}
 .kitcard .ktop{padding:16px;border-bottom:3px solid #000;display:flex;gap:13px;align-items:center}
 
-.kitcard .kshulker{
-  width:48px;height:48px;border:2px solid #000;flex-shrink:0;
-  background-size:cover;image-rendering:pixelated;
+.kitcard img.kshulker{
+  display:block;width:48px;height:48px;min-width:48px;max-width:48px;
+  object-fit:contain;flex:0 0 48px;box-sizing:border-box;
+  border:2px solid #000;background:rgba(0,0,0,.18);
+  image-rendering:pixelated;
   box-shadow:inset 2px 2px 0 rgba(255,255,255,.2), inset -2px -2px 0 rgba(0,0,0,.4);
-}
-.kitcard .kshulker[data-color]{
-  background-image:var(--shulker-url);
 }
 
 .kitcard .kname{font:13px/1 var(--pixel);text-shadow:3px 3px 0 rgba(0,0,0,.65)}
@@ -2017,7 +2016,7 @@ const MONEY_PACKS = [
 ];
 
 // Kategori Kits (Sesuai tabel rekomendasi Anda)
-const SHULKER_CDN = "https://assets.mcasset.cloud/1.20.1/assets/minecraft/textures/item/";
+const SHULKER_CDN = "https://assets.mcasset.cloud/1.20.1/assets/minecraft/textures/block/";
 
 const KITS = [
   { id:"k_starter", name:"Starter Kit", color:"#AAAAAA", shulker:"shulker_box.png", price:5000, items:"<b>Iron Armor</b>, Iron Sword, Iron Tools, 32 Beef, 16 Golden Apple" },
