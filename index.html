@@ -1596,6 +1596,37 @@ body.desk{min-width:1100px}
 window.BREZZ_API_BASE = "https://brezzsmp-bot.brezzteam5.workers.dev";
 </script>
 <script>
+/* Early boot watchdog: keeps the loading screen responsive and reports startup errors. */
+(function(){
+  const started=Date.now();
+  let shownError=false,progress=0;
+  function setStatus(message){
+    const pct=document.getElementById("bootPct"),bar=document.getElementById("bootBar"),msg=document.getElementById("bootMsg");
+    if(msg)msg.textContent=message;
+    if(pct&&bar&&progress===0){progress=3;pct.textContent="3%";bar.style.width="3%";}
+  }
+  window.addEventListener("error",function(e){
+    if(shownError)return;shownError=true;
+    setStatus("Terjadi kesalahan saat memuat. Coba muat ulang halaman.");
+    console.error("BrezzSMP startup error:",e.error||e.message||e);
+  });
+  window.addEventListener("unhandledrejection",function(e){
+    console.error("BrezzSMP async startup error:",e.reason);
+  });
+  const watchdog=setInterval(function(){
+    if(window.__BREZZ_BOOT_STARTED||window.__BREZZ_BOOT_DONE){clearInterval(watchdog);return;}
+    const elapsed=Date.now()-started;
+    if(elapsed>1500&&!shownError){
+      progress=Math.min(90,progress+4);
+      const pct=document.getElementById("bootPct"),bar=document.getElementById("bootBar");
+      if(pct)pct.textContent=Math.round(progress)+"%";
+      if(bar)bar.style.width=progress+"%";
+      if(elapsed>12000)setStatus("Script utama belum selesai dijalankan. Muat ulang halaman atau periksa koneksi.");
+    }
+  },250);
+})();
+</script>
+<script>
 "use strict";
 const $=(s,r)=>(r||document).querySelector(s),$$=(s,r)=>[...(r||document).querySelectorAll(s)];
 const clamp=(v,a,b)=>v<a?a:v>b?b:v;
@@ -1628,13 +1659,16 @@ function setTex(el,path){
 function applyTex(root){$$("img[data-tex]",root||document).forEach(im=>setTex(im,im.dataset.tex));}
 function probeAssets(){
   return new Promise(res=>{
-    let done=false,tried=0;
-    const fin=()=>{tried++;if(!done&&tried>=ASSETS.length){done=true;res(false);}};
+    let settled=false,pending=ASSETS.length;
+    const finish=(ok,idx)=>{if(settled)return;settled=true;clearTimeout(hard);if(ok){assetIdx=idx;assetReady=true;}res(ok);};
+    const fail=()=>{pending--;if(pending<=0)finish(false,0);};
+    const hard=setTimeout(()=>finish(false,0),5000);
     ASSETS.forEach((base,i)=>{
       const t=new Image();t.referrerPolicy="no-referrer";
-      const to=setTimeout(fin,4500);
-      t.onload=()=>{if(done)return;done=true;clearTimeout(to);assetIdx=i;assetReady=true;res(true);};
-      t.onerror=()=>{clearTimeout(to);fin();};
+      let used=false;
+      const to=setTimeout(()=>{if(used)return;used=true;fail();},4500);
+      t.onload=()=>{if(used)return;used=true;clearTimeout(to);finish(true,i);};
+      t.onerror=()=>{if(used)return;used=true;clearTimeout(to);fail();};
       t.src=base+"textures/block/stone.png";
     });
   });
@@ -2485,37 +2519,57 @@ function setDirt(){
   });
 }
 (async function boot(){
-  let p=0,mi=0;
-  const bar=$("#bootBar"),pct=$("#bootPct"),msg=$("#bootMsg");
-  const levelEl=$("#bootLevel");
-  const iv=setInterval(()=>{
-    p=Math.min(96,p+Math.random()*11+5);
-    bar.style.width=p+"%";pct.textContent=Math.round(p)+"%";
-    if(levelEl)levelEl.textContent="Lv "+Math.floor(p/10);
+  const bar=$("#bootBar"),pct=$("#bootPct"),msg=$("#bootMsg"),levelEl=$("#bootLevel"),bootEl=$("#boot");
+  const safe=(label,fn)=>{try{fn();}catch(e){console.error("[boot] "+label+":",e);}};
+  let p=0,mi=-1,revealed=false;
+  const paint=v=>{
+    p=Math.max(p,Math.min(100,v));
+    if(bar)bar.style.width=p+"%";
+    if(pct)pct.textContent=Math.round(p)+"%";
+    if(levelEl)levelEl.textContent="Lv "+Math.min(10,Math.floor(p/10));
     const ni=Math.min(BOOT_MSGS.length-1,Math.floor(p/100*BOOT_MSGS.length));
-    if(ni!==mi){mi=ni;msg.textContent=BOOT_MSGS[mi];}
-  },190);
-
-  await probeAssets();
-  setDirt();
-  buildLevels();buildTimeline();buildCats();buildShop();buildMotes();
-  applyTex(document);
-  renderStars();
-  bindNameField("#fReporter","#headReporter","#nameReporter");
-  bindNameField("#fSuspect","#headSuspect","#nameSuspect");
-  renderReports();syncReports();setInterval(syncReports,60000);setInterval(()=>{if(lastSyncAt){const remaining=Math.max(0,Math.ceil((nextSyncAt-Date.now())/1000));$("#syncUpdated").textContent="Last updated: "+lastSyncAt.toLocaleTimeString("id-ID")+" · Next update: "+remaining+"s";}},1000);updatePreview();validate();paintRateTag();vLayout();
-  initMusic();setSoundBtn();
-  route();
-  tickCountdown();setInterval(tickCountdown,1000);
-  setInterval(()=>{paintRateTag();validate();},5000);
-
-  clearInterval(iv);
-  bar.style.width="100%";pct.textContent="100%";msg.textContent="Siap bermain!";
-  if(levelEl)levelEl.textContent="Lv 10";
-  setTimeout(()=>{
-    $("#boot").classList.add("done");
-    toast("Selamat datang di BrezzSMP","Season 6 dibuka tanggal 25","item/nether_star.png");
-  },420);
+    if(msg&&ni!==mi){mi=ni;msg.textContent=BOOT_MSGS[ni];}
+  };
+  let iv;
+  let watchdog;
+  const reveal=()=>{
+    if(revealed)return;revealed=true;
+    clearInterval(iv);clearTimeout(watchdog);
+    paint(100);
+    if(msg)msg.textContent="Siap bermain!";
+    if(levelEl)levelEl.textContent="Lv 10";
+    setTimeout(()=>{
+      if(bootEl)bootEl.classList.add("done");
+      safe("toast",()=>toast("Selamat datang di BrezzSMP","Season 6 dibuka tanggal 25","item/nether_star.png"));
+    },380);
+  };
+  iv=setInterval(()=>{if(!revealed)paint(Math.min(94,p+Math.random()*9+4));},180);
+  watchdog=setTimeout(reveal,12000);
+  paint(6);
+  try{
+    await Promise.race([probeAssets(),new Promise(r=>setTimeout(()=>r(false),6000))]);
+    paint(42);
+    safe("setDirt",setDirt);
+    safe("buildLevels",buildLevels);paint(50);
+    safe("buildTimeline",buildTimeline);paint(58);
+    safe("buildCats",buildCats);paint(66);
+    safe("buildShop",buildShop);paint(74);
+    safe("buildMotes",buildMotes);paint(82);
+    safe("applyTex",()=>applyTex(document));
+    safe("heads",()=>{bindNameField("#fReporter","#headReporter","#nameReporter");bindNameField("#fSuspect","#headSuspect","#nameSuspect");});
+    safe("reports",()=>{renderReports();syncReports();});
+    setInterval(()=>safe("sync",syncReports),60000);
+    setInterval(()=>safe("sync timer",()=>{if(lastSyncAt){const el=$("#syncUpdated");if(el){const remaining=Math.max(0,Math.ceil((nextSyncAt-Date.now())/1000));el.textContent="Last updated: "+lastSyncAt.toLocaleTimeString("id-ID")+" · Next update: "+remaining+"s";}}}),1000);
+    safe("form",()=>{updatePreview();validate();paintRateTag();vLayout();});
+    if(typeof renderStars==="function")safe("stars",renderStars);
+    safe("music",()=>{initMusic();setSoundBtn();});
+    safe("route",route);
+    safe("countdown",tickCountdown);
+    setInterval(()=>safe("countdown",tickCountdown),1000);
+    setInterval(()=>safe("rate",()=>{paintRateTag();validate();}),5000);
+    paint(96);
+  }catch(e){console.error("[boot] fatal:",e);}
+  finally{reveal();}
 })();
 </script>
 
@@ -2574,5 +2628,18 @@ function showToast(message,type="success"){
   </div>
 </div>
 
+<script id="BREZZ_BOOT_FAILSAFE">
+/* Independent safety net: close the boot overlay if the main startup script fails. */
+setTimeout(function(){
+  var b=document.getElementById("boot");
+  if(b&&!b.classList.contains("done")){
+    var f=document.getElementById("bootBar");if(f)f.style.width="100%";
+    var p=document.getElementById("bootPct");if(p)p.textContent="100%";
+    var m=document.getElementById("bootMsg");if(m)m.textContent="Siap bermain!";
+    var l=document.getElementById("bootLevel");if(l)l.textContent="Lv 10";
+    b.classList.add("done");
+  }
+},12000);
+</script>
 </body>
 </html>
