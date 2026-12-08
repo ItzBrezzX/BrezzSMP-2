@@ -738,6 +738,57 @@ body.desk{min-width:1100px}
 @media(max-width:480px){.pxr-panel{padding:26px 20px}.pxr-services{grid-template-columns:1fr}.pxr-service{padding:14px 16px}.pxr-desc{font-size:14px}.pxr-splash{right:-5px;bottom:-20px;font-size:9px}}
 @media(prefers-reduced-motion:reduce){.pxr-particle{display:none}.pxr-btn,.pxr-firework-icon,.pxr-title{animation:none}.pxr-panel{animation:none}}
 </style>
+<style id="pxr-loadfix-style">
+#boot.pxrb{padding:0;background:#0d0906;overflow:hidden}
+.pxrb-bg{position:absolute;inset:0;background:url("https://i.imgur.com/TWlO27Y.png") center/64px repeat;filter:brightness(.32) saturate(.95);animation:pxrb-dirt 26s linear infinite}
+@keyframes pxrb-dirt{to{background-position:64px 128px}}
+.pxrb-vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,rgba(93,187,62,.14),transparent 55%),radial-gradient(ellipse at center,transparent 42%,rgba(0,0,0,.78) 100%)}
+.pxrb-parts{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.pxrb-part{position:absolute;bottom:-12px;opacity:0;animation:pxrb-rise linear infinite}
+@keyframes pxrb-rise{0%{opacity:0;transform:translateY(0)}12%{opacity:.85}88%{opacity:.5}100%{opacity:0;transform:translateY(-108vh)}}
+.pxrb-in{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:14px;width:min(560px,92vw)}
+.pxrb-cube-wrap{width:96px;height:96px;perspective:520px;position:relative;animation:pxrb-bob 3s ease-in-out infinite alternate;cursor:grab;touch-action:none}
+.pxrb-cube-wrap:active{cursor:grabbing}
+@keyframes pxrb-bob{from{transform:translateY(-5px)}to{transform:translateY(6px)}}
+.pxrb-cube{width:96px;height:96px;position:relative;transform-style:preserve-3d}
+.pxrb-face{position:absolute;inset:0;width:96px;height:96px;image-rendering:pixelated;border:2px solid rgba(0,0,0,.4);background:#79553a}
+.pxrb-f1{transform:translateZ(48px)}
+.pxrb-f2{transform:rotateY(180deg) translateZ(48px);filter:brightness(.72)}
+.pxrb-f3{transform:rotateY(90deg) translateZ(48px);filter:brightness(.82)}
+.pxrb-f4{transform:rotateY(-90deg) translateZ(48px);filter:brightness(.82)}
+.pxrb-f5{transform:rotateX(90deg) translateZ(48px);filter:brightness(1.15) saturate(1.2)}
+.pxrb-f6{transform:rotateX(-90deg) translateZ(48px);filter:brightness(.5)}
+.pxrb-shadow{position:absolute;left:50%;bottom:-20px;width:78px;height:12px;transform:translateX(-50%);background:rgba(0,0,0,.5);animation:pxrb-sh 3s ease-in-out infinite alternate}
+@keyframes pxrb-sh{from{transform:translateX(-50%) scaleX(1)}to{transform:translateX(-50%) scaleX(.78)}}
+.pxrb-title-wrap{position:relative;margin-top:12px}
+.pxrb-title{font:clamp(20px,5vw,32px)/1.2 var(--pixel);color:#fff;text-shadow:3px 3px 0 #2A5A18,5px 5px 0 #000;letter-spacing:1px}
+.pxrb-splash{position:absolute;right:-38px;top:-14px;white-space:nowrap;color:#ffff00;font:clamp(8px,2vw,12px)/1 var(--pixel);text-shadow:2px 2px 0 #3f3f00;transform:rotate(-12deg);animation:pxrb-splash .9s ease-in-out infinite alternate}
+@keyframes pxrb-splash{from{transform:rotate(-12deg) scale(1)}to{transform:rotate(-12deg) scale(1.12)}}
+.pxrb-sub{font:8px/1 var(--pixel);color:var(--gold-l);text-shadow:2px 2px 0 #3F3F3F;letter-spacing:1.4px}
+.pxrb-xp{width:min(100%,400px);display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:6px}
+.pxrb-lv{font:13px/1 var(--pixel);color:#80FF20;text-shadow:2px 2px 0 #3F3F3F}
+.pxrb-bar{width:100%;height:14px;background:#1a1a1a;border:2px solid #000;box-shadow:inset 1px 1px 0 rgba(255,255,255,.1);position:relative;overflow:hidden}
+.pxrb-fill{height:100%;width:0%;background:linear-gradient(to bottom,#7FFF00 0%,#4CAF00 40%,#3D8C00 60%,#2D6B00 100%);box-shadow:inset 0 2px 0 rgba(255,255,255,.4),inset 0 -2px 0 rgba(0,0,0,.3)}
+.pxrb-seg{position:absolute;inset:0;background:repeating-linear-gradient(to right,transparent 0,transparent 18px,rgba(0,0,0,.3) 18px,rgba(0,0,0,.3) 19px);pointer-events:none}
+.pxrb-pct{font:10px/1 var(--pixel);color:var(--gold-l);text-shadow:2px 2px 0 #3F3F3F}
+.pxrb-status{font:9px/1.6 var(--pixel);color:#cfd8cc;text-shadow:2px 2px 0 #222;min-height:16px;text-align:center}
+.pxrb-tip{width:min(100%,480px);background:rgba(14,0,16,.92);border:2px solid #2b0a63;box-shadow:inset 0 0 0 2px #1c0647;padding:12px 14px;text-align:left}
+.pxrb-tip b{display:block;font:8px/1 var(--pixel);color:var(--gold-l);text-shadow:2px 2px 0 #3F2A00;margin-bottom:8px}
+.pxrb-tip span{display:block;font:12.5px/1.7 var(--body);color:#d8d0e0;min-height:42px}
+.pxrb-tip span.pxrb-tipin{animation:pxrb-tipin .35s ease}
+@keyframes pxrb-tipin{from{opacity:0;transform:translateY(6px)}}
+.pxrb-dots{display:flex;gap:5px;margin-top:9px}
+.pxrb-dots i{width:6px;height:6px;background:#3a2a55;box-shadow:0 0 0 1px #000}
+.pxrb-dots i.on{background:var(--gold-l)}
+.pxrb-assets{font:8px/1 var(--pixel);color:#7a8c76;text-shadow:1px 1px 0 #000}
+.pxrb-adv{position:absolute;top:14px;right:14px;z-index:5;display:flex;gap:11px;align-items:center;background:#212121;border:2px solid #000;box-shadow:inset 2px 2px 0 #555,inset -2px -2px 0 #1a1a1a;padding:10px 14px;transform:translateX(130%);transition:transform .45s steps(8)}
+.pxrb-adv.show{transform:translateX(0)}
+.pxrb-adv img{width:34px;height:34px;image-rendering:pixelated}
+.pxrb-adv b{display:block;font:8px/1.4 var(--pixel);color:var(--mc-yellow,#ffff55)}
+.pxrb-adv span{display:block;font:11px/1.4 var(--body);color:#fff;margin-top:4px}
+@media(max-width:520px){.pxrb-cube-wrap,.pxrb-cube,.pxrb-face{width:76px;height:76px}.pxrb-face{transform-origin:center}.pxrb-f1{transform:translateZ(38px)}.pxrb-f2{transform:rotateY(180deg) translateZ(38px)}.pxrb-f3{transform:rotateY(90deg) translateZ(38px)}.pxrb-f4{transform:rotateY(-90deg) translateZ(38px)}.pxrb-f5{transform:rotateX(90deg) translateZ(38px)}.pxrb-f6{transform:rotateX(-90deg) translateZ(38px)}.pxrb-splash{right:-10px;top:-20px}}
+@media(prefers-reduced-motion:reduce){.pxrb-bg,.pxrb-cube-wrap,.pxrb-splash,.pxrb-part,.pxrb-shadow{animation:none}}
+</style>
 </head>
 <body>
 <!-- BrezzSMP welcome overlay: desktop-width mode is applied after the visitor confirms. -->
@@ -782,20 +833,43 @@ body.desk{min-width:1100px}
 <div class="bg bg-grain"></div>
 <div class="motes" id="motes"></div>
 
-<div id="boot">
-  <div class="dirtbg" id="bootDirt"></div>
-  <div class="loadin">
-    <img class="loadlogo" src="https://i.imgur.com/TWlO27Y.png" alt="BrezzSMP" referrerpolicy="no-referrer">
-    <div class="loadtxt">BREZZSMP</div>
-    <div class="xpbar-container">
-      <div class="xpbar">
-        <div class="xpbar-fill" id="bootBar"></div>
-        <div class="xpbar-segments"></div>
+<div id="boot" class="pxrb">
+  <div class="pxrb-bg" id="bootDirt"></div>
+  <div class="pxrb-vig"></div>
+  <div class="pxrb-parts" id="pxrbParts"></div>
+  <div class="pxrb-in">
+    <div class="pxrb-cube-wrap">
+      <div class="pxrb-cube" id="pxrbCube">
+        <img class="pxrb-face pxrb-f1" data-tex="block/grass_block_side.png" alt="">
+        <img class="pxrb-face pxrb-f2" data-tex="block/grass_block_side.png" alt="">
+        <img class="pxrb-face pxrb-f3" data-tex="block/grass_block_side.png" alt="">
+        <img class="pxrb-face pxrb-f4" data-tex="block/grass_block_side.png" alt="">
+        <img class="pxrb-face pxrb-f5" data-tex="block/grass_top.png" alt="">
+        <img class="pxrb-face pxrb-f6" data-tex="block/dirt.png" alt="">
       </div>
-      <div class="xp-level" id="bootLevel">Lv 0</div>
+      <div class="pxrb-shadow"></div>
     </div>
-    <div class="loadpct" id="bootPct" style="margin-top:12px">0%</div>
-    <div class="loadsub" id="bootMsg">Memuat dunia...</div>
+    <div class="pxrb-title-wrap">
+      <div class="pxrb-title">BREZZSMP</div>
+      <span class="pxrb-splash" id="pxrbSplash">Season 6!</span>
+    </div>
+    <div class="pxrb-sub">SURVIVAL EKONOMI · JAVA + BEDROCK</div>
+    <div class="pxrb-xp">
+      <div class="pxrb-lv" id="bootLevel">Lv 0</div>
+      <div class="pxrb-bar"><div class="pxrb-fill" id="bootBar"></div><div class="pxrb-seg"></div></div>
+      <div class="pxrb-pct" id="bootPct">0%</div>
+    </div>
+    <div class="pxrb-status" id="bootMsg">Memuat dunia...</div>
+    <div class="pxrb-tip">
+      <b>TIP</b>
+      <span id="pxrbTipText">Claim lahanmu pakai golden shovel — chest &amp; bangunan aman saat kamu offline.</span>
+      <div class="pxrb-dots" id="pxrbDots"></div>
+    </div>
+    <div class="pxrb-assets" id="pxrbAssets">Tekstur dimuat: 0/0</div>
+  </div>
+  <div class="pxrb-adv" id="pxrbAdv">
+    <img data-tex="item/nether_star.png" alt="">
+    <div><b>Kemajuan Baru!</b><span>Dunia siap dimasuki</span></div>
   </div>
 </div>
 
@@ -1595,37 +1669,7 @@ body.desk{min-width:1100px}
 /* Public API base URL only. Never put Discord bot tokens or secrets in this file. */
 window.BREZZ_API_BASE = "https://brezzsmp-bot.brezzteam5.workers.dev";
 </script>
-<script>
-/* Early boot watchdog: keeps the loading screen responsive and reports startup errors. */
-(function(){
-  const started=Date.now();
-  let shownError=false,progress=0;
-  function setStatus(message){
-    const pct=document.getElementById("bootPct"),bar=document.getElementById("bootBar"),msg=document.getElementById("bootMsg");
-    if(msg)msg.textContent=message;
-    if(pct&&bar&&progress===0){progress=3;pct.textContent="3%";bar.style.width="3%";}
-  }
-  window.addEventListener("error",function(e){
-    if(shownError)return;shownError=true;
-    setStatus("Terjadi kesalahan saat memuat. Coba muat ulang halaman.");
-    console.error("BrezzSMP startup error:",e.error||e.message||e);
-  });
-  window.addEventListener("unhandledrejection",function(e){
-    console.error("BrezzSMP async startup error:",e.reason);
-  });
-  const watchdog=setInterval(function(){
-    if(window.__BREZZ_BOOT_STARTED||window.__BREZZ_BOOT_DONE){clearInterval(watchdog);return;}
-    const elapsed=Date.now()-started;
-    if(elapsed>1500&&!shownError){
-      progress=Math.min(90,progress+4);
-      const pct=document.getElementById("bootPct"),bar=document.getElementById("bootBar");
-      if(pct)pct.textContent=Math.round(progress)+"%";
-      if(bar)bar.style.width=progress+"%";
-      if(elapsed>12000)setStatus("Script utama belum selesai dijalankan. Muat ulang halaman atau periksa koneksi.");
-    }
-  },250);
-})();
-</script>
+
 <script>
 "use strict";
 const $=(s,r)=>(r||document).querySelector(s),$$=(s,r)=>[...(r||document).querySelectorAll(s)];
@@ -2506,71 +2550,7 @@ function buildMotes(){
   }
 }
 
-/* ================= boot ================= */
-const BOOT_MSGS=["Memuat dunia...","Mengambil tekstur block...","Menyiapkan spawn...",
-  "Menghangatkan ekonomi...","Menghubungkan ke jaringan Brezz...","Hampir selesai..."];
-function setDirt(){
-  const url=(assetReady?ASSETS[assetIdx]:ASSETS[0])+"textures/block/dirt.png";
-  ["#bootDirt","#loadDirt"].forEach(s=>{
-    const el=$(s),t=new Image();t.referrerPolicy="no-referrer";
-    t.onload=()=>{el.style.backgroundImage='url("'+url+'")';el.style.backgroundSize="64px 64px";};
-    t.onerror=()=>{el.style.backgroundImage='url("'+IMG.bg+'")';el.style.backgroundSize="cover";};
-    t.src=url;
-  });
-}
-(async function boot(){
-  const bar=$("#bootBar"),pct=$("#bootPct"),msg=$("#bootMsg"),levelEl=$("#bootLevel"),bootEl=$("#boot");
-  const safe=(label,fn)=>{try{fn();}catch(e){console.error("[boot] "+label+":",e);}};
-  let p=0,mi=-1,revealed=false;
-  const paint=v=>{
-    p=Math.max(p,Math.min(100,v));
-    if(bar)bar.style.width=p+"%";
-    if(pct)pct.textContent=Math.round(p)+"%";
-    if(levelEl)levelEl.textContent="Lv "+Math.min(10,Math.floor(p/10));
-    const ni=Math.min(BOOT_MSGS.length-1,Math.floor(p/100*BOOT_MSGS.length));
-    if(msg&&ni!==mi){mi=ni;msg.textContent=BOOT_MSGS[ni];}
-  };
-  let iv;
-  let watchdog;
-  const reveal=()=>{
-    if(revealed)return;revealed=true;
-    clearInterval(iv);clearTimeout(watchdog);
-    paint(100);
-    if(msg)msg.textContent="Siap bermain!";
-    if(levelEl)levelEl.textContent="Lv 10";
-    setTimeout(()=>{
-      if(bootEl)bootEl.classList.add("done");
-      safe("toast",()=>toast("Selamat datang di BrezzSMP","Season 6 dibuka tanggal 25","item/nether_star.png"));
-    },380);
-  };
-  iv=setInterval(()=>{if(!revealed)paint(Math.min(94,p+Math.random()*9+4));},180);
-  watchdog=setTimeout(reveal,12000);
-  paint(6);
-  try{
-    await Promise.race([probeAssets(),new Promise(r=>setTimeout(()=>r(false),6000))]);
-    paint(42);
-    safe("setDirt",setDirt);
-    safe("buildLevels",buildLevels);paint(50);
-    safe("buildTimeline",buildTimeline);paint(58);
-    safe("buildCats",buildCats);paint(66);
-    safe("buildShop",buildShop);paint(74);
-    safe("buildMotes",buildMotes);paint(82);
-    safe("applyTex",()=>applyTex(document));
-    safe("heads",()=>{bindNameField("#fReporter","#headReporter","#nameReporter");bindNameField("#fSuspect","#headSuspect","#nameSuspect");});
-    safe("reports",()=>{renderReports();syncReports();});
-    setInterval(()=>safe("sync",syncReports),60000);
-    setInterval(()=>safe("sync timer",()=>{if(lastSyncAt){const el=$("#syncUpdated");if(el){const remaining=Math.max(0,Math.ceil((nextSyncAt-Date.now())/1000));el.textContent="Last updated: "+lastSyncAt.toLocaleTimeString("id-ID")+" · Next update: "+remaining+"s";}}}),1000);
-    safe("form",()=>{updatePreview();validate();paintRateTag();vLayout();});
-    if(typeof renderStars==="function")safe("stars",renderStars);
-    safe("music",()=>{initMusic();setSoundBtn();});
-    safe("route",route);
-    safe("countdown",tickCountdown);
-    setInterval(()=>safe("countdown",tickCountdown),1000);
-    setInterval(()=>safe("rate",()=>{paintRateTag();validate();}),5000);
-    paint(96);
-  }catch(e){console.error("[boot] fatal:",e);}
-  finally{reveal();}
-})();
+
 </script>
 
 <!-- Supplemental Minecraft-style feedback sounds; click sound remains handled by existing clickSfx(). -->
@@ -2640,6 +2620,143 @@ setTimeout(function(){
     b.classList.add("done");
   }
 },12000);
+</script>
+<script id="pxr-loadfix">
+(function(){
+"use strict";
+if(window.__pxrLoadFix)return;window.__pxrLoadFix=1;
+var q=function(s){return document.querySelector(s)};
+var DIRT="https://i.imgur.com/TWlO27Y.png";
+var BASES=[
+ "https://assets.mcasset.cloud/1.20.1/assets/minecraft/",
+ "https://cdn.jsdelivr.net/gh/InventivetalentDev/minecraft-assets@1.20.1/assets/minecraft/",
+ "https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.20.1/assets/minecraft/",
+ "https://cdn.jsdelivr.net/gh/InventivetalentDev/minecraft-assets@1.19.4/assets/minecraft/",
+ "https://assets.mcasset.cloud/1.21.4/assets/minecraft/"
+];
+var FIX={"item/tnt.png":"block/tnt_side.png","item/gold_block.png":"block/gold_block.png","item/note_block.png":"block/note_block.png","item/chest.png":"item/chest_minecart.png","item/dragon_head.png":"block/dragon_egg.png","item/shield.png":"item/totem_of_undying.png"};
+var winner=-1,probing=null,okCount=0,totalCount=0;
+function fixPath(p){p=String(p||"");if(FIX[p])return FIX[p];if(/^item\/.*shulker_box\.png$/.test(p))return p.replace(/^item\//,"block/");return p;}
+function paintAssets(){var el=q("#pxrbAssets");if(el)el.textContent="Tekstur dimuat: "+okCount+"/"+totalCount;}
+function probe(){
+ if(probing)return probing;
+ probing=new Promise(function(res){
+  var settled=false,pend=BASES.length;
+  function fin(i){if(settled)return;settled=true;clearTimeout(hard);winner=i;try{assetIdx=Math.max(0,i);assetReady=i>=0;}catch(e){}res(i);}
+  var hard=setTimeout(function(){fin(-1)},6000);
+  BASES.forEach(function(b,i){
+   var im=new Image();im.referrerPolicy="no-referrer";var used=false;
+   var to=setTimeout(function(){if(used)return;used=true;if(--pend<=0)fin(-1);},4500);
+   im.onload=function(){if(used)return;used=true;clearTimeout(to);fin(i);};
+   im.onerror=function(){if(used)return;used=true;clearTimeout(to);if(--pend<=0)fin(-1);};
+   im.src=b+"textures/block/stone.png";
+  });
+ });
+ return probing;
+}
+function tex(el,path){
+ if(!el||el._pxrTex)return;el._pxrTex=1;
+ el.referrerPolicy="no-referrer";el.decoding="async";
+ var p=fixPath(path||el.dataset.tex);totalCount++;paintAssets();
+ var order=[],i;for(i=0;i<BASES.length;i++)order.push(i);
+ if(winner>=0){order.splice(order.indexOf(winner),1);order.unshift(winner);}
+ var k=0,counted=false;
+ function done(){if(counted)return;counted=true;okCount++;paintAssets();}
+ function step(){if(k<order.length){el.src=BASES[order[k]]+"textures/"+p;k++;}else{el.onerror=null;el.src=DIRT;done();}}
+ el.onload=function(){el.onerror=null;done();};
+ el.onerror=function(){step();};
+ step();
+}
+function apply(root){var list=(root||document).querySelectorAll("img[data-tex]");for(var i=0;i<list.length;i++)tex(list[i],list[i].dataset.tex);}
+function paintDirt(){
+ var el=q("#bootDirt");if(el){el.style.backgroundImage='url("'+DIRT+'")';
+  var url=(winner>=0?BASES[winner]:BASES[0])+"textures/block/dirt.png";
+  var t=new Image();t.referrerPolicy="no-referrer";t.onload=function(){el.style.backgroundImage='url("'+url+'")';};t.src=url;}
+ var ld=q("#loadDirt");if(ld)ld.style.backgroundImage='url("'+DIRT+'")';
+}
+window.setTex=tex;window.applyTex=apply;window.setDirt=paintDirt;
+window.probeAssets=function(){return probe().then(function(i){return i>=0;});};
+apply(document);paintDirt();
+var mo=new MutationObserver(function(ms){ms.forEach(function(m){if(!m.addedNodes)return;m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.matches&&n.matches("img[data-tex]"))tex(n,n.dataset.tex);if(n.querySelectorAll)apply(n);});});});
+mo.observe(document.body,{childList:true,subtree:true});
+var TIPS=[
+ "Claim lahanmu pakai golden shovel — chest & bangunan aman saat kamu offline.",
+ "Cross-play aktif: pemain Java dan Bedrock main di dunia yang sama lewat Geyser.",
+ "Dapatkan coin dari job, jual panen ke shop pemain, atau list item langka di auction house.",
+ "Beri rating bintang di halaman Detail Server — 1 penilaian per 7 hari.",
+ "Laporan pemain dibatasi 3 per minggu. Sertakan bukti video agar cepat diproses.",
+ "Rank toko bersifat kosmetik & kualitas hidup — tidak ada pay-to-win.",
+ "Clan war dideklarasikan resmi. Tidak ada raid offline atau griefing di luar war.",
+ "Tekan tombol suara di kanan atas untuk musik ambient Minecraft."
+];
+var SPLASH=["Season 6!","100% Pixel!","No P2W!","Java + Bedrock!","Ekonomi hidup!","Claim & Clan!","Tanggal 25!","Survival!"];
+var STEPS=[[0,"Memuat dunia..."],[18,"Mengambil tekstur block..."],[38,"Menyiapkan spawn..."],[58,"Menghangatkan ekonomi..."],[78,"Menghubungkan ke jaringan Brezz..."],[92,"Hampir selesai..."],[100,"Dunia siap!"]];
+var sp=q("#pxrbSplash");if(sp)sp.textContent=SPLASH[(Math.random()*SPLASH.length)|0];
+var tipIdx=0,tipText=q("#pxrbTipText"),dots=q("#pxrbDots");
+if(dots){for(var d=0;d<TIPS.length;d++){var dot=document.createElement("i");if(d===0)dot.className="on";dots.appendChild(dot);}}
+var tipTimer=setInterval(function(){
+ tipIdx=(tipIdx+1)%TIPS.length;
+ if(tipText){tipText.textContent=TIPS[tipIdx];tipText.classList.remove("pxrb-tipin");void tipText.offsetWidth;tipText.classList.add("pxrb-tipin");}
+ if(dots){var ds=dots.children;for(var i=0;i<ds.length;i++)ds[i].className=i===tipIdx?"on":"";}
+},2600);
+var parts=q("#pxrbParts"),PC=["#7FD957","#FFD24A","#55FFFF","#8bc34a"];
+if(parts){for(var pi=0;pi<14;pi++){var s=document.createElement("span");s.className="pxrb-part";var sz=3+((Math.random()*4)|0);s.style.width=s.style.height=sz+"px";s.style.left=(Math.random()*100)+"%";s.style.background=PC[pi%PC.length];s.style.animationDuration=(7+Math.random()*8)+"s";s.style.animationDelay=(-Math.random()*12)+"s";parts.appendChild(s);}}
+var cube=q("#pxrbCube"),rx=-18,ry=24,drag=false,lx=0,ly=0;
+if(cube){
+ cube.parentElement.addEventListener("pointerdown",function(e){drag=true;lx=e.clientX;ly=e.clientY;try{cube.parentElement.setPointerCapture(e.pointerId);}catch(err){}});
+ window.addEventListener("pointermove",function(e){if(!drag)return;ry+=(e.clientX-lx)*.5;rx=Math.max(-80,Math.min(80,rx-(e.clientY-ly)*.5));lx=e.clientX;ly=e.clientY;});
+ window.addEventListener("pointerup",function(){drag=false;});
+}
+var bar=q("#bootBar"),pct=q("#bootPct"),msg=q("#bootMsg"),lv=q("#bootLevel");
+var target=8,shown=0,finished=false,built=false,start=performance.now();
+function render(){
+ if(bar)bar.style.width=shown+"%";
+ if(pct)pct.textContent=Math.round(shown)+"%";
+ if(lv)lv.textContent="Lv "+Math.min(10,Math.floor(shown/10));
+ if(msg){var label=STEPS[0][1];for(var i=0;i<STEPS.length;i++)if(shown>=STEPS[i][0])label=STEPS[i][1];msg.textContent=label;}
+}
+function loop(){
+ if(cube&&!drag)ry+=0.5;
+ if(cube)cube.style.transform="rotateX("+rx+"deg) rotateY("+ry+"deg)";
+ shown+=(target-shown)*0.09;
+ if(target>=100&&100-shown<0.4)shown=100;
+ render();
+ if(!(finished&&shown>=100))requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+function safe(name,fn){try{if(typeof window[name]==="function")window[name]();}catch(e){console.error("[loadfix] "+name,e);}}
+function runBuilds(){
+ if(built)return;built=true;
+ ["buildLevels","buildTimeline","buildCats","buildShop","buildMotes","renderStars"].forEach(function(n){safe(n);});
+ apply(document);
+ try{if(typeof window.bindNameField==="function"){window.bindNameField("#fReporter","#headReporter","#nameReporter");window.bindNameField("#fSuspect","#headSuspect","#nameSuspect");}}catch(e){}
+ ["renderReports","updatePreview","validate","paintRateTag","vLayout","initMusic","setSoundBtn","route","tickCountdown"].forEach(function(n){safe(n);});
+ safe("syncReports");
+ if(!window.__pxrTimers){window.__pxrTimers=1;
+  setInterval(function(){safe("syncReports");},60000);
+  setInterval(function(){safe("tickCountdown");},1000);
+  setInterval(function(){safe("paintRateTag");safe("validate");},5000);
+ }
+}
+function complete(){
+ if(finished)return;finished=true;target=100;
+ clearInterval(tipTimer);
+ runBuilds();
+ setTimeout(function(){var a=q("#pxrbAdv");if(a)a.classList.add("show");try{if(typeof window.playSound==="function")window.playSound("success-sound");}catch(e){}},350);
+ setTimeout(function(){
+  var b=q("#boot");if(b)b.classList.add("done");
+  try{if(typeof window.toast==="function")window.toast("Selamat datang di BrezzSMP","Season 6 dibuka tanggal 25","item/nether_star.png");}catch(e){}
+ },1200);
+}
+setTimeout(complete,12000);
+probe().then(function(){
+ target=44;paintDirt();apply(document);
+ runBuilds();
+ target=94;
+ var wait=Math.max(0,1600-(performance.now()-start));
+ setTimeout(function(){target=100;setTimeout(complete,700);},wait);
+});
+})();
 </script>
 </body>
 </html>
