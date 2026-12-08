@@ -789,6 +789,44 @@ body.desk{min-width:1100px}
 @media(max-width:520px){.pxrb-cube-wrap,.pxrb-cube,.pxrb-face{width:76px;height:76px}.pxrb-face{transform-origin:center}.pxrb-f1{transform:translateZ(38px)}.pxrb-f2{transform:rotateY(180deg) translateZ(38px)}.pxrb-f3{transform:rotateY(90deg) translateZ(38px)}.pxrb-f4{transform:rotateY(-90deg) translateZ(38px)}.pxrb-f5{transform:rotateX(90deg) translateZ(38px)}.pxrb-f6{transform:rotateX(-90deg) translateZ(38px)}.pxrb-splash{right:-10px;top:-20px}}
 @media(prefers-reduced-motion:reduce){.pxrb-bg,.pxrb-cube-wrap,.pxrb-splash,.pxrb-part,.pxrb-shadow{animation:none}}
 </style>
+<style id="pxdc-style">
+.pxrb-f5{filter:sepia(1) saturate(2.8) hue-rotate(58deg) brightness(1.05)}
+.pxrb-discord{display:inline-flex;align-items:center;justify-content:center;gap:10px;margin-top:4px;padding:13px 22px;background:#5865F2;border:3px solid #000;color:#fff;font:10px/1 var(--pixel);letter-spacing:.5px;text-shadow:2px 2px 0 #2a3170;box-shadow:inset 2px 2px 0 #8b95f7,inset -2px -2px 0 #3c45a5,0 4px 0 -1px rgba(0,0,0,.6);cursor:pointer;transition:filter .12s,transform .06s}
+.pxrb-discord svg{width:20px;height:16px;flex-shrink:0}
+.pxrb-discord:hover{filter:brightness(1.15)}
+.pxrb-discord:active{transform:translateY(3px);box-shadow:inset -2px -2px 0 #8b95f7,inset 2px 2px 0 #3c45a5}
+#pxdc-modal{position:fixed;inset:0;z-index:2147483600;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(4,6,4,.86);backdrop-filter:blur(5px)}
+#pxdc-modal.on{display:flex;animation:pxdc-in .25s ease}
+@keyframes pxdc-in{from{opacity:0}}
+.pxdc-box{width:min(560px,96vw);max-height:90vh;overflow-y:auto;background:linear-gradient(180deg,#1B231A,#141A13);border:3px solid #000;box-shadow:inset 2px 2px 0 rgba(255,255,255,.07),inset -2px -2px 0 rgba(0,0,0,.55),0 10px 0 -2px rgba(0,0,0,.5),0 26px 60px -20px #000;animation:pxdc-pop .3s cubic-bezier(.2,1.2,.4,1)}
+@keyframes pxdc-pop{from{transform:translateY(22px) scale(.96);opacity:0}}
+.pxdc-head{display:flex;align-items:center;gap:12px;padding:14px 16px;background:linear-gradient(180deg,#2A3427,#1B231A);border-bottom:3px solid #000}
+.pxdc-head svg{width:30px;height:24px;flex-shrink:0;filter:drop-shadow(2px 2px 0 #000)}
+.pxdc-head b{flex:1;font:12px/1.4 var(--pixel);color:#fff;text-shadow:2px 2px 0 #000;letter-spacing:.5px}
+.pxdc-x{width:34px;height:34px;display:grid;place-items:center;background:#3A4438;border:2px solid #000;color:#fff;font:12px/1 var(--pixel);cursor:pointer;box-shadow:inset 2px 2px 0 #5C6A58,inset -2px -2px 0 #212820}
+.pxdc-x:hover{filter:brightness(1.2)}
+.pxdc-body{padding:18px 16px}
+.pxdc-intro{font:13px/1.7 var(--body);color:var(--dim);margin-bottom:14px}
+.pxdc-rule{display:flex;gap:12px;align-items:flex-start;padding:13px 14px;margin-bottom:10px;background:#0C110C;border:3px solid #000;box-shadow:inset 2px 2px 0 #1D251C}
+.pxdc-rule img{width:26px;height:26px;flex-shrink:0;image-rendering:pixelated;margin-top:2px}
+.pxdc-rule b{display:block;font:9px/1.5 var(--pixel);color:var(--gold-l);text-shadow:2px 2px 0 #3F2A00;margin-bottom:6px}
+.pxdc-rule span{display:block;font:13px/1.65 var(--body);color:#E4EBE1}
+.pxdc-note{font:8px/1.7 var(--pixel);color:var(--dim2);text-align:center;margin:14px 0 4px}
+.pxdc-actions{display:flex;gap:10px;flex-wrap:wrap;padding:0 16px 18px}
+.pxdc-go{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 18px;background:#5865F2;border:3px solid #000;color:#fff;font:10px/1 var(--pixel);text-shadow:2px 2px 0 #2a3170;box-shadow:inset 2px 2px 0 #8b95f7,inset -2px -2px 0 #3c45a5,0 4px 0 -1px rgba(0,0,0,.6);cursor:pointer;text-decoration:none;transition:filter .12s,transform .06s}
+.pxdc-go svg{width:20px;height:16px}
+.pxdc-go:hover{filter:brightness(1.15)}
+.pxdc-go:active{transform:translateY(3px);box-shadow:inset -2px -2px 0 #8b95f7,inset 2px 2px 0 #3c45a5}
+.pxdc-cancel{padding:15px 18px;background:#3A4438;border:3px solid #000;color:#fff;font:10px/1 var(--pixel);text-shadow:2px 2px 0 #222;box-shadow:inset 2px 2px 0 #5C6A58,inset -2px -2px 0 #212820,0 4px 0 -1px rgba(0,0,0,.6);cursor:pointer}
+.pxdc-cancel:hover{filter:brightness(1.2)}
+.pxdc-cancel:active{transform:translateY(3px)}
+#pxdc-fab{position:fixed;right:14px;bottom:calc(84px + var(--bottom,0px));z-index:400;display:inline-flex;align-items:center;gap:9px;padding:12px 15px;background:#5865F2;border:3px solid #000;color:#fff;font:9px/1 var(--pixel);text-shadow:2px 2px 0 #2a3170;box-shadow:inset 2px 2px 0 #8b95f7,inset -2px -2px 0 #3c45a5,0 5px 0 -1px rgba(0,0,0,.6);cursor:pointer;transition:filter .12s,transform .06s}
+#pxdc-fab svg{width:19px;height:15px}
+#pxdc-fab:hover{filter:brightness(1.15);transform:translateY(-2px)}
+#pxdc-fab:active{transform:translateY(2px)}
+@media(max-width:520px){#pxdc-fab span{display:none}#pxdc-fab{padding:12px}}
+
+</style>
 </head>
 <body>
 <!-- BrezzSMP welcome overlay: desktop-width mode is applied after the visitor confirms. -->
@@ -844,7 +882,7 @@ body.desk{min-width:1100px}
         <img class="pxrb-face pxrb-f2" data-tex="block/grass_block_side.png" alt="">
         <img class="pxrb-face pxrb-f3" data-tex="block/grass_block_side.png" alt="">
         <img class="pxrb-face pxrb-f4" data-tex="block/grass_block_side.png" alt="">
-        <img class="pxrb-face pxrb-f5" data-tex="block/grass_top.png" alt="">
+        <img class="pxrb-face pxrb-f5" data-tex="block/grass_block_top.png" alt="">
         <img class="pxrb-face pxrb-f6" data-tex="block/dirt.png" alt="">
       </div>
       <div class="pxrb-shadow"></div>
@@ -866,6 +904,7 @@ body.desk{min-width:1100px}
       <div class="pxrb-dots" id="pxrbDots"></div>
     </div>
     <div class="pxrb-assets" id="pxrbAssets">Tekstur dimuat: 0/0</div>
+    <button class="pxrb-discord" id="pxrbDiscord" type="button"><svg viewBox="0 0 127.14 96.36" aria-hidden="true"><path fill="#fff" d="M107.7 8.07A105.15 105.15 0 0 0 81.47 0a72.06 72.06 0 0 0-3.36 6.83 97.68 97.68 0 0 0-29.11 0A72.37 72.37 0 0 0 45.64 0a105.89 105.89 0 0 0-26.25 8.09C2.79 32.65-1.71 56.6.54 80.21a105.73 105.73 0 0 0 32.17 16.15 77.7 77.7 0 0 0 6.89-11.11 68.42 68.42 0 0 1-10.85-5.18c.91-.66 1.8-1.34 2.66-2a75.57 75.57 0 0 0 64.32 0c.87.71 1.76 1.39 2.66 2a68.68 68.68 0 0 1-10.87 5.19 77 77 0 0 0 6.89 11.1 105.25 105.25 0 0 0 32.19-16.14c2.64-27.38-4.51-51.11-19.32-72.15ZM42.45 65.69C36.18 65.69 31 60 31 53s5-12.74 11.43-12.74S54 46 53.89 53s-5.05 12.69-11.44 12.69Zm42.24 0C78.41 65.69 73.25 60 73.25 53s5-12.74 11.44-12.74S96.23 46 96.12 53s-5.04 12.69-11.43 12.69Z"/></svg><span>GABUNG DISCORD</span></button>
   </div>
   <div class="pxrb-adv" id="pxrbAdv">
     <img data-tex="item/nether_star.png" alt="">
@@ -2755,6 +2794,49 @@ probe().then(function(){
  target=94;
  var wait=Math.max(0,1600-(performance.now()-start));
  setTimeout(function(){target=100;setTimeout(complete,700);},wait);
+});
+})();
+</script>
+<div id="pxdc-modal" role="dialog" aria-modal="true" aria-labelledby="pxdc-title">
+  <div class="pxdc-box">
+    <div class="pxdc-head">
+      <svg viewBox="0 0 127.14 96.36" aria-hidden="true"><path fill="#5865F2" d="M107.7 8.07A105.15 105.15 0 0 0 81.47 0a72.06 72.06 0 0 0-3.36 6.83 97.68 97.68 0 0 0-29.11 0A72.37 72.37 0 0 0 45.64 0a105.89 105.89 0 0 0-26.25 8.09C2.79 32.65-1.71 56.6.54 80.21a105.73 105.73 0 0 0 32.17 16.15 77.7 77.7 0 0 0 6.89-11.11 68.42 68.42 0 0 1-10.85-5.18c.91-.66 1.8-1.34 2.66-2a75.57 75.57 0 0 0 64.32 0c.87.71 1.76 1.39 2.66 2a68.68 68.68 0 0 1-10.87 5.19 77 77 0 0 0 6.89 11.1 105.25 105.25 0 0 0 32.19-16.14c2.64-27.38-4.51-51.11-19.32-72.15ZM42.45 65.69C36.18 65.69 31 60 31 53s5-12.74 11.43-12.74S54 46 53.89 53s-5.05 12.69-11.44 12.69Zm42.24 0C78.41 65.69 73.25 60 73.25 53s5-12.74 11.44-12.74S96.23 46 96.12 53s-5.04 12.69-11.43 12.69Z"/></svg>
+      <b id="pxdc-title">PERATURAN DISCORD</b>
+      <button class="pxdc-x" id="pxdc-close" type="button" aria-label="Tutup">X</button>
+    </div>
+    <div class="pxdc-body">
+      <p class="pxdc-intro">Sebelum masuk ke server Discord BrezzSMP, baca dan pahami peraturan berikut. Dengan bergabung, kamu dianggap menyetujui semuanya.</p>
+      <div class="pxdc-rule"><img data-tex="item/golden_apple.png" alt=""><div><b>KEPUTUSAN STAFF FINAL</b><span>Keputusan Staff bersifat final.</span></div></div>
+      <div class="pxdc-rule"><img data-tex="item/name_tag.png" alt=""><div><b>TANGGUNG JAWAB AKUN</b><span>Akun adalah tanggung jawab pemiliknya.</span></div></div>
+      <div class="pxdc-rule"><img data-tex="item/writable_book.png" alt=""><div><b>PERUBAHAN PERATURAN</b><span>Peraturan dapat berubah sewaktu-waktu tanpa pemberitahuan.</span></div></div>
+      <p class="pxdc-note">BREZZSMP · SEASON 6 · SURVIVAL EKONOMI</p>
+    </div>
+    <div class="pxdc-actions">
+      <a class="pxdc-go" id="pxdc-go" href="https://discord.gg/x2BHcNba2R" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 127.14 96.36" aria-hidden="true"><path fill="#fff" d="M107.7 8.07A105.15 105.15 0 0 0 81.47 0a72.06 72.06 0 0 0-3.36 6.83 97.68 97.68 0 0 0-29.11 0A72.37 72.37 0 0 0 45.64 0a105.89 105.89 0 0 0-26.25 8.09C2.79 32.65-1.71 56.6.54 80.21a105.73 105.73 0 0 0 32.17 16.15 77.7 77.7 0 0 0 6.89-11.11 68.42 68.42 0 0 1-10.85-5.18c.91-.66 1.8-1.34 2.66-2a75.57 75.57 0 0 0 64.32 0c.87.71 1.76 1.39 2.66 2a68.68 68.68 0 0 1-10.87 5.19 77 77 0 0 0 6.89 11.1 105.25 105.25 0 0 0 32.19-16.14c2.64-27.38-4.51-51.11-19.32-72.15ZM42.45 65.69C36.18 65.69 31 60 31 53s5-12.74 11.43-12.74S54 46 53.89 53s-5.05 12.69-11.44 12.69Zm42.24 0C78.41 65.69 73.25 60 73.25 53s5-12.74 11.44-12.74S96.23 46 96.12 53s-5.04 12.69-11.43 12.69Z"/></svg><span>SAYA SETUJU — GABUNG</span></a>
+      <button class="pxdc-cancel" id="pxdc-cancel" type="button">NANTI SAJA</button>
+    </div>
+  </div>
+</div>
+<button id="pxdc-fab" type="button" title="Gabung Discord BrezzSMP"><svg viewBox="0 0 127.14 96.36" aria-hidden="true"><path fill="#fff" d="M107.7 8.07A105.15 105.15 0 0 0 81.47 0a72.06 72.06 0 0 0-3.36 6.83 97.68 97.68 0 0 0-29.11 0A72.37 72.37 0 0 0 45.64 0a105.89 105.89 0 0 0-26.25 8.09C2.79 32.65-1.71 56.6.54 80.21a105.73 105.73 0 0 0 32.17 16.15 77.7 77.7 0 0 0 6.89-11.11 68.42 68.42 0 0 1-10.85-5.18c.91-.66 1.8-1.34 2.66-2a75.57 75.57 0 0 0 64.32 0c.87.71 1.76 1.39 2.66 2a68.68 68.68 0 0 1-10.87 5.19 77 77 0 0 0 6.89 11.1 105.25 105.25 0 0 0 32.19-16.14c2.64-27.38-4.51-51.11-19.32-72.15ZM42.45 65.69C36.18 65.69 31 60 31 53s5-12.74 11.43-12.74S54 46 53.89 53s-5.05 12.69-11.44 12.69Zm42.24 0C78.41 65.69 73.25 60 73.25 53s5-12.74 11.44-12.74S96.23 46 96.12 53s-5.04 12.69-11.43 12.69Z"/></svg><span>DISCORD</span></button>
+<script id="pxdc-script">
+(function(){
+"use strict";
+if(window.__pxdc)return;window.__pxdc=1;
+var q=function(s){return document.querySelector(s)};
+var modal=q("#pxdc-modal");
+function open(){if(!modal)return;modal.classList.add("on");if(typeof window.applyTex==="function")window.applyTex(modal);try{if(typeof window.clickSfx==="function")window.clickSfx();}catch(e){}}
+function close(){if(!modal)return;modal.classList.remove("on");try{if(typeof window.clickSfx==="function")window.clickSfx();}catch(e){}}
+var fab=q("#pxdc-fab");if(fab)fab.addEventListener("click",open);
+var lb=q("#pxrbDiscord");if(lb)lb.addEventListener("click",open);
+var x=q("#pxdc-close");if(x)x.addEventListener("click",close);
+var c=q("#pxdc-cancel");if(c)c.addEventListener("click",close);
+if(modal)modal.addEventListener("click",function(e){if(e.target===modal)close();});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")close();});
+var go=q("#pxdc-go");
+if(go)go.addEventListener("click",function(){
+try{if(typeof window.playSound==="function")window.playSound("success-sound");}catch(e){}
+try{if(typeof window.toast==="function")window.toast("Membuka Discord...","Sampai jumpa di server BrezzSMP!","item/ender_pearl.png");}catch(e){}
+setTimeout(close,450);
 });
 })();
 </script>
